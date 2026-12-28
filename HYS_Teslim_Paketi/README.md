@@ -22,3 +22,15 @@ Kurulum betiği `.bas` ve `.frm` dosyalarını çalışma kitabının VBA Projec
 ## Sınırlama
 
 Bu Linux ortamında Microsoft Office VBA derleyicisi ve Access ACE sürücüsü bulunmadığı için Excel/VBA binary dosyası otomatik olarak değiştirilmedi. Windows Excel üzerinde kurulum test edilmeden paket tamamlanmış kabul edilmemelidir.
+
+## Dahil edilen modüller
+
+- Çekirdek sicil/IBAN/hata kontrolleri
+- Hesaplama motoru
+- Dört kişi beyannamesi
+- Şehir içi ve şehir dışı UserForm’ları
+- Access tablo oluşturma ve beyan kaydı
+- Access yedekleme modülü
+- Çekirdek test modülü
+
+OCR, banka mutabakatı ve resmî PDF/Excel layout doğrulaması bu pakette otomatik tamamlanmış kabul edilmez.
