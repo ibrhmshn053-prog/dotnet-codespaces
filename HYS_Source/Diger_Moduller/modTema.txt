@@ -1,0 +1,54 @@
+﻿Attribute VB_Name = "modTema"
+Option Explicit
+
+' ANA MENÜ RENK PALETİ (Tam Uyumlu)
+Public Const RENK_ARKA_PLAN As Long = -1210127   ' RGB(236, 240, 241) - Açık Gri
+Public Const RENK_SIDEBAR As Long = -4542464     ' RGB(44, 62, 80)    - Koyu Lacivert
+Public Const RENK_BUTON As Long = -3545020       ' RGB(52, 73, 94)    - Orta Lacivert
+Public Const RENK_YAZI_BEYAZ As Long = 16777215   ' RGB(255, 255, 255) - Beyaz
+Public Const RENK_YAZI_KOYU As Long = -4542464    ' RGB(44, 62, 80)    - Koyu Lacivert
+
+Sub TemaUygula(frm As Object)
+    Dim ctrl As Control
+    
+    ' 1. Formun Genel Arka Planı
+    frm.BackColor = RGB(236, 240, 241)
+    
+    ' 2. Form İçindeki Kontrolleri Düzenle
+    For Each ctrl In frm.Controls
+        
+        ' --- ETİKETLER (Labels) ---
+        If TypeName(ctrl) = "Label" Then
+            ' Eğer isminde "Sidebar" veya "Header" geçiyorsa koyu renk yap
+            If InStr(1, ctrl.Name, "Sidebar", vbTextCompare) > 0 Or _
+               InStr(1, ctrl.Name, "Header", vbTextCompare) > 0 Then
+                ctrl.BackColor = RGB(44, 62, 80)
+                ctrl.ForeColor = RGB(255, 255, 255)
+            Else
+                ' Normal yazılar ana menüdeki koyu mavi tonda olsun
+                ctrl.ForeColor = RGB(44, 62, 80)
+                ctrl.Font.Name = "Segoe UI"
+            End If
+            
+        ' --- BUTONLAR (CommandButtons) ---
+        ElseIf TypeName(ctrl) = "CommandButton" Then
+            ctrl.BackColor = RGB(52, 73, 94)
+            ctrl.ForeColor = RGB(255, 255, 255)
+            ctrl.Font.Name = "Segoe UI"
+            ctrl.Font.Bold = True
+            
+        ' --- ÇERÇEVELER (Frames) ---
+        ElseIf TypeName(ctrl) = "Frame" Then
+            ctrl.BackColor = RGB(236, 240, 241)
+            ctrl.ForeColor = RGB(44, 62, 80)
+            ctrl.Font.Name = "Segoe UI"
+            
+        ' --- TEXTBOXLAR (Metin Kutuları) ---
+        ElseIf TypeName(ctrl) = "TextBox" Then
+            ctrl.BackColor = RGB(255, 255, 255)
+            ctrl.ForeColor = RGB(44, 62, 80)
+            ctrl.Font.Name = "Segoe UI"
+        End If
+    Next ctrl
+End Sub
+

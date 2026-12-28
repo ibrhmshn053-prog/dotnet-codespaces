@@ -1,0 +1,183 @@
+﻿Attribute VB_Name = "frmmutemet"
+Attribute VB_Base = "0{DA0C8A0B-BA10-4351-B501-E2BE0D10C76D}{FEE5A6C1-FC49-4B10-BB0C-383ADBBD06A9}"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False
+Attribute VB_TemplateDerived = False
+Attribute VB_Customizable = False
+Option Explicit
+
+Dim btnKoleksiyonu As New Collection
+Dim txtS1 As MSForms.TextBox, txtS2 As MSForms.TextBox
+Dim txtAd1 As MSForms.TextBox, txtAd2 As MSForms.TextBox
+Dim txtRut1 As MSForms.TextBox, txtRut2 As MSForms.TextBox
+Dim txtTc1 As MSForms.TextBox, txtTc2 As MSForms.TextBox
+Dim txtIban1 As MSForms.TextBox, txtIban2 As MSForms.TextBox
+
+Private Sub UserForm_Initialize()
+    TasarimiOlustur
+End Sub
+
+Sub TasarimiOlustur()
+    Dim i As Integer
+    Dim objSınıf As clsMutemetButon
+    
+    With Me
+        .Caption = "MUTEMET DİLEKÇESİ OLUŞTURMA"
+        .Width = 600 ' Form genişliğini biraz artırdım ki sağ taraf sıkışmasın
+        .Height = 400
+        .BackColor = RGB(236, 240, 241)
+    End With
+
+    ' --- ÜST BAŞLIK PANELİ ---
+    Dim lblTitle As MSForms.Label
+    Set lblTitle = Me.Controls.Add("Forms.Label.1")
+    With lblTitle
+        .Caption = "MUTEMET DİLEKÇE BİLGİLERİ"
+        .BackColor = RGB(44, 62, 80): .ForeColor = RGB(255, 255, 255)
+        .Left = 0: .Top = 0: .Width = Me.InsideWidth: .Height = 30
+        .TextAlign = fmTextAlignCenter: .Font.Bold = True: .Font.Name = "Segoe UI"
+    End With
+
+     ' --- 1. PERSONEL BÖLÜMÜ (SOL) ---
+    CreateSection "1. PERSONEL BİLGİLERİ", 20, 40
+    ' Labelları 20'de tutup TextBox'ları 110'a çekerek sol tarafa biraz daha yer açtık
+    CreateLabel "Sicil:", 20, 60
+    CreateLabel "Ad Soyad:", 20, 90
+    CreateLabel "Rütbe:", 20, 120
+    CreateLabel "TC Kimlik:", 20, 150
+    CreateLabel "IBAN:", 20, 180
+    
+    Set txtS1 = CreateTextBox("Textsicil", 110, 60, 80)
+    Set txtAd1 = CreateTextBox("Textadısoyad", 110, 90, 160) ' Genişliği 180'den 160'a çektim
+    Set txtRut1 = CreateTextBox("Textrutbe", 110, 120, 160)
+    Set txtTc1 = CreateTextBox("Texttckimlik", 110, 150, 160)
+    Set txtIban1 = CreateTextBox("Textıban", 110, 180, 160)
+
+    ' --- 2. PERSONEL BÖLÜMÜ (SAĞ) ---
+    CreateSection "2. PERSONEL BİLGİLERİ", 310, 40 ' Başlığı 300'den 310'a çektim
+    
+    ' Labelları 310'a çektik (Sola binme tamamen bitti)
+    CreateLabel "Sicil:", 310, 60
+    CreateLabel "Ad Soyad:", 310, 90
+    CreateLabel "Rütbe:", 310, 120
+    CreateLabel "TC Kimlik:", 310, 150
+    CreateLabel "IBAN:", 310, 180
+    
+    ' TextBox'ları labellarla uyumlu olarak 390'a çektim
+    Set txtS2 = CreateTextBox("Textsicil2", 390, 60, 80)
+    Set txtAd2 = CreateTextBox("Textadısoyad2", 390, 90, 160)
+    Set txtRut2 = CreateTextBox("Textrutbe2", 390, 120, 160)
+    Set txtTc2 = CreateTextBox("Texttckimlik2", 390, 150, 160)
+    Set txtIban2 = CreateTextBox("Textıban2", 390, 180, 160)
+
+    ' --- SICIL KUTULARINI SINIFLA BAĞLAMA ---
+    Set objSınıf = New clsMutemetButon
+    Set objSınıf.txt = txtS1: objSınıf.txtName = "Textsicil": Set objSınıf.ParentForm = Me: btnKoleksiyonu.Add objSınıf
+    
+    Set objSınıf = New clsMutemetButon
+    Set objSınıf.txt = txtS2: objSınıf.txtName = "Textsicil2": Set objSınıf.ParentForm = Me: btnKoleksiyonu.Add objSınıf
+
+    ' --- BUTONLAR ---
+    Dim btnKaydet As MSForms.CommandButton
+    Set btnKaydet = Me.Controls.Add("Forms.CommandButton.1", "btnKaydet")
+    With btnKaydet
+        .Caption = "KAYDET": .Left = 180: .Top = 250: .Width = 100: .Height = 35
+        .BackColor = RGB(52, 73, 94): .ForeColor = RGB(255, 255, 255): .Font.Bold = True
+    End With
+    Set objSınıf = New clsMutemetButon: Set objSınıf.btn = btnKaydet: objSınıf.ActionType = "KAYDET": Set objSınıf.ParentForm = Me: btnKoleksiyonu.Add objSınıf
+
+    Dim btnCikti As MSForms.CommandButton
+    Set btnCikti = Me.Controls.Add("Forms.CommandButton.1", "btnCikti")
+    With btnCikti
+        .Caption = "YAZDIR": .Left = 290: .Top = 250: .Width = 100: .Height = 35
+        .BackColor = RGB(44, 62, 80): .ForeColor = RGB(255, 255, 255): .Font.Bold = True
+    End With
+    Set objSınıf = New clsMutemetButon: Set objSınıf.btn = btnCikti: objSınıf.ActionType = "CIKTI": Set objSınıf.ParentForm = Me: btnKoleksiyonu.Add objSınıf
+End Sub
+
+' --- YARDIMCI FONKSİYONLAR ---
+Function CreateTextBox(Name As String, l As Integer, t As Integer, w As Integer) As MSForms.TextBox
+    Set CreateTextBox = Me.Controls.Add("Forms.TextBox.1", Name)
+    With CreateTextBox
+        .Left = l: .Top = t: .Width = w: .Height = 20
+    End With
+End Function
+Sub CreateLabel(Cap As String, l As Integer, t As Integer)
+    Dim lbl As MSForms.Label
+    Set lbl = Me.Controls.Add("Forms.Label.1")
+    With lbl
+        .Caption = Cap: .Left = l: .Top = t: .Width = 80: .Font.Name = "Segoe UI"
+    End With
+End Sub
+Sub CreateSection(Cap As String, l As Integer, t As Integer)
+    Dim lbl As MSForms.Label
+    Set lbl = Me.Controls.Add("Forms.Label.1")
+    With lbl
+        .Caption = Cap: .Left = l: .Top = t: .Width = 200: .Font.Bold = True: .ForeColor = RGB(44, 62, 80)
+    End With
+End Sub
+
+Public Sub SifirinciSicilGetir()
+    Dim ws As Worksheet: Set ws = ThisWorkbook.Sheets("HESAP")
+    Dim bul As Range
+    
+    ' Sicil numarası boşsa veya çok kısaysa (örneğin 4 karakterden azsa) arama yapma
+    If txtS1.value = "" Or Len(txtS1.value) < 4 Then Exit Sub
+    
+    Set bul = ws.Columns("A").Find(What:=txtS1.value, LookAt:=xlWhole)
+    
+    If Not bul Is Nothing Then
+        ' Verileri TextBox'lara aktar
+        txtAd1.value = bul.Offset(0, 1).value & " " & bul.Offset(0, 2).value
+        txtRut1.value = bul.Offset(0, 8).value
+        txtTc1.value = bul.Offset(0, 6).value
+        txtIban1.value = bul.Offset(0, 5).value
+    End If
+End Sub
+
+Public Sub IkinciSicilGetir()
+    Dim ws As Worksheet: Set ws = ThisWorkbook.Sheets("HESAP")
+    Dim bul As Range
+    
+    ' Sicil numarası boşsa veya çok kısaysa arama yapma
+    If txtS2.value = "" Or Len(txtS2.value) < 4 Then Exit Sub
+    
+    Set bul = ws.Columns("A").Find(What:=txtS2.value, LookAt:=xlWhole)
+    
+    If Not bul Is Nothing Then
+        ' Verileri TextBox'lara aktar
+        txtAd2.value = bul.Offset(0, 2).value & " " & bul.Offset(0, 3).value
+        txtRut2.value = bul.Offset(0, 8).value
+        txtTc2.value = bul.Offset(0, 6).value
+        txtIban2.value = bul.Offset(0, 5).value
+    End If
+End Sub
+
+
+' --- KAYDETME VE YAZDIRMA ---
+Public Sub mutememkaydet_Click()
+    Dim ws As Worksheet: Set ws = ThisWorkbook.Sheets("MUTEMETDİLEKÇESİ")
+    If txtS1.value = "" Or txtS2.value = "" Then
+        MsgBox "Lütfen her iki sicil numarasını da giriniz!", vbExclamation, "Uyarı": Exit Sub
+    End If
+    ws.Range("A1").value = txtS1.value
+    ws.Range("E4").value = txtS2.value
+    MsgBox "Sicil numaraları başarıyla kaydedildi!", vbInformation, "Bilgi"
+End Sub
+
+Public Sub ÇIKTIAL_Click()
+    Dim ws As Worksheet: Set ws = ThisWorkbook.Sheets("MUTEMETDİLEKÇESİ")
+    If ws.Range("A1").value = "" Or ws.Range("E4").value = "" Then
+        MsgBox "Lütfen önce 'Kaydet' butonuna basarak verileri sayfaya aktarın!", vbExclamation, "Uyarı": Exit Sub
+    End If
+    On Error Resume Next
+    ws.PrintOut Copies:=1, Collate:=True, IgnorePrintAreas:=False
+    If Err.Number <> 0 Then
+        MsgBox "Yazıcıyla iletişim kurulamadı!", vbCritical, "Yazıcı Hatası"
+    Else
+        MsgBox "Belge başarıyla yazıcıya gönderildi.", vbInformation, "İşlem Tamam"
+    End If
+    On Error GoTo 0
+End Sub

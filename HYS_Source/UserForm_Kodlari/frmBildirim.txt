@@ -1,0 +1,190 @@
+﻿Attribute VB_Name = "frmBildirim"
+Attribute VB_Base = "0{93148E5B-1770-49F2-8CD0-6B22798AAC8A}{E579DC00-5074-4E45-9435-A331C342E038}"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False
+Attribute VB_TemplateDerived = False
+Attribute VB_Customizable = False
+Option Explicit
+Dim pNo As String
+
+' --- FORM AKTİF OLDUĞUNDA ---
+Private Sub UserForm_Activate()
+    On Error Resume Next
+    Call HookMouseWheel(Me.Caption)
+    On Error GoTo 0
+    pNo = Trim(Me.txtSira10.Text)
+    If pNo = "" Then
+        MsgBox "Sıra numarası alınamadı!", vbExclamation, "Hata"
+        Exit Sub
+    End If
+    Call DinamikFormuOlustur(pNo)
+End Sub
+
+' --- FORM KAPANIŞI (SADECE BU BLOK KALSIN) ---
+Private Sub UserForm_QueryClose(Cancel As Integer, CloseMode As Integer)
+    On Error Resume Next
+    ' 1. Önce verileri kaydet
+    Call VerileriSayfayaKaydet
+    ' 2. Fare kancasını kaldır
+    Call UnhookMouseWheel
+    On Error GoTo 0
+    If CloseMode = 0 Then Unload Me
+End Sub
+
+' --- ANA DİNAMİK OLUŞTURMA FONKSİYONU ---
+Sub DinamikFormuOlustur(pNo As String)
+    Dim ws As Worksheet, i As Integer, sat As Integer
+    Dim Y As Single, tY As Single
+    Dim kont As Object
+    
+    On Error Resume Next
+    Set kont = Me.Controls("fraDetay10")
+    If Err.Number <> 0 Then Set kont = Me
+    On Error GoTo 0
+    
+    On Error Resume Next
+    For i = kont.Controls.Count - 1 To 0 Step -1
+        If kont.Controls(i).Name <> "txtSira10" Then
+            kont.Controls.Remove (i)
+        End If
+    Next i
+    On Error GoTo 0
+    
+    kont.ScrollBars = 2
+    
+    On Error Resume Next
+    Set ws = ThisWorkbook.Sheets("ŞEHİRBİL" & pNo)
+    On Error GoTo 0
+    If ws Is Nothing Then
+        MsgBox "ŞEHİRBİL" & pNo & " isimli sayfa bulunamadı!", vbCritical, "Sayfa Hatası"
+        Exit Sub
+    End If
+    
+    Y = 10
+    ' --- BÖLÜM 1: KİŞİSEL BİLGİLER ---
+    Call BaslikOlustur(kont, "PERSONEL KİMLİK VE KURUM BİLGİLERİ", Y)
+    Y = Y + 30
+    
+    Call VeriSatiriOlustur(kont, "Adı Soyadı:", "B1", 10, Y, ws, True): Y = Y + 25
+    Call VeriSatiriOlustur(kont, "Ünvanı:", "B2", 10, Y, ws, True): Y = Y + 25
+    Call VeriSatiriOlustur(kont, "Kıdem/Derece:", "B3", 10, Y, ws, True): Y = Y + 25
+    Call VeriSatiriOlustur(kont, "Gündeliği:", "B4", 10, Y, ws, True)
+    
+    tY = Y - (25 * 3)
+    Call VeriSatiriOlustur(kont, "Dairesi:", "H1", 280, tY, ws, True): tY = tY + 25
+    Call VeriSatiriOlustur(kont, "Bütçe Yılı:", "H2", 280, tY, ws, True)
+    
+    Y = Y + 40
+    
+    ' --- BÖLÜM 2: YOLCULUK TABLOSU ---
+    Call BaslikOlustur(kont, "YOLCULUK VE ÖDEME DETAYLARI", Y)
+    Y = Y + 30
+    
+    For sat = 7 To 14
+        If ws.Range("B" & sat).value <> "" Then
+            Call VeriSatiriOlustur(kont, "Tarih:", "A" & sat, 10, Y, ws, True)
+            Y = Y + 22
+            
+            Call VeriSatiriOlustur(kont, "Güzergah:", "B" & sat, 10, Y, ws, True): Y = Y + 25
+            Call VeriSatiriOlustur(kont, "Gün Sayısı:", "C" & sat, 10, Y, ws, True): Y = Y + 25
+            
+            tY = Y - (25 * 1)
+            Call VeriSatiriOlustur(kont, "Araç:", "F" & sat, 280, tY, ws, True): tY = tY + 25
+            Call VeriSatiriOlustur(kont, "Tutar:", "H" & sat, 280, tY, ws, True): tY = tY + 25
+            Call VeriSatiriOlustur(kont, "Toplam:", "I" & sat, 280, tY, ws, True)
+            
+            Y = Y + 30
+        End If
+    Next sat
+    
+    Y = Y + 20
+    ' --- BÖLÜM 3: SAATLER VE GENEL TOPLAMLAR ---
+    Call BaslikOlustur(kont, "SİSTEM SAATLERİ VE KESİNTİLER", Y)
+    Y = Y + 30
+    
+    Call VeriSatiriOlustur(kont, "Yola Çıkış:", "B20", 10, Y, ws, True): Y = Y + 25
+    Call VeriSatiriOlustur(kont, "Varış Saati:", "B21", 10, Y, ws, True): Y = Y + 25
+    Call VeriSatiriOlustur(kont, "Ayrılış Saati:", "B22", 10, Y, ws, True): Y = Y + 25
+    Call VeriSatiriOlustur(kont, "Dönüş Saati:", "B23", 10, Y, ws, True)
+    
+    tY = Y - (25 * 3)
+    Call VeriSatiriOlustur(kont, "GENEL TOPLAM:", "I20", 280, tY, ws, True): tY = tY + 25
+    Call VeriSatiriOlustur(kont, "DV (Damga V.):", "I21", 280, tY, ws, True): tY = tY + 25
+    Call VeriSatiriOlustur(kont, "İTA (Kesinti):", "I22", 280, tY, ws, True)
+    
+    Y = Y + 40
+    ' --- BÖLÜM 4: ONAY BİLGİLERİ ---
+    Call BaslikOlustur(kont, "ONAY VE İMZA BİLGİLERİ", Y)
+    Y = Y + 30
+    Call VeriSatiriOlustur(kont, "Yetkili:", "D30", 10, Y, ws, True): Y = Y + 25
+    Call VeriSatiriOlustur(kont, "Ad Soyad:", "G34", 10, Y, ws, True): Y = Y + 25
+    Call VeriSatiriOlustur(kont, "Ünvanı:", "G35", 10, Y, ws, True): Y = Y + 25
+    Call VeriSatiriOlustur(kont, "İmza/Sayı:", "G36", 10, Y, ws, True)
+    
+    kont.ScrollHeight = Y + 60
+End Sub
+
+' --- YARDIMCI: BAŞLIK OLUŞTURUCU ---
+Sub BaslikOlustur(kont As Object, metin As String, Y As Single)
+    Dim l As MSForms.Label
+    Set l = kont.Controls.Add("Forms.Label.1")
+    With l
+        .Caption = metin: .Left = 10: .Top = Y: .Width = 540: .Height = 20
+        .Font.Bold = True: .Font.Size = 10: .ForeColor = RGB(255, 255, 255)
+        .BackColor = RGB(44, 62, 80): .TextAlign = 2: .SpecialEffect = 0
+    End With
+End Sub
+
+' --- YARDIMCI: VERİ SATIRI OLUŞTURUCU ---
+Sub VeriSatiriOlustur(kont As Object, etiket As String, hucre As String, X As Single, Y As Single, ws As Worksheet, Optional isEditable As Boolean = False)
+    Dim l As MSForms.Label, t As MSForms.TextBox
+    Set l = kont.Controls.Add("Forms.Label.1")
+    With l
+        .Caption = etiket: .Left = X: .Top = Y: .Width = 120: .Height = 15
+        .TextAlign = 3: .Font.Size = 9: .ForeColor = RGB(80, 80, 80)
+    End With
+    Set t = kont.Controls.Add("Forms.TextBox.1")
+    With t
+        .Left = X + 130: .Top = Y - 2: .Width = 130: .Height = 17
+        On Error Resume Next
+        .Text = ws.Range(hucre).Text
+        On Error GoTo 0
+        .Locked = Not isEditable
+        .BorderStyle = 1
+        .BackColor = IIf(isEditable, RGB(255, 255, 255), RGB(245, 245, 245))
+        .Font.Size = 9: .SpecialEffect = 0: .Tag = hucre
+    End With
+End Sub
+
+' --- VERİLERİ KAYDETME FONKSİYONU ---
+Sub VerileriSayfayaKaydet()
+    Dim ctrl As Control, ws As Worksheet
+    Dim targetWS As String: targetWS = "ŞEHİRBİL" & Trim(Me.txtSira10.Text)
+    
+    On Error Resume Next
+    Set ws = ThisWorkbook.Sheets(targetWS)
+    On Error GoTo 0
+    
+    If ws Is Nothing Then Exit Sub
+    
+    ' Tüm kontrolleri tara (Frame içindekiler dahil)
+    Dim c As Control
+    For Each c In Me.Controls
+        ' Eğer kontrol bir Frame ise onun içindekilere de bak
+        If TypeName(c) = "Frame" Then
+            Dim subCtrl As Control
+            For Each subCtrl In c.Controls
+                If TypeName(subCtrl) = "TextBox" And subCtrl.Tag <> "" Then
+                    ws.Range(subCtrl.Tag).value = subCtrl.Text
+                End If
+            Next subCtrl
+        Else
+            ' Frame dışında bir TextBox varsa onu da kaydet
+            If TypeName(c) = "TextBox" And c.Tag <> "" Then
+                ws.Range(c.Tag).value = c.Text
+            End If
+        End If
+    Next c
+End Sub

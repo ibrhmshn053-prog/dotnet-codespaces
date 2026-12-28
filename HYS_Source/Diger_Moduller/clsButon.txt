@@ -1,0 +1,34 @@
+﻿Attribute VB_Name = "clsButon"
+Attribute VB_Base = "0{FCFB3D2A-A0FA-1068-A738-08002B3371B5}"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = False
+Attribute VB_Exposed = False
+Attribute VB_TemplateDerived = False
+Attribute VB_Customizable = False
+Option Explicit
+Public WithEvents btn As MSForms.Label
+Attribute btn.VB_VarHelpID = -1
+Public btnID As String
+Public ParentForm As Object
+
+Private Sub btn_Click()
+    On Error Resume Next
+    If InStr(1, btnID, "DETAY_") > 0 Then
+        Dim pNo As Integer
+        pNo = Val(Replace(btnID, "DETAY_", ""))
+        Call ParentForm.DetayFormuAc(pNo)
+    Else
+        Select Case btnID
+            Case "KAYDET": Call ParentForm.btnKaydet_Click
+            Case "YAZDIR": Call ParentForm.btnYAZDIR_Click
+            Case "MAIL": Call ParentForm.btnMAIL_Click
+            Case "ONAY": Call ParentForm.btnONAY_Click
+            Case "EKLE": Call ParentForm.btnKisiEkle_Click
+            Case "GERI": Call ParentForm.btnGERI_Click
+            Case "KONTROL": Call ParentForm.btnKontrol_Click
+            Case "EBYS": Call ParentForm.btnEBYS_Kopyala_Click
+            Case "OTEL": Call ParentForm.btnotel
+        End Select
+    End If
+End Sub

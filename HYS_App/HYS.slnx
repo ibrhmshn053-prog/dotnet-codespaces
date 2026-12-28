@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="HYS.Domain/HYS.Domain.vbproj" />
+  <Project Path="HYS.Tests/HYS.Tests.csproj" />
+  <Project Path="HYS.Web/HYS.Web.csproj" />
+</Solution>

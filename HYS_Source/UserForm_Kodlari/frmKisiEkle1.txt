@@ -1,0 +1,222 @@
+﻿Attribute VB_Name = "frmKisiEkle1"
+Attribute VB_Base = "0{5C414944-793A-45AE-9541-F53FB3B0ADAE}{856640FB-21FE-48FA-850E-C3E5FAC9F79A}"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False
+Attribute VB_TemplateDerived = False
+Attribute VB_Customizable = False
+Option Explicit
+
+' --- SABİTLER (Sütun Düzeni) ---
+Private Const COL_SICIL As Integer = 1        ' A
+Private Const COL_AD As Integer = 2          ' B
+Private Const COL_SOYAD As Integer = 3       ' C
+Private Const COL_SUBE As Integer = 5        ' E
+Private Const COL_HESAP As Integer = 6       ' F
+Private Const COL_TC As Integer = 7          ' G
+Private Const COL_RUTBE As Integer = 9       ' I
+Private Const COL_DERECE As Integer = 10     ' J
+Private Const COL_EK_GOSTERGE As Integer = 11 ' K
+
+' --- DİNAMİK KONTROLLER ---
+Private WithEvents btnSorgula As MSForms.Label
+Attribute btnSorgula.VB_VarHelpID = -1
+Private WithEvents btnKaydet As MSForms.Label
+Attribute btnKaydet.VB_VarHelpID = -1
+Private WithEvents btnTemizle As MSForms.Label
+Attribute btnTemizle.VB_VarHelpID = -1
+Private WithEvents btnGeri As MSForms.Label
+Attribute btnGeri.VB_VarHelpID = -1
+
+Private txtYeniSicil As MSForms.TextBox
+Private txtYeniAd As MSForms.TextBox
+Private txtYeniSoyad As MSForms.TextBox
+Private txtYeniTC As MSForms.TextBox
+Private txtYeniHesapNo As MSForms.TextBox
+Private txtRutbe As MSForms.TextBox
+Private txtYeniDerece As MSForms.TextBox
+Private txtYeniEkGosterge As MSForms.TextBox
+Private txtFabrika As MSForms.TextBox
+Private lblDurum As MSForms.Label
+
+Private Sub UserForm_Initialize()
+    TasarimiOlustur
+End Sub
+
+Sub TasarimiOlustur()
+    ' Form Genel Ayarları
+    Me.Caption = "PERSONEL YÖNETİM PANELİ"
+    Me.BackColor = RGB(236, 240, 241)
+    Me.Width = 500
+    Me.Height = 450
+
+    ' --- SIDEBAR (Sol Menü) ---
+    Dim sidebar As MSForms.Label
+    Set sidebar = Me.Controls.Add("Forms.Label.1", "lblSidebar")
+    With sidebar
+        .BackColor = RGB(44, 62, 80)
+        .Left = 0: .Top = 0: .Width = 180: .Height = Me.InsideHeight
+    End With
+
+    ' Sidebar Butonları (Label olarak tasarlanmış butonlar)
+    Set btnSorgula = CreateSidebarBtn(" SORGULAMA YAP", 30)
+    Set btnKaydet = CreateSidebarBtn(" KAYDET / GÜNCELLE", 70)
+    Set btnTemizle = CreateSidebarBtn(" FORMU TEMİZLE", 110)
+    Set btnGeri = CreateSidebarBtn(" GERİ DÖN", 150)
+
+    ' --- VERİ GİRİŞ ALANI (Sağ Panel) ---
+    Dim xPos As Integer: xPos = 210
+    Dim yPos As Integer: yPos = 30
+    Dim fieldWidth As Integer: fieldWidth = 230
+
+    Set txtYeniSicil = CreateField("Sicil No:", yPos, xPos, fieldWidth)
+    Set txtYeniAd = CreateField("Adı:", yPos + 40, xPos, fieldWidth)
+    Set txtYeniSoyad = CreateField("Soyadı:", yPos + 80, xPos, fieldWidth)
+    Set txtYeniTC = CreateField("T.C. Kimlik:", yPos + 120, xPos, fieldWidth)
+    Set txtYeniHesapNo = CreateField("Hesap No:", yPos + 160, xPos, fieldWidth)
+    Set txtRutbe = CreateField("Rütbesi:", yPos + 200, xPos, fieldWidth)
+    Set txtYeniDerece = CreateField("Derece:", yPos + 240, xPos, fieldWidth)
+    Set txtYeniEkGosterge = CreateField("Ek Gösterge:", yPos + 280, xPos, fieldWidth)
+    Set txtFabrika = CreateField("Fabrika:", yPos + 320, xPos, fieldWidth)
+
+    ' Durum Etiketi
+    Set lblDurum = Me.Controls.Add("Forms.Label.1", "lblDurum")
+    With lblDurum
+        .Caption = "İşlem bekleniyor..."
+        .Left = 210: .Top = 370: .Width = 250: .Height = 20
+        .ForeColor = RGB(127, 140, 141): .TextAlign = fmTextAlignCenter: .Font.Italic = True
+    End With
+End Sub
+
+' --- YARDIMCI OLUŞTURUCULAR ---
+Private Function CreateSidebarBtn(txt As String, topPos As Integer) As MSForms.Label
+    Dim btn As MSForms.Label
+    Set btn = Me.Controls.Add("Forms.Label.1")
+    With btn
+        .Caption = txt
+        .BackColor = RGB(52, 73, 94): .ForeColor = RGB(255, 255, 255)
+        .Left = 10: .Top = topPos: .Width = 160: .Height = 30
+        .TextAlign = fmTextAlignCenter: .Font.Name = "Segoe UI": .Font.Size = 9: .Font.Bold = True
+        .BorderStyle = fmBorderStyleNone
+    End With
+    Set CreateSidebarBtn = btn
+End Function
+
+Private Function CreateField(lblTxt As String, topPos As Integer, lLeft As Integer, tWidth As Integer) As MSForms.TextBox
+    Dim lbl As MSForms.Label, txt As MSForms.TextBox
+    Set lbl = Me.Controls.Add("Forms.Label.1")
+    With lbl
+        .Caption = lblTxt: .Left = lLeft: .Top = topPos + 3: .Width = 80: .Font.Name = "Segoe UI"
+    End With
+    Set txt = Me.Controls.Add("Forms.TextBox.1")
+    With txt
+        .Left = lLeft + 85: .Top = topPos: .Width = tWidth - 85: .Height = 20: .BorderStyle = fmBorderStyleSingle
+    End With
+    Set CreateField = txt
+End Function
+
+' --- BUTON EVENTLERİ ---
+
+Private Sub btnSorgula_Click()
+    On Error GoTo ErrorHandler
+    Dim wsListe As Worksheet: Set wsListe = ThisWorkbook.Sheets("HESAP")
+    Dim bul As Range
+    If Trim(txtYeniSicil.Text) = "" Then
+        MsgBox "Lütfen sicil no giriniz!", vbExclamation: Exit Sub
+    End If
+    Set bul = wsListe.Columns(COL_SICIL).Find(What:=txtYeniSicil.Text, LookIn:=xlValues, LookAt:=xlWhole)
+    If Not bul Is Nothing Then
+        txtYeniAd.Text = bul.Offset(0, COL_AD - COL_SICIL).value
+        txtYeniSoyad.Text = bul.Offset(0, COL_SOYAD - COL_SICIL).value
+        txtYeniHesapNo.Text = bul.Offset(0, COL_HESAP - COL_SICIL).value
+        txtYeniTC.Text = bul.Offset(0, COL_TC - COL_SICIL).value
+        txtRutbe.Text = bul.Offset(0, COL_RUTBE - COL_SICIL).value
+        txtYeniDerece.Text = bul.Offset(0, COL_DERECE - COL_SICIL).Text
+        txtYeniEkGosterge.Text = bul.Offset(0, COL_EK_GOSTERGE - COL_SICIL).value
+        txtFabrika.Text = bul.Offset(0, 7 - COL_SICIL).value
+        UpdateUI True
+    Else
+        UpdateUI False
+        ClearFields True
+    End If
+    Exit Sub
+ErrorHandler:
+    MsgBox "Hata: " & Err.Description, vbCritical
+End Sub
+
+Private Sub btnKaydet_Click()
+    On Error GoTo ErrorHandler
+    Dim wsListe As Worksheet: Set wsListe = ThisWorkbook.Sheets("HESAP")
+    Dim bul As Range, hedefSatir As Long
+    If Trim(txtYeniSicil.Text) = "" Or Trim(txtYeniAd.Text) = "" Then
+        MsgBox "Sicil ve Ad zorunludur!", vbCritical: Exit Sub
+    End If
+    Set bul = wsListe.Columns(COL_SICIL).Find(What:=txtYeniSicil.Text, LookIn:=xlValues, LookAt:=xlWhole)
+    If Not bul Is Nothing Then
+        If MsgBox("Güncellemek istiyor musunuz?", vbYesNo + vbQuestion) = vbNo Then Exit Sub
+        hedefSatir = bul.row
+    Else
+        hedefSatir = wsListe.Cells(wsListe.Rows.Count, COL_SICIL).End(xlUp).row + 1
+    End If
+    WriteDataToSheet wsListe, hedefSatir
+    MsgBox "Kayıt Başarılı!", vbInformation
+    KutulariTemizle
+    Exit Sub
+ErrorHandler:
+    MsgBox "Kayıt Hatası: " & Err.Description, vbCritical
+End Sub
+
+Private Sub btnTemizle_Click()
+    KutulariTemizle
+End Sub
+
+Private Sub btnGERI_Click()
+    Unload Me
+End Sub
+
+' --- YARDIMCI FONKSİYONLAR ---
+
+Private Sub WriteDataToSheet(ws As Worksheet, row As Long)
+    Dim subeKodu As String
+    subeKodu = IIf(ws.Range("Z1").value = "", "1298", ws.Range("Z1").value)
+    With ws
+        .Cells(row, COL_SICIL).value = txtYeniSicil.Text
+        .Cells(row, COL_SUBE).value = subeKodu
+        .Cells(row, COL_AD).value = txtYeniAd.Text
+        .Cells(row, COL_SOYAD).value = txtYeniSoyad.Text
+        .Cells(row, COL_HESAP).value = txtYeniHesapNo.Text
+        .Cells(row, COL_TC).value = txtYeniTC.Text
+        .Cells(row, COL_RUTBE).value = txtRutbe.Text
+        .Cells(row, COL_DERECE).value = txtYeniDerece.Text
+        .Cells(row, COL_EK_GOSTERGE).value = txtYeniEkGosterge.Text
+    End With
+End Sub
+
+Private Sub UpdateUI(isUpdateMode As Boolean)
+    If isUpdateMode Then
+        lblDurum.Caption = "Personel bulundu. Güncelleyebilirsiniz."
+        lblDurum.ForeColor = vbBlue
+        btnKaydet.BackColor = RGB(255, 255, 150) ' Sarıya döner
+        btnKaydet.ForeColor = vbBlack
+    Else
+        lblDurum.Caption = "Sistemde kayıt yok. Yeni kayıt oluşturun."
+        lblDurum.ForeColor = vbRed
+        btnKaydet.BackColor = RGB(52, 73, 94)
+        btnKaydet.ForeColor = RGB(255, 255, 255)
+    End If
+End Sub
+
+Private Sub ClearFields(keepSicil As Boolean)
+    If Not keepSicil Then txtYeniSicil.Text = ""
+    txtYeniAd.Text = "": txtYeniSoyad.Text = "": txtYeniTC.Text = ""
+    txtYeniHesapNo.Text = "": txtYeniDerece.Text = "": txtYeniEkGosterge.Text = ""
+    txtRutbe.Text = "": txtFabrika.Text = ""
+End Sub
+
+Private Sub KutulariTemizle()
+    ClearFields False
+    lblDurum.Caption = "Form temizlendi."
+    lblDurum.ForeColor = RGB(127, 140, 141)
+    UpdateUI False
+End Sub

@@ -1,0 +1,181 @@
+﻿Attribute VB_Name = "frmDetaySayfasi"
+Attribute VB_Base = "0{129EDD29-81A5-4F02-BE6E-90D1EDCE4C46}{9EB7F577-48B3-4FF4-AFA3-088739D1F84F}"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False
+Attribute VB_TemplateDerived = False
+Attribute VB_Customizable = False
+Option Explicit
+Dim pNo As String
+
+Private Sub txtSira1_Change()
+
+End Sub
+
+Private Sub UserForm_Initialize()
+    ' Form ilk yüklendiğinde txtSira1'in dolu olup olmadığını kontrol et
+    ' Eğer dışarıdan (ana makrodan) veri gönderiyorsanız burası boş kalabilir.
+End Sub
+
+' --- FORM KAPANIŞI ---
+Private Sub UserForm_QueryClose(Cancel As Integer, CloseMode As Integer)
+    On Error Resume Next
+    ' Fare tekerleği kancasını kaldır (Modüldeki fonksiyon)
+    Call UnhookMouseWheel
+    On Error GoTo 0
+    
+    If CloseMode = 0 Then Unload Me
+End Sub
+
+' --- FORM AKTİF OLDUĞUNDA ---
+Private Sub UserForm_Activate()
+    ' 1. Fare tekerleği kancasını başlat (Sadece Modül'de kodlar varsa çalışır)
+    On Error Resume Next
+    Call HookMouseWheel(Me.Caption)
+    On Error GoTo 0
+    
+    ' 2. pNo değerini kontrol et
+    pNo = Trim(Me.txtSira1.Text)
+    If pNo = "" Then
+        MsgBox "Lütfen geçerli bir sıra numarası giriniz!", vbExclamation, "Hata"
+        Exit Sub
+    End If
+    
+    ' 3. Formu doldur
+    Call DinamikFormuOlustur(pNo)
+End Sub
+
+' --- ANA DİNAMİK OLUŞTURMA FONKSİYONU ---
+Sub DinamikFormuOlustur(pNo As String)
+    Dim ws As Worksheet, i As Integer
+    Dim X As Single, Y As Single, tY As Single
+    Dim kont As Object
+    
+    ' 1. KONTEYNER BELİRLEME (Frame varsa Frame'i, yoksa Form'u kullan)
+    On Error Resume Next
+    Set kont = Me.Controls("fraDetay")
+    If Err.Number <> 0 Then Set kont = Me
+    On Error GoTo 0
+    
+    ' 2. TEMİZLİK VE HAZIRLIK
+    ' Mevcut dinamik kontrolleri sil
+    For i = kont.Controls.Count - 1 To 0 Step -1
+        ' Sadece dinamik eklenenleri silmek için isim kontrolü eklenebilir
+        ' Şimdilik hepsini siliyoruz (Frame içindeyse güvenlidir)
+        kont.Controls.Remove (i)
+    Next i
+    
+    kont.ScrollBars = 2 ' Vertical Scroll
+    
+    ' 3. SAYFA BAĞLANTISI
+    On Error Resume Next
+    Set ws = ThisWorkbook.Sheets("BİLDİRİM" & pNo)
+    On Error GoTo 0
+    
+    If ws Is Nothing Then
+        MsgBox "BİLDİRİM" & pNo & " isimli sayfa bulunamadı!", vbCritical, "Sayfa Hatası"
+        Exit Sub
+    End If
+
+    ' 4. VERİLERİ YERLEŞTİRME
+    Y = 10
+    
+    ' --- BÖLÜM 1: KİŞİSEL BİLGİLER ---
+    Call BaslikOlustur(kont, "PERSONEL " & pNo & " - KİŞİSEL VE KURUM BİLGİLERİ", Y): Y = Y + 30
+    
+    Call VeriSatiriOlustur(kont, "Ad Soyad:", "B14", 10, Y, ws): Y = Y + 25
+    Call VeriSatiriOlustur(kont, "Ünvanı:", "B15", 10, Y, ws): Y = Y + 25
+    Call VeriSatiriOlustur(kont, "Kadro Derecesi:", "B16", 10, Y, ws): Y = Y + 25
+    Call VeriSatiriOlustur(kont, "Gündelik Tutarı:", "B18", 10, Y, ws): Y = Y + 25
+    
+    tY = Y - 100
+    Call VeriSatiriOlustur(kont, "Kurum (Daire):", "J16", 280, tY, ws): tY = tY + 25
+    Call VeriSatiriOlustur(kont, "Bütçe Yılı:", "J17", 280, tY, ws)
+    
+    Y = Y + 20
+    
+    ' --- BÖLÜM 2: YOLCULUK DETAYLARI ---
+    Call BaslikOlustur(kont, "YOLCULUK DETAYLARI", Y): Y = Y + 30
+    
+    Call VeriSatiriOlustur(kont, "Güzergah Gidiş:", "B21", 10, Y, ws): Y = Y + 25
+    Call VeriSatiriOlustur(kont, "Güzergah Geliş:", "B22", 10, Y, ws): Y = Y + 25
+    Call VeriSatiriOlustur(kont, "Gün Sayısı:", "C21", 10, Y, ws): Y = Y + 25
+    Call VeriSatiriOlustur(kont, "Gidiş Tarihi:", "A21", 10, Y, ws): Y = Y + 25
+    Call VeriSatiriOlustur(kont, "Gidiş Saati:", "K21", 10, Y, ws): Y = Y + 25
+    Call VeriSatiriOlustur(kont, "Geliş Tarihi:", "A22", 10, Y, ws): Y = Y + 25
+    Call VeriSatiriOlustur(kont, "Dönüş Saati:", "L22", 10, Y, ws): Y = Y + 25
+    
+    tY = Y - 175
+    Call VeriSatiriOlustur(kont, "Bir Günlük Tutar:", "E21", 280, tY, ws): tY = tY + 25
+    Call VeriSatiriOlustur(kont, "Yol Gündelik Toplam:", "E21", 280, tY, ws): tY = tY + 25
+    Call VeriSatiriOlustur(kont, "Yol Gideri Gidiş:", "H21", 280, tY, ws): tY = tY + 25
+    Call VeriSatiriOlustur(kont, "Yol Gideri Dönüş:", "H22", 280, tY, ws): tY = tY + 25
+    Call VeriSatiriOlustur(kont, "Satır Genel Toplam:", "J21", 280, tY, ws): tY = tY + 25
+    Call VeriSatiriOlustur(kont, "Araç Gidiş (S/R):", "F21", 280, tY, ws): tY = tY + 25
+    Call VeriSatiriOlustur(kont, "Araç Dönüş (S/R):", "F22", 280, tY, ws)
+    
+    Y = Y + 20
+    
+    ' --- BÖLÜM 3: ZARURİ GÜZERGAHLAR ---
+    Call BaslikOlustur(kont, "ZARURİ GÜZERGAHLAR VE MASRAFLAR", Y): Y = Y + 30
+    For i = 1 To 10
+        Call VeriSatiriOlustur(kont, "Güzergah " & i & ":", "G" & (23 + i), 10, Y, ws): Y = Y + 25
+        Call VeriSatiriOlustur(kont, "Ücret " & i & ":", "J" & (23 + i), 280, Y - 25, ws)
+    Next i
+    
+    Y = Y + 20
+    
+    ' --- BÖLÜM 4: ÖDEME VE TOPLAMLAR ---
+    Call BaslikOlustur(kont, "ÖDEME VE TOPLAMLAR", Y): Y = Y + 30
+    Call VeriSatiriOlustur(kont, "Otel Ücreti:", "J34", 10, Y, ws): Y = Y + 25
+    Call VeriSatiriOlustur(kont, "Alt Toplam Genel:", "J36", 10, Y, ws): Y = Y + 25
+    Call VeriSatiriOlustur(kont, "Avans Kesintisi:", "J37", 10, Y, ws): Y = Y + 25
+    Call VeriSatiriOlustur(kont, "Tahakkuk Eden:", "J38", 10, Y, ws): Y = Y + 25
+    Call VeriSatiriOlustur(kont, "Damga Vergisi:", "J39", 10, Y, ws): Y = Y + 25
+    Call VeriSatiriOlustur(kont, "İtibari Tutar (İTA):", "J40", 10, Y, ws): Y = Y + 25
+    Call VeriSatiriOlustur(kont, "Basım Tarihi:", "K54", 10, Y, ws): Y = Y + 25
+    
+    ' Kaydırma alanını toplam yüksekliğe göre ayarla
+    kont.ScrollHeight = Y + 30
+End Sub
+
+' --- YARDIMCI: BAŞLIK OLUŞTURUCU ---
+Sub BaslikOlustur(kont As Object, metin As String, Y As Single)
+    Dim l As MSForms.Label
+    Set l = kont.Controls.Add("Forms.Label.1")
+    With l
+        .Caption = metin
+        .Left = 10: .Top = Y: .Width = 540: .Height = 20
+        .Font.Bold = True: .Font.Size = 10
+        .ForeColor = RGB(255, 255, 255)
+        .BackColor = RGB(44, 62, 80) ' Modern Koyu Lacivert/Gri
+        .BorderStyle = 0: .TextAlign = 2 ' Center
+        .SpecialEffect = 0
+    End With
+End Sub
+
+' --- YARDIMCI: VERİ SATIRI OLUŞTURUCU ---
+Sub VeriSatiriOlustur(kont As Object, etiket As String, hucre As String, X As Single, Y As Single, ws As Worksheet)
+    Dim l As MSForms.Label, t As MSForms.TextBox
+    
+    ' Etiket (Label)
+    Set l = kont.Controls.Add("Forms.Label.1")
+    With l
+        .Caption = etiket
+        .Left = X: .Top = Y: .Width = 120: .Height = 15
+        .TextAlign = 3: .Font.Size = 9: .ForeColor = RGB(80, 80, 80)
+    End With
+    
+    ' Veri Alanı (TextBox)
+    Set t = kont.Controls.Add("Forms.TextBox.1")
+    With t
+        .Left = X + 130: .Top = Y - 2: .Width = 130: .Height = 17
+        .Text = ws.Range(hucre).Text
+        .Locked = True
+        .BorderStyle = 1
+        .BackColor = RGB(245, 245, 245)
+        .Font.Size = 9
+        .SpecialEffect = 0 ' Flat görünüm
+    End With
+End Sub

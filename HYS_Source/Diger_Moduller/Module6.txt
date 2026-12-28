@@ -1,0 +1,14 @@
+﻿Attribute VB_Name = "Module6"
+' Her türlü veri tipini kabul eden "Yutucu" MsgBox fonksiyonu
+Public Function MsgBox(ParamArray Args() As Variant) As VbMsgBoxResult
+    ' Bu fonksiyon içine ne gelirse gelsin (Metin, ikon, başlık)
+    ' hiçbirini ekrana basmaz, sadece arka plana (Immediate Window) yazar.
+    
+    On Error Resume Next
+    If UBound(Args) >= 0 Then
+        Debug.Print "Susturulan Mesaj: " & Args(0)
+    End If
+    
+    ' Standart bir sonuç döndürür (kodların devam etmesi için)
+    MsgBox = vbOK
+End Function

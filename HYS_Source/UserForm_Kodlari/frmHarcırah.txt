@@ -1,0 +1,427 @@
+﻿Attribute VB_Name = "frmHarcırah"
+Attribute VB_Base = "0{76A35B20-5A4D-4642-B825-4246ADA6FBDF}{F9401543-6805-4517-8B98-ECF024411427}"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False
+Attribute VB_TemplateDerived = False
+Attribute VB_Customizable = False
+Option Explicit
+
+' --- GLOBAL DEĞİŞKENLER ---
+Dim tumListe() As String
+Dim sicilHandlers As New Collection
+Dim btnHandlers As New Collection
+Dim detayHandlers As New Collection
+Public MesajlarSusturulsun As Boolean
+
+Private Sub UserForm_Initialize()
+    ' Görsel Ayarlar
+    Me.Caption = "GÖREV BİLDİRİM VE BEYAN PANELİ"
+    Me.BackColor = RGB(236, 240, 241)
+    On Error Resume Next
+    Me.StartUpPosition = 0
+    Me.Left = 0: Me.Top = 0
+    Me.Width = Application.Width
+    Me.Height = Application.Height
+    On Error GoTo 0
+    
+    TasarimiOlustur
+    Call btnKontrol_Click
+End Sub
+
+' --- TASARIM FONKSİYONU ---
+Sub TasarimiOlustur()
+    Dim i As Integer, p As Integer, j As Integer
+    Dim sidebar As MSForms.Label, mainFrame As MSForms.Frame
+    Dim basliklar As Variant, toplamEleman As Integer, sayac As Integer
+    Dim COL_WIDTH As Single, L_W As Single, T_W As Single
+    Dim xOffset As Single, yOzel As Single
+    
+    Set sidebar = Me.Controls.Add("Forms.Label.1", "lblSidebar")
+    With sidebar
+        .BackColor = RGB(44, 62, 80)
+        .Left = 0: .Top = 0: .Width = 200: .Height = Me.InsideHeight
+    End With
+    
+    CreateSidebarBtn "VERİLERİ KAYDET", 30, "KAYDET"
+    CreateSidebarBtn "BELGELERİ YAZDIR", 70, "YAZDIR"
+    CreateSidebarBtn "MAİL GÖNDER", 110, "MAIL"
+    CreateSidebarBtn "ISLAK İMZALI ONAY FORMU", 150, "ONAY"
+    CreateSidebarBtn "GERİ DÖN", 190, "GERI"
+    CreateSidebarBtn "HATALARI KONTROL ET", 225, "KONTROL"
+    CreateSidebarBtn "EBYS FORMATI OLUŞTUR", 260, "EBYS"
+    CreateSidebarBtn "OTEL ÜCRET TABLOSU", 295, "OTEL"
+    
+    Set mainFrame = Me.Controls.Add("Forms.Frame.1", "frmMain")
+    With mainFrame
+        .Caption = "PERSONEL BEYAN DETAYLARI"
+        .Left = 220: .Top = 20
+        .Width = Me.InsideWidth - 250
+        .Height = Me.InsideHeight - 50
+        .ScrollBars = fmScrollBarsBoth
+        .ScrollHeight = 2000
+        .BackColor = RGB(255, 255, 255)
+    End With
+    
+    COL_WIDTH = (mainFrame.Width - 40) / 4
+    
+    basliklar = Array("GÖREVE GİDİLEN YER", "GÖREV MAKSADI", "AVANS TUTARI TL", "YOLA ÇIKIŞ TARİHİ", "YOLA ÇIKIŞ SAATİ", "VARIŞ TARİHİ", "VARIŞ SAATİ", "DÖNÜŞ TARİHİ", "DÖNÜŞ SAATİ", "İSTANBUL VARIŞ TARİHİ", "İSTANBUL VARIŞ SAATİ", "GİDİŞ ARAÇ SİVİL/RESMİ", "DÖNÜŞ ARAÇ SİVİL/RESMİ", "YOL ÜCRETİ - GİDİŞ", "YOL ÜCRETİ - DÖNÜŞ", "SİVİL ARAÇ GÜN - GİDİŞ", "SİVİL ARAÇ GÜN - DÖNÜŞ", "OTEL GÜN", "OTEL ÜCRETİ", "ZARURİ (GENEL)", "ZARURİ GÜN SAYISI", "GÖREV AÇIKLAMALARI")
+    toplamEleman = (UBound(basliklar) + 1) + (10 * 2)
+    ReDim tumListe(toplamEleman - 1)
+    
+    For i = 0 To UBound(basliklar): tumListe(i) = basliklar(i): Next i
+    sayac = UBound(basliklar) + 1
+    For i = 1 To 10
+        tumListe(sayac) = "ZARURİ GÜZERGAH - " & i
+        tumListe(sayac + 1) = "ZARURİ ÜCRET - " & i
+        sayac = sayac + 2
+    Next i
+    
+    For p = 1 To 4
+        xOffset = 20 + ((p - 1) * COL_WIDTH)
+        
+        With mainFrame.Controls.Add("Forms.Label.1")
+            .Caption = "SİCİL:": .Left = xOffset: .Top = 10: .Width = 40: .Font.Bold = True: .Font.Size = 8
+        End With
+        
+        Dim txtSBox As MSForms.TextBox
+        Set txtSBox = mainFrame.Controls.Add("Forms.TextBox.1", "txtSicil" & p)
+        With txtSBox
+            .Left = xOffset + 45: .Top = 8: .Width = COL_WIDTH * 0.4: .Height = 18: .BorderStyle = 1
+        End With
+        
+        Dim btnBildirim As MSForms.Label
+        Set btnBildirim = mainFrame.Controls.Add("Forms.Label.1", "btnDetay" & p)
+        With btnBildirim
+            .Caption = "BİLDİRİM": .Left = xOffset + (COL_WIDTH * 0.4) + 50: .Top = 8: .Width = 60: .Height = 18
+            .BackColor = RGB(41, 128, 185): .ForeColor = RGB(255, 255, 255)
+            .TextAlign = fmTextAlignCenter: .Font.Bold = True: .Font.Size = 7: .BorderStyle = 1
+        End With
+        
+        Dim hS As clsSicil: Set hS = New clsSicil
+        Set hS.txtSicil = txtSBox: hS.pNo = p: Set hS.ParentForm = Me
+        sicilHandlers.Add hS
+        
+        Dim hBDet As clsButon: Set hBDet = New clsButon
+        Set hBDet.btn = btnBildirim: hBDet.btnID = "DETAY_" & p: Set hBDet.ParentForm = Me
+        btnHandlers.Add hBDet
+        
+        Dim infoL As Variant, infoT As Variant
+        infoL = Array("BİRİM", "RÜTBE", "AD", "SOYAD", "TC NO", "HESAP NO", "DERECE", "EK GÖS.", "GÜNLÜK")
+        infoT = Array("txtBirim", "txtRutbe", "txtAd", "txtSoyad", "txtTC", "txtHesapNo", "txtDerece", "txtEkGosterge", "txtGunluk")
+        
+        For i = 0 To UBound(infoL)
+            With mainFrame.Controls.Add("Forms.Label.1")
+                .Caption = infoL(i) & ":": .Left = xOffset: .Top = 35 + (i * 20): .Width = 60: .Font.Size = 7
+            End With
+            With mainFrame.Controls.Add("Forms.TextBox.1", infoT(i) & p)
+                .Left = xOffset + 65: .Top = 33 + (i * 20): .Width = COL_WIDTH * 0.6: .Height = 15: .BorderStyle = 1: .BackColor = RGB(245, 245, 245)
+            End With
+        Next i
+        
+        L_W = COL_WIDTH * 0.4: T_W = COL_WIDTH * 0.5
+        For j = 0 To UBound(tumListe)
+            With mainFrame.Controls.Add("Forms.Label.1")
+                .Caption = tumListe(j): .Left = xOffset: .Top = 230 + (j * 22): .Width = L_W: .Font.Size = 7
+            End With
+            With mainFrame.Controls.Add("Forms.TextBox.1", "txtDet" & j & p)
+                .Left = xOffset + L_W + 5: .Top = 228 + (j * 22): .Width = T_W: .Height = 15: .BorderStyle = 1
+            End With
+        Next j
+        
+        yOzel = 230 + ((UBound(tumListe) + 2) * 22)
+        With mainFrame.Controls.Add("Forms.Label.1")
+            .Caption = "SAYFA NOTU:": .Left = xOffset: .Top = yOzel: .Width = L_W: .Font.Size = 7
+        End With
+        With mainFrame.Controls.Add("Forms.TextBox.1", "txtOzelAciklama" & p)
+            .Left = xOffset + L_W + 5: .Top = yOzel: .Width = T_W: .Height = 60: .BorderStyle = 1: .MultiLine = True
+        End With
+    Next p
+    YukleBaslangicVerileri
+End Sub
+
+Private Function CreateSidebarBtn(txt As String, topPos As Integer, id As String) As MSForms.Label
+    Dim btn As MSForms.Label
+    Set btn = Me.Controls.Add("Forms.Label.1")
+    With btn
+        .Caption = txt: .BackColor = RGB(52, 73, 94): .ForeColor = RGB(255, 255, 255)
+        .Left = 10: .Top = topPos: .Width = 180: .Height = 30
+        .TextAlign = fmTextAlignCenter: .Font.Name = "Segoe UI": .Font.Size = 9: .Font.Bold = True
+    End With
+    Dim bH As clsButon: Set bH = New clsButon
+    Set bH.btn = btn: bH.btnID = id: Set bH.ParentForm = Me
+    btnHandlers.Add bH
+    Set CreateSidebarBtn = btn
+End Function
+
+Public Sub BilgileriGetir(ByVal sicilNo As String, ByVal pNo As Integer)
+    Dim wsListe As Worksheet, wsBeyan As Worksheet, bul As Range
+    Dim sutunHarfi As String, i As Integer
+    Dim mainFrame As MSForms.Frame: Set mainFrame = Me.Controls("frmMain")
+    Set wsListe = ThisWorkbook.Sheets("HESAP")
+    Set wsBeyan = ThisWorkbook.Sheets("BEYAN")
+    sutunHarfi = Chr(75 + pNo)
+    wsBeyan.Range(sutunHarfi & "21").value = sicilNo
+    
+    Set bul = wsListe.Columns("A").Find(What:=sicilNo, LookIn:=xlValues, LookAt:=xlWhole)
+    If bul Is Nothing Then Set bul = wsListe.Columns("A").Find(What:=Val(sicilNo), LookIn:=xlValues, LookAt:=xlWhole)
+    
+    If Not bul Is Nothing Then
+        On Error Resume Next
+        mainFrame.Controls("txtBirim" & pNo).Text = wsBeyan.Range(sutunHarfi & "22").value
+        mainFrame.Controls("txtRutbe" & pNo).Text = bul.Offset(0, 8).value
+        mainFrame.Controls("txtAd" & pNo).Text = bul.Offset(0, 1).value
+        mainFrame.Controls("txtSoyad" & pNo).Text = bul.Offset(0, 2).value
+        mainFrame.Controls("txtTC" & pNo).Text = bul.Offset(0, 6).value
+        mainFrame.Controls("txtHesapNo" & pNo).Text = bul.Offset(0, 5).value
+        mainFrame.Controls("txtDerece" & pNo).Text = bul.Offset(0, 9).Text
+        mainFrame.Controls("txtEkGosterge" & pNo).Text = bul.Offset(0, 10).value
+        mainFrame.Controls("txtGunluk" & pNo).Text = wsBeyan.Range(sutunHarfi & "29").value
+        For i = 0 To UBound(tumListe)
+            mainFrame.Controls("txtDet" & i & pNo).Text = wsBeyan.Range(sutunHarfi & (32 + i)).Text
+        Next i
+        mainFrame.Controls("txtOzelAciklama" & pNo).Text = wsBeyan.Range(sutunHarfi & "75").value
+        On Error GoTo 0
+    Else
+        Call TemizleKontroller(pNo)
+    End If
+End Sub
+
+Private Sub TemizleKontroller(pNo As Integer)
+    Dim mainFrame As MSForms.Frame: Set mainFrame = Me.Controls("frmMain")
+    On Error Resume Next
+    mainFrame.Controls("txtBirim" & pNo).Text = "": mainFrame.Controls("txtRutbe" & pNo).Text = ""
+    mainFrame.Controls("txtAd" & pNo).Text = "": mainFrame.Controls("txtSoyad" & pNo).Text = ""
+    mainFrame.Controls("txtTC" & pNo).Text = "": mainFrame.Controls("txtHesapNo" & pNo).Text = ""
+    mainFrame.Controls("txtDerece" & pNo).Text = "": mainFrame.Controls("txtEkGosterge" & pNo).Text = ""
+    mainFrame.Controls("txtGunluk" & pNo).Text = ""
+    Dim i As Integer
+    For i = 0 To UBound(tumListe): mainFrame.Controls("txtDet" & i & pNo).Text = "": Next i
+    mainFrame.Controls("txtOzelAciklama" & pNo).Text = ""
+End Sub
+
+Public Sub btnKaydet_Click()
+    Dim wsB As Worksheet: Set wsB = ThisWorkbook.Sheets("BEYAN")
+    Dim p As Integer, i As Integer, sutun As String, satir As Long
+    Dim mainFrame As MSForms.Frame: Set mainFrame = Me.Controls("frmMain")
+    
+    Application.EnableEvents = False
+    Application.ScreenUpdating = False
+    Application.Calculation = xlCalculationManual
+    Application.DisplayAlerts = False
+    
+    On Error GoTo HataYonetimi
+
+    For p = 1 To 4
+        sutun = Chr(75 + p)
+        wsB.Range(sutun & "22").value = mainFrame.Controls("txtBirim" & p).Text
+        For i = 0 To UBound(tumListe)
+            satir = 32 + i
+            wsB.Range(sutun & satir).value = mainFrame.Controls("txtDet" & i & p).Text
+        Next i
+        wsB.Range(sutun & "75").value = mainFrame.Controls("txtOzelAciklama" & p).Text
+    Next p
+    
+    ' --- RENKLENDİRME SÜRECİ ---
+    MesajlarSusturulsun = True
+    Application.Calculate
+    
+    On Error Resume Next
+    Call Sheets("BEYAN").SadeceKontrolEt
+    Call ResetTextBoxColors
+    
+    For p = 1 To 4
+        Dim sH As String: sH = Chr(75 + p)
+        Dim infoT As Variant: infoT = Array("txtBirim", "txtRutbe", "txtAd", "txtSoyad", "txtTC", "txtHesapNo", "txtDerece", "txtEkGosterge", "txtGunluk")
+        For i = 0 To 8
+            Dim tBox As Object: Set tBox = mainFrame.Controls(infoT(i) & p)
+            If IsRed(wsB.Range(sH & (22 + i)).DisplayFormat.Interior.Color) Then
+                tBox.BackColor = RGB(255, 200, 200)
+            End If
+        Next i
+        For i = 0 To UBound(tumListe)
+            Dim dBox As Object: Set dBox = mainFrame.Controls("txtDet" & i & p)
+            If IsRed(wsB.Range(sH & (32 + i)).DisplayFormat.Interior.Color) Then
+                dBox.BackColor = RGB(255, 200, 200)
+            End If
+        Next i
+    Next p
+    On Error GoTo 0
+    MesajlarSusturulsun = False
+
+HataYonetimi:
+    Application.Calculation = xlCalculationAutomatic
+    Application.EnableEvents = True
+    Application.DisplayAlerts = True
+    Application.ScreenUpdating = True
+    Me.Repaint
+    If Err.Number <> 0 Then MsgBox "Kayıt Sırasında Hata: " & Err.Description
+End Sub
+
+' ... (SayfayiYazdir, btnMAIL_Click, btnGERI_Click, btnONAY_Click, DetayFormuAc, YukleBaslangicVerileri kodlarınız aynen kalabilir) ...
+' (Kod kalabalığı olmaması için bunları burada kısalttum, kendi orijinal kodunuzdaki gibi bırakın)
+
+Public Sub btnMAIL_Click()
+    Dim OutApp As Object, OutMail As Object, TempFolder As String, TempFileName As String, tempWB As Workbook
+    On Error Resume Next
+    ThisWorkbook.Save
+    TempFolder = Environ("TEMP") & "\"
+    TempFileName = TempFolder & "Gorev_Bildirimi_" & Format(Now, "yyyymmdd_hhmmss") & ".xlsx"
+    Set tempWB = Workbooks.Add
+    ThisWorkbook.Sheets.Copy After:=tempWB.Sheets(tempWB.Sheets.Count)
+    tempWB.Sheets(1).Delete
+    tempWB.SaveAs Filename:=TempFileName, FileFormat:=51: tempWB.Close False
+    Set OutApp = CreateObject("Outlook.Application"): Set OutMail = OutApp.CreateItem(0)
+    With OutMail
+        .To = "dagistanli.s@dzkk.tsk": .Subject = "Görev Bildirimleri - " & Date
+        .Body = "Sayın İlgili," & vbCrLf & vbCrLf & "Ekli dosyada makrosuz veri listesi sunulmuştur."
+        .Attachments.Add TempFileName: .Display
+    End With
+    MsgBox "Mail hazırlandı!", vbInformation
+End Sub
+
+Public Sub btnGERI_Click()
+    If MsgBox("Çıkmadan önce kaydetmek ister misiniz?", vbYesNo + vbQuestion) = vbYes Then
+        ThisWorkbook.Save
+    End If
+    Unload Me
+End Sub
+
+Public Sub btnONAY_Click(): On Error Resume Next: frmona.Show: End Sub
+
+Public Sub DetayFormuAc(ByVal pNo As Integer)
+    On Error GoTo HataYonetimi
+    Load frmDetaySayfasi
+    frmDetaySayfasi.txtSira1.Text = CStr(pNo)
+    frmDetaySayfasi.Caption = "BİLDİRİM " & pNo & " ÖZEL SAYFASI"
+    frmDetaySayfasi.Show vbModeless
+    Exit Sub
+HataYonetimi:
+    MsgBox "Hata: " & Err.Description, vbCritical
+End Sub
+
+Private Sub YukleBaslangicVerileri()
+    Dim wsB As Worksheet: Set wsB = ThisWorkbook.Sheets("BEYAN")
+    Dim sCols As Variant: sCols = Array("L21", "M21", "N21", "O21")
+    Dim i As Integer
+    On Error Resume Next
+    For i = 0 To 3
+        Dim sVal As String: sVal = wsB.Range(sCols(i)).value
+        If sVal <> "" Then
+            Me.Controls("frmMain").Controls("txtSicil" & (i + 1)).Text = sVal
+            BilgileriGetir sVal, i + 1
+        End If
+    Next i
+    Call btnKontrol_Click
+End Sub
+
+Public Sub ResetTextBoxColors()
+    Dim ctrl As Control, inner As Control
+    On Error Resume Next
+    For Each ctrl In Me.Controls
+        If TypeName(ctrl) = "TextBox" Then ctrl.BackColor = RGB(255, 255, 255)
+        If TypeName(ctrl) = "Frame" Then
+            For Each inner In ctrl.Controls
+                If TypeName(inner) = "TextBox" Then inner.BackColor = RGB(255, 255, 255)
+            Next inner
+        End If
+    Next ctrl
+    On Error GoTo 0
+End Sub
+
+Private Function GetIdentityTextBox(pNo As Integer, index As Integer) As Object
+    Dim infoT As Variant: infoT = Array("txtBirim", "txtRutbe", "txtAd", "txtSoyad", "txtTC", "txtHesapNo", "txtDerece", "txtEkGosterge", "txtGunluk")
+    On Error Resume Next
+    Set GetIdentityTextBox = Me.Controls("frmMain").Controls(infoT(index) & pNo)
+    On Error GoTo 0
+End Function
+
+Public Sub btnKontrol_Click()
+    Dim wsB As Worksheet: Set wsB = ThisWorkbook.Sheets("BEYAN")
+    Dim mainFrame As MSForms.Frame
+    Dim hataVarMi As Boolean: hataVarMi = False
+    Dim p As Integer, i As Integer
+    Dim currentCell As Range
+    Dim cellColor As Long
+    
+    On Error Resume Next
+    Set mainFrame = Me.Controls("frmMain")
+    On Error GoTo 0
+    If mainFrame Is Nothing Then Exit Sub
+    
+    ResetTextBoxColors
+    MesajlarSusturulsun = True
+    On Error Resume Next
+    Call Sheets("BEYAN").SadeceKontrolEt
+    On Error GoTo 0
+    MesajlarSusturulsun = False
+    
+    For p = 1 To 4
+        Dim sutunHarfi As String: sutunHarfi = Chr(75 + p)
+        For i = 0 To 8
+            Dim identityTxt As Object
+            Set identityTxt = GetIdentityTextBox(p, i)
+            If Not identityTxt Is Nothing Then
+                Set currentCell = wsB.Range(sutunHarfi & (22 + i))
+                cellColor = currentCell.DisplayFormat.Interior.Color
+                If IsRed(cellColor) Then
+                    identityTxt.BackColor = RGB(255, 200, 200)
+                    hataVarMi = True
+                End If
+            End If
+        Next i
+        For i = 0 To UBound(tumListe)
+            Dim detTxt As Object
+            On Error Resume Next
+            Set detTxt = mainFrame.Controls("txtDet" & i & p)
+            On Error GoTo 0
+            If Not detTxt Is Nothing Then
+                Set currentCell = wsB.Range(sutunHarfi & (32 + i))
+                cellColor = currentCell.DisplayFormat.Interior.Color
+                If IsRed(cellColor) Then
+                    detTxt.BackColor = RGB(255, 200, 200)
+                    hataVarMi = True
+                End If
+            End If
+        Next i
+    Next p
+    Me.Repaint
+End Sub
+
+' --- YARDIMCI FONKSİYONLAR (EN ALTTA) ---
+Private Function IsRed(ByVal cellColor As Long) As Boolean
+    ' 1. Standart Kırmızıyı Yakala
+    If cellColor = RGB(255, 0, 0) Then
+        IsRed = True: Exit Function
+    End If
+    
+    ' 2. Koşullu Biçimlendirme Açık Kırmızısını Yakala (Kırmızı Baskınlığı)
+    Dim r As Long, g As Long, b As Long
+    r = cellColor Mod 256
+    g = (cellColor \ 256) Mod 256
+    b = (cellColor \ 65536) Mod 256
+    
+    If r > 180 And g < 150 And b < 150 Then
+        IsRed = True
+    Else
+        IsRed = False
+    End If
+End Function
+Public Sub btnEBYS_Kopyala_Click()
+Call PersonelBazliHassasKopyala
+End Sub
+Public Sub btnotel()
+    On Error Resume Next
+    
+    ' 1. Otel Formunu hafızaya yükle
+    Load frmOtelTablosu
+    
+    ' 2. Formun görünür olmasını sağla (Modal olarak açılır, işlem bitmeden ana forma dönülmez)
+    frmOtelTablosu.Show vbModal
+    
+    If Err.Number <> 0 Then
+        MsgBox "Otel Tablosu Formu açılırken bir hata oluştu: " & Err.Description, vbCritical
+    End If
+    On Error GoTo 0
+End Sub

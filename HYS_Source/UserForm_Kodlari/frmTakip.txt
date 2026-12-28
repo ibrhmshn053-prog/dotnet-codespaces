@@ -1,0 +1,246 @@
+﻿Attribute VB_Name = "frmTakip"
+Attribute VB_Base = "0{CE9639DD-8416-4B18-A6FD-DC647AD4FF8F}{EEE8C611-BB04-4A56-BFEF-0D30F0A3CF20}"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False
+Attribute VB_TemplateDerived = False
+Attribute VB_Customizable = False
+Option Explicit
+
+' Global Değişkenler
+Dim controlsList As Collection
+
+' --- FORM BAŞLATMA ---
+Private Sub UserForm_Initialize()
+    On Error GoTo InitError
+    Dim basliklar As Variant, genislikler As Variant
+    Dim i As Integer
+    Dim lbl As MSForms.Label, txt As MSForms.TextBox
+    Dim topPos As Integer, leftPos As Integer
+    Dim col1Left As Integer, col2Left As Integer
+    
+    ' --- AYARLAR ---
+    basliklar = Array("Olur No", "Gidiş Tarihi", "Dönüş Tarihi", "Gün Sayısı", _
+                      "Gidilen Yer", "Adı Soyadı", "Bütçe Şubeye Teslim", _
+                      "İnceleme Hazırlama", "Kontrol Edilmesi", "Ödeme Emri Kesimi", _
+                      "İmzalanması", "Samanlık/Döner Ser. Teslim", "Açıklama")
+                      
+    ' SÜTUN GENİŞLİKLERİ (Buradaki rakamlar hem başlık hem listbox için aynıdır)
+    genislikler = Array(70, 80, 80, 60, 110, 130, 100, 100, 100, 100, 100, 100, 180)
+    
+    Set controlsList = New Collection
+    topPos = 50
+    col1Left = 20
+    col2Left = 350
+    
+    ' 1. SORGULAMA ALANI
+    With txtSorgu2: .Top = 15: .Left = 130: .Width = 150: .Height = 18: End With
+    With btnSorgu2: .Top = 12: .Left = 290: .Width = 80: .Height = 22: .Caption = "SORGULA": End With
+    Dim lblSorgu As MSForms.Label
+    Set lblSorgu = Me.Controls.Add("Forms.Label.1")
+    With lblSorgu: .Caption = "İsim/Olur No Ara:": .Left = 20: .Top = 15: .Width = 100: End With
+
+    ' 2. DİNAMİK VERİ GİRİŞ ALANLARI
+    For i = 0 To UBound(basliklar)
+        Dim currentLeft As Integer, currentTop As Integer
+        If i Mod 2 = 0 Then
+            currentLeft = col1Left: currentTop = topPos + (Int(i / 2) * 30)
+        Else
+            currentLeft = col2Left: currentTop = topPos + (Int(i / 2) * 30)
+        End If
+        Set lbl = Me.Controls.Add("Forms.Label.1")
+        With lbl: .Caption = basliklar(i): .Left = currentLeft: .Top = currentTop: .Width = 120: .Font.Size = 9: End With
+        Set txt = Me.Controls.Add("Forms.TextBox.1", "txtField" & i)
+        With txt: .Left = currentLeft + 130: .Top = currentTop - 2: .Width = 160: .Height = 18: End With
+        controlsList.Add txt
+    Next i
+    
+    Dim buttonsTop As Integer: buttonsTop = topPos + (Int((UBound(basliklar) + 1) / 2) * 30) + 20
+    
+    ' 3. İŞLEM BUTONLARI
+    With btnKaydet3: .Top = buttonsTop: .Left = 50: .Width = 120: .Height = 25: .Caption = "YENİ KAYIT": .Enabled = False: End With
+    With btnGuncelle: .Top = buttonsTop: .Left = 180: .Width = 120: .Height = 25: .Caption = "GÜNCELLE": .Enabled = False: End With
+    With btnTopluAktar: .Top = buttonsTop: .Left = 310: .Width = 150: .Height = 25: .Caption = "SAYMANLIK AKTAR": .Enabled = False: End With
+    
+    ' 4. LİSTE BAŞLIKLARI (HIZALANMIŞ SÜTUNLAR)
+    Dim lblHead As MSForms.Label
+    Dim headLeft As Integer: headLeft = 20
+    
+    For i = 0 To UBound(basliklar)
+        Set lblHead = Me.Controls.Add("Forms.Label.1")
+        With lblHead
+            .Caption = basliklar(i)
+            .Left = headLeft
+            .Top = buttonsTop + 40
+            .Width = genislikler(i) ' <--- Genişlikler dizisinden alıyor
+            .Font.Bold = True
+            .Font.Size = 8
+            .ForeColor = RGB(0, 0, 0)
+            .BackColor = RGB(220, 220, 220)
+            .BorderStyle = fmBorderStyleSingle
+            .TextAlign = fmTextAlignCenter
+        End With
+        headLeft = headLeft + genislikler(i) ' <--- Sonraki başlığın konumunu genişliğe göre belirle
+    Next i
+    
+    ' 5. LİSTE ALANI
+    Dim colWidthsString As String: colWidthsString = ""
+    For i = 0 To UBound(genislikler)
+        colWidthsString = colWidthsString & genislikler(i) & ";"
+    Next i
+    
+    With lstKayitlar
+        .Top = buttonsTop + 60
+        .Left = 20
+        .Width = headLeft ' Başlıkların toplam genişliği kadar olsun
+        .Height = 180
+        .ColumnCount = 13
+        .ColumnWidths = colWidthsString ' <--- Başlıklarla birebir aynı genişlikler
+        .MultiSelect = fmMultiSelectMulti
+    End With
+    
+    Me.Width = 1400
+    Me.Height = buttonsTop + 300
+    ListeyiYenile
+    Exit Sub
+InitError:
+    MsgBox "Form yüklenirken kritik hata oluştu: " & Err.Description, vbCritical
+End Sub
+
+' --- YETKİLENDİRME ---
+Private Sub btnSifreKontrol_Click()
+    Dim sifre As String
+    sifre = InputBox("Sistem Yönetici Şifresini Giriniz:", "Yetkilendirme")
+    If sifre = "*****" Then
+        btnKaydet3.Enabled = True: btnGuncelle.Enabled = True: btnTopluAktar.Enabled = True
+        Me.btnSifreKontrol.Caption = "YETKİ VERİLDİ": Me.btnSifreKontrol.Enabled = False
+        MsgBox "Yetki başarıyla verildi.", vbInformation
+    Else
+        If sifre <> "" Then MsgBox "Hatalı şifre!", vbCritical
+    End If
+End Sub
+
+' --- LİSTE YÖNETİMİ ---
+Sub ListeyiYenile()
+    On Error Resume Next
+    Dim ws As Worksheet: Set ws = ThisWorkbook.Sheets("Takip")
+    Dim sonSatir As Long: sonSatir = ws.Cells(ws.Rows.Count, "F").End(xlUp).row
+    lstKayitlar.Clear
+    If sonSatir < 2 Then Exit Sub
+    lstKayitlar.List = ws.Range("A2:M" & sonSatir).value
+    On Error GoTo 0
+End Sub
+
+Private Sub lstKayitlar_Change()
+    On Error Resume Next
+    Dim i As Integer, j As Integer
+    Dim seciliSatir As Long, seciliSayisi As Integer
+    seciliSayisi = 0: seciliSatir = -1
+    For j = 0 To lstKayitlar.ListCount - 1
+        If lstKayitlar.Selected(j) Then
+            seciliSayisi = seciliSayisi + 1: seciliSatir = j
+        End If
+    Next j
+    If seciliSayisi = 1 Then
+        For i = 0 To 12: Me.Controls("txtField" & i).value = lstKayitlar.List(seciliSatir, i): Next i
+    Else
+        For i = 0 To 12: Me.Controls("txtField" & i).value = "": Next i
+    End If
+    On Error GoTo 0
+End Sub
+
+Private Sub btnKaydet3_Click()
+    Dim ws As Worksheet: Set ws = ThisWorkbook.Sheets("Takip")
+    Dim satir As Long, i As Integer
+    satir = ws.Cells(ws.Rows.Count, "F").End(xlUp).row + 1
+    If satir < 2 Then satir = 2
+    For i = 1 To controlsList.Count: ws.Cells(satir, i).value = controlsList(i).value: Next i
+    ListeyiYenile
+    MsgBox "Yeni kayıt başarıyla eklendi!", vbInformation
+End Sub
+
+Private Sub btnGuncelle_Click()
+    Dim ws As Worksheet: Set ws = ThisWorkbook.Sheets("Takip")
+    Dim i As Long, j As Integer, guncellenenSayisi As Integer
+    If lstKayitlar.ListIndex = -1 Then
+        MsgBox "Lütfen güncellenecek kayıtları seçin!", vbExclamation: Exit Sub
+    End If
+    For i = 0 To lstKayitlar.ListCount - 1
+        If lstKayitlar.Selected(i) Then
+            Dim satir As Long: satir = i + 2
+            For j = 1 To controlsList.Count
+                If Trim(controlsList(j).value) <> "" Then ws.Cells(satir, j).value = controlsList(j).value
+            Next j
+            guncellenenSayisi = guncellenenSayisi + 1
+        End If
+    Next i
+    ListeyiYenile
+    MsgBox guncellenenSayisi & " adet kayıt güncellendi!", vbInformation
+End Sub
+
+Private Sub btnTopluAktar_Click()
+    Dim wsTakip As Worksheet: Set wsTakip = ThisWorkbook.Sheets("Takip")
+    Dim xlAppKaynak As Object, wbKaynak As Object, wsKaynak As Object
+    Dim dosyaYolu As Variant, satirTakip As Long, i As Long, sonSatirKaynak As Long
+    Dim aktarilan As Long: aktarilan = 0
+    Dim hucreDegeri As String
+    dosyaYolu = Application.GetOpenFilename("Excel Dosyaları (*.xls*), *.xls*", , "SAYMANLIK Dosyası Seçin")
+    If dosyaYolu = False Then Exit Sub
+    On Error GoTo HataYonetimi
+    Set xlAppKaynak = CreateObject("Excel.Application"): xlAppKaynak.Visible = False
+    Set wbKaynak = xlAppKaynak.Workbooks.Open(Filename:=dosyaYolu, ReadOnly:=True)
+    On Error Resume Next: Set wsKaynak = wbKaynak.Sheets("SAYMANLIK"): On Error GoTo HataYonetimi
+    If wsKaynak Is Nothing Then
+        MsgBox "SAYMANLIK sayfası bulunamadı!", vbCritical: GoTo Temizle
+    End If
+    sonSatirKaynak = wsKaynak.Cells(wsKaynak.Rows.Count, "C").End(xlUp).row
+    satirTakip = wsTakip.Cells(wsTakip.Rows.Count, "F").End(xlUp).row + 1
+    If satirTakip < 2 Then satirTakip = 2
+    For i = 4 To sonSatirKaynak
+        hucreDegeri = Trim(CStr(wsKaynak.Cells(i, "C").value))
+        If hucreDegeri <> "" Then
+            If InStr(1, hucreDegeri, "İbrahim ŞAHİN", vbTextCompare) = 0 And _
+               InStr(1, hucreDegeri, "İk.Uzm.Çvş.", vbTextCompare) = 0 And _
+               InStr(1, hucreDegeri, "Hazırlayan", vbTextCompare) = 0 And _
+               InStr(1, hucreDegeri, "Oğuz ÇUKUR", vbTextCompare) = 0 And _
+               InStr(1, hucreDegeri, "İk.Asb.Kd.Bçvş.", vbTextCompare) = 0 And _
+               InStr(1, hucreDegeri, "Bütçe Kısım Amiri", vbTextCompare) = 0 Then
+                With wsTakip
+                    .Cells(satirTakip, 6).value = hucreDegeri
+                    .Cells(satirTakip, 5).value = wsKaynak.Cells(i, "D").value
+                    .Cells(satirTakip, 2).value = wsKaynak.Cells(i, "E").value
+                    .Cells(satirTakip, 3).value = wsKaynak.Cells(i, "F").value
+                    .Cells(satirTakip, 4).value = wsKaynak.Cells(i, "G").value
+                End With
+                satirTakip = satirTakip + 1: aktarilan = aktarilan + 1
+            End If
+        End If
+    Next i
+Temizle:
+    If Not wbKaynak Is Nothing Then wbKaynak.Close SaveChanges:=False
+    If Not xlAppKaynak Is Nothing Then xlAppKaynak.Quit: Set xlAppKaynak = Nothing
+    ListeyiYenile
+    MsgBox aktarilan & " kayıt aktarıldı!", vbInformation: Exit Sub
+HataYonetimi:
+    MsgBox "Hata: " & Err.Description, vbCritical: Resume Temizle
+End Sub
+
+Private Sub btnSorgu2_Click()
+    Dim ws As Worksheet: Set ws = ThisWorkbook.Sheets("Takip")
+    Dim aranan As String, hucre As Range
+    aranan = Trim(txtSorgu2.value)
+    If aranan = "" Then Exit Sub
+    Set hucre = ws.Cells.Find(What:=aranan, LookIn:=xlValues, LookAt:=xlPart)
+    If Not hucre Is Nothing Then
+        Dim r As Long: r = hucre.row - 2
+        If r >= 0 And r < lstKayitlar.ListCount Then
+            lstKayitlar.ListIndex = r
+        Else
+            MsgBox "Kayıt bulundu ancak liste dışı.", vbExclamation
+        End If
+    Else
+        MsgBox "Aranan kayıt bulunamadı!", vbInformation
+    End If
+End Sub
+

@@ -1,0 +1,371 @@
+﻿Attribute VB_Name = "fmrGorev"
+Attribute VB_Base = "0{225C96D2-E74A-486A-97D0-BA2B603AE36B}{F09CA6A3-20C6-46A4-B241-6B37E587DA9B}"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False
+Attribute VB_TemplateDerived = False
+Attribute VB_Customizable = False
+Option Explicit
+
+' --- GLOBAL DEĞİŞKENLER ---
+Dim txtControls As Collection
+Dim txtSiciller(1 To 4) As MSForms.TextBox
+Dim txtBirimler(1 To 4) As MSForms.TextBox
+Dim sicilEvents() As clsModernSicil ' Güncellendi
+Dim btnHandlers As New Collection
+
+Private Sub UserForm_Initialize()
+    ' Görsel Genel Ayarlar
+    Me.Caption = "PERSONEL GÖREV YÖNETİM PANELİ v2026"
+    Me.BackColor = RGB(236, 240, 241)
+    
+    On Error Resume Next
+    Me.StartUpPosition = 0
+    Me.Left = 0: Me.Top = 0
+    Me.Width = Application.Width
+    Me.Height = Application.Height
+    On Error GoTo 0
+
+    ' Tasarımı ve Kontrolleri Oluştur
+    TasarimiOlustur
+    
+    ' Verileri Yükle
+    Call SayfadanVerileriYukle
+End Sub
+
+' --- MODERN TASARIM FONKSİYONU ---
+Sub TasarimiOlustur()
+    Dim p As Integer, i As Integer, g As Integer, j As Integer
+    Dim sidebar As MSForms.Label, mainFrame As MSForms.Frame
+    Dim currentTop As Single, currentLeft As Single
+    Dim alanlar As Variant, genelAlanlar As Variant, gAlanlar As Variant
+    Dim COL_WIDTH As Single
+    
+    Set txtControls = New Collection
+    ReDim sicilEvents(1 To 4)
+
+    ' --- SIDEBAR (SOL MENÜ) ---
+    Set sidebar = Me.Controls.Add("Forms.Label.1", "lblSidebar")
+    With sidebar
+        .BackColor = RGB(44, 62, 80)
+        .Left = 0: .Top = 0: .Width = 220: .Height = Me.InsideHeight
+    End With
+
+    CreateSidebarBtn "VERİLERİ KAYDET", 30, "KAYDET"
+    CreateSidebarBtn "BELGELERİ YAZDIR", 70, "YAZDIR"
+    CreateSidebarBtn "MAİL GÖNDER", 110, "MAIL"
+    CreateSidebarBtn "ISLAK İMZA ONAYI", 150, "ONAY"
+    CreateSidebarBtn "KİŞİ EKLE", 190, "EKLE"
+    CreateSidebarBtn "PANELİ KAPAT", 230, "GERI"
+
+    ' --- ANA VERİ ALANI (SAĞ PANEL) ---
+    Set mainFrame = Me.Controls.Add("Forms.Frame.1", "frmMain")
+    With mainFrame
+        .Caption = "PERSONEL GÖREV BEYAN DETAYLARI"
+        .Left = 240: .Top = 20
+        .Width = Me.InsideWidth - 270
+        .Height = Me.InsideHeight - 50
+        .BackColor = RGB(255, 255, 255)
+        .ScrollBars = fmScrollBarsVertical
+        .ScrollHeight = 1600
+    End With
+
+    COL_WIDTH = (mainFrame.Width - 40) / 4
+    
+    ' Veri Alanları Tanımları
+    alanlar = Array("SİCİL NUMARASI", "RÜTBESİ/ÜNVANI", "ADI SOYADI", "TC KİMLİK NUMARASI", "HESAP NUMARASI", "DERECE", "EK GÖSTERGE")
+    genelAlanlar = Array("GÖREV MAKSADI", "GÖREVE GİDİLEN YER", "GÖREVE GİDİŞ TARİHİ", "YOLA ÇIKIŞ SAATİ", "VARIŞ SAATİ", "GELİŞ TARİHİ", "AYRILIŞ SAATİ", "GERİ DÖNÜŞ SAATİ", "GİDİŞ ARACI (SİVİL/RESMİ)", "DÖNÜŞ ARACI (SİVİL/RESMİ)")
+    gAlanlar = Array("NEREDEN-NEREYE", "TARİH", "VASITA", "ÜCRET", "GÜN SAYISI")
+
+    For p = 1 To 4
+        currentLeft = 20 + ((p - 1) * COL_WIDTH)
+        currentTop = 20
+        
+        ' Personel Başlığı
+        With mainFrame.Controls.Add("Forms.Label.1")
+            .Caption = "PERSONEL " & p: .Left = currentLeft: .Top = currentTop: .Width = 100
+            .Font.Bold = True: .Font.Size = 10: .ForeColor = RGB(44, 62, 80)
+        End With
+        
+        ' Bildirim Butonu
+        Dim btnBildirim As MSForms.Label
+        Set btnBildirim = mainFrame.Controls.Add("Forms.Label.1", "btn_Bildirim" & p)
+        With btnBildirim
+            .Caption = "BİLDİRİM"
+            .Left = currentLeft + (COL_WIDTH * 0.5): .Top = currentTop - 2: .Width = 60: .Height = 20
+            .BackColor = RGB(41, 128, 185): .ForeColor = RGB(255, 255, 255)
+            .TextAlign = fmTextAlignCenter: .Font.Bold = True: .Font.Size = 7: .BorderStyle = 1
+        End With
+        
+        ' Handler Bağlantısı (Güncellendi)
+        Dim hBDet As clsModernButon: Set hBDet = New clsModernButon
+        Set hBDet.btn = btnBildirim: hBDet.btnID = "DETAY_" & p: Set hBDet.ParentForm = Me
+        btnHandlers.Add hBDet
+
+        currentTop = currentTop + 25
+        
+        ' Kişisel Bilgiler
+        For i = LBound(alanlar) To UBound(alanlar)
+            With mainFrame.Controls.Add("Forms.Label.1")
+                .Caption = alanlar(i) & ":": .Left = currentLeft: .Top = currentTop: .Width = 90: .Font.Size = 7
+            End With
+            Dim txt As MSForms.TextBox
+            Set txt = mainFrame.Controls.Add("Forms.TextBox.1", "txt_P" & p & "_K" & i)
+            With txt: .Left = currentLeft + 95: .Top = currentTop - 2: .Width = COL_WIDTH * 0.5: .Height = 15: .BorderStyle = 1: End With
+            
+            If alanlar(i) = "SİCİL NUMARASI" Then
+                Set txtSiciller(p) = txt
+                Set sicilEvents(p) = New clsModernSicil: Set sicilEvents(p).txtSicil = txt
+                sicilEvents(p).pNo = p: Set sicilEvents(p).ParentForm = Me
+            End If
+            txtControls.Add txt
+            currentTop = currentTop + 20
+        Next i
+
+        ' Birim Bilgisi
+        With mainFrame.Controls.Add("Forms.Label.1")
+            .Caption = "ÇALIŞTIĞI BİRİM:": .Left = currentLeft: .Top = currentTop: .Width = 90: .Font.Size = 7
+        End With
+        Set txt = mainFrame.Controls.Add("Forms.TextBox.1", "txt_P" & p & "_Birim")
+        With txt: .Left = currentLeft + 95: .Top = currentTop - 2: .Width = COL_WIDTH * 0.5: .Height = 15: .BorderStyle = 1: End With
+        Set txtBirimler(p) = txt: txtControls.Add txt
+        
+        currentTop = currentTop + 30
+        
+        ' Görev Detayları Başlığı
+        With mainFrame.Controls.Add("Forms.Label.1")
+            .Caption = "GÖREV DETAYLARI": .Left = currentLeft: .Top = currentTop: .Width = 150
+            .Font.Bold = True: .Font.Size = 8: .ForeColor = RGB(0, 102, 204)
+        End With
+        currentTop = currentTop + 20
+
+        ' Genel Alanlar
+        For i = LBound(genelAlanlar) To UBound(genelAlanlar)
+            With mainFrame.Controls.Add("Forms.Label.1")
+                .Caption = genelAlanlar(i) & ":": .Left = currentLeft: .Top = currentTop: .Width = 90: .Font.Size = 7
+            End With
+            Set txt = mainFrame.Controls.Add("Forms.TextBox.1", "txt_P" & p & "_G" & i)
+            With txt: .Left = currentLeft + 95: .Top = currentTop - 2: .Width = COL_WIDTH * 0.5: .Height = 15: .BorderStyle = 1: End With
+            txtControls.Add txt
+            currentTop = currentTop + 20
+        Next i
+
+        ' Güzergahlar
+        For g = 1 To 8
+            currentTop = currentTop + 10
+            With mainFrame.Controls.Add("Forms.Label.1")
+                .Caption = "Güzergah " & g: .Left = currentLeft: .Top = currentTop: .Width = 150
+                .Font.Bold = True: .Font.Size = 7: .ForeColor = RGB(39, 174, 96)
+            End With
+            currentTop = currentTop + 15
+            For j = LBound(gAlanlar) To UBound(gAlanlar)
+                With mainFrame.Controls.Add("Forms.Label.1")
+                    .Caption = gAlanlar(j) & ":": .Left = currentLeft + 5: .Top = currentTop: .Width = 85: .Font.Size = 6
+                End With
+                Set txt = mainFrame.Controls.Add("Forms.TextBox.1", "txt_P" & p & "_Guz" & g & "_" & j)
+                With txt: .Left = currentLeft + 90: .Top = currentTop - 2: .Width = COL_WIDTH * 0.5: .Height = 14: .BorderStyle = 1: End With
+                txtControls.Add txt
+                currentTop = currentTop + 18
+            Next j
+        Next g
+
+        ' Açıklamalar
+        currentTop = currentTop + 15
+        With mainFrame.Controls.Add("Forms.Label.1")
+            .Caption = "AÇIKLAMALAR:": .Left = currentLeft: .Top = currentTop: .Width = 90: .Font.Size = 7
+        End With
+        Set txt = mainFrame.Controls.Add("Forms.TextBox.1", "txt_P" & p & "_Aciklama")
+        With txt
+            .Left = currentLeft + 95: .Top = currentTop - 2: .Width = COL_WIDTH * 0.5: .Height = 40
+            .BorderStyle = 1: .MultiLine = True
+        End With
+        txtControls.Add txt
+    Next p
+End Sub
+
+Private Function CreateSidebarBtn(txt As String, topPos As Integer, id As String) As MSForms.Label
+    Dim btn As MSForms.Label
+    Set btn = Me.Controls.Add("Forms.Label.1")
+    With btn
+        .Caption = txt: .BackColor = RGB(52, 73, 94): .ForeColor = RGB(255, 255, 255)
+        .Left = 15: .Top = topPos: .Width = 190: .Height = 30
+        .TextAlign = fmTextAlignCenter: .Font.Name = "Segoe UI": .Font.Size = 9: .Font.Bold = True
+    End With
+    ' Handler Bağlantısı (Güncellendi)
+    Dim bH As clsModernButon: Set bH = New clsModernButon
+    Set bH.btn = btn: bH.btnID = id: Set bH.ParentForm = Me
+    btnHandlers.Add bH
+    Set CreateSidebarBtn = btn
+End Function
+
+' ==============================================================================
+' VERİ İŞLEME FONKSİYONLARI
+' ==============================================================================
+
+Public Sub btnKaydet_Click()
+    Dim ws As Worksheet: Dim p As Integer, i As Integer, g As Integer, j As Integer
+    Dim currentCol As Integer, startRow As Long
+    On Error Resume Next: Set ws = ThisWorkbook.Sheets("ŞEHİRİÇİ"): On Error GoTo 0
+    If ws Is Nothing Then MsgBox "'ŞEHİRİÇİ' sayfası bulunamadı!", vbCritical: Exit Sub
+    
+    For p = 1 To 4: Call PersonelGetir(p): Next p
+    
+    For p = 1 To 4
+        currentCol = p + 1
+        ws.Cells(7, currentCol).value = txtSiciller(p).value
+        ws.Cells(8, currentCol).value = txtBirimler(p).value
+        For i = 0 To 9: ws.Cells(15 + i, currentCol).value = Me.Controls("txt_P" & p & "_G" & i).value: Next i
+        For g = 1 To 8
+            startRow = 26 + ((g - 1) * 6)
+            For j = 0 To 4: ws.Cells(startRow + j, currentCol).value = Me.Controls("txt_P" & p & "_Guz" & g & "_" & j).value: Next j
+        Next g
+        ws.Cells(74, currentCol).value = Me.Controls("txt_P" & p & "_Aciklama").value
+    Next p
+    MsgBox "Kayıt işlemi başarıyla tamamlandı.", vbInformation
+End Sub
+
+Public Sub btnYAZDIR_Click()
+    On Error GoTo HataYonetimi
+    Call SayfayiYazdir("ŞEHİRİÇİ", xlPortrait, False, 3)
+    Call SayfayiYazdir("ŞEHİRBİL1", xlLandscape, True, 3)
+    Call SayfayiYazdir("ŞEHİRBİL2", xlLandscape, True, 3)
+    Call SayfayiYazdir("ŞEHİRBİL3", xlLandscape, True, 3)
+    Call SayfayiYazdir("ŞEHİRBİL4", xlLandscape, True, 3)
+    MsgBox "Tüm sayfalar gönderildi.", vbInformation: Exit Sub
+HataYonetimi:
+    MsgBox "Yazdırma Hatası: " & Err.Description, vbCritical
+End Sub
+
+Private Sub SayfayiYazdir(sayfaAdi As String, yon As Long, tekSayfayaSigdir As Boolean, adet As Integer)
+    Dim ws As Worksheet, i As Integer
+    On Error Resume Next
+    Set ws = ThisWorkbook.Sheets(sayfaAdi)
+    If Not ws Is Nothing Then
+        With ws.PageSetup
+            .Orientation = yon: .Zoom = False: .FitToPagesWide = 1
+            .FitToPagesTall = IIf(tekSayfayaSigdir, 1, False)
+        End With
+        For i = 1 To adet: ws.PrintOut Copies:=1: Next i
+    End If
+End Sub
+
+Public Sub btnMAIL_Click()
+    Dim OutApp As Object, OutMail As Object
+    Dim TempFolder As String, TempFileName As String, tempWB As Workbook
+    On Error Resume Next: ThisWorkbook.Save: On Error GoTo 0
+    Application.ScreenUpdating = False: Application.DisplayAlerts = False
+    TempFolder = Environ("TEMP") & "\": TempFileName = TempFolder & "Gorev_Bildirimi_" & Format(Now, "yyyymmdd_hhmmss") & ".xlsx"
+    Set tempWB = Workbooks.Add
+    ThisWorkbook.Sheets.Copy After:=tempWB.Sheets(tempWB.Sheets.Count)
+    tempWB.Sheets(1).Delete: tempWB.SaveAs Filename:=TempFileName, FileFormat:=51: tempWB.Close False
+    Application.DisplayAlerts = True: Application.ScreenUpdating = True
+    On Error Resume Next
+    Set OutApp = CreateObject("Outlook.Application"): Set OutMail = OutApp.CreateItem(0)
+    If Not OutMail Is Nothing Then
+        With OutMail
+            .To = "dagistanli.s@dzkk.tsk": .Subject = "Görev Bildirimleri - " & Date
+            .Body = "Sayın İlgili," & vbCrLf & vbCrLf & "Ekli dosyada makrosuz veri listesi sunulmuştur."
+            .Attachments.Add TempFileName: .Display
+        End With
+    End If
+    MsgBox "Mail hazırlandı!", vbInformation
+End Sub
+
+Public Sub btnONAY_Click()
+    On Error Resume Next: frmOnay1.Show: On Error GoTo 0
+End Sub
+
+Public Sub btnKisiEkle_Click()
+    On Error Resume Next: frmSifre.Show: On Error GoTo 0
+End Sub
+
+Public Sub btnGERI_Click()
+    If MsgBox("Çıkmadan önce kaydetmek ister misiniz?", vbYesNo + vbQuestion) = vbYes Then ThisWorkbook.Save
+    Unload Me
+End Sub
+
+' Detay Formu Açma Fonksiyonu
+Public Sub DetayFormuAc(ByVal pNo As Integer)
+    On Error GoTo HataYonetimi
+    
+    Load frmBildirim
+    
+    ' BURADAKİ .txtSira1 kısmını, formdaki gerçek isimle değiştirin!
+    frmBildirim.txtSira10.Text = CStr(pNo)
+    
+    frmBildirim.Caption = "BİLDİRİM " & pNo & " ÖZEL SAYFASI"
+    frmBildirim.Show vbModeless
+    Exit Sub
+
+HataYonetimi:
+    MsgBox "Hata: " & Err.Description, vbCritical
+End Sub
+
+Private Sub SayfadanVerileriYukle()
+    Dim ws As Worksheet: Dim p As Integer, i As Integer, g As Integer, j As Integer
+    Dim currentCol As Integer, startRow As Long: Dim r As Range
+    On Error Resume Next: Set ws = ThisWorkbook.Sheets("ŞEHİRİÇİ"): On Error GoTo 0
+    If ws Is Nothing Then Exit Sub
+    For p = 1 To 4
+        currentCol = p + 1
+        Set r = ws.Cells(7, currentCol)
+        If r.value <> "" Then
+            Call FormatliVeriYaz("txt_P" & p & "_K0", r.value, ws, r.Address)
+            Call FormatliVeriYaz("txt_P" & p & "_Birim", ws.Cells(8, currentCol).value, ws, ws.Cells(8, currentCol).Address)
+            For i = 0 To 9
+                Set r = ws.Cells(15 + i, currentCol)
+                Call FormatliVeriYaz("txt_P" & p & "_G" & i, r.value, ws, r.Address)
+            Next i
+            For g = 1 To 8
+                startRow = 26 + ((g - 1) * 6)
+                For j = 0 To 4
+                    Set r = ws.Cells(startRow + j, currentCol)
+                    Call FormatliVeriYaz("txt_P" & p & "_Guz" & g & "_" & j, r.value, ws, r.Address)
+                Next j
+            Next g
+            Call FormatliVeriYaz("txt_P" & p & "_Aciklama", ws.Cells(74, currentCol).value, ws, ws.Cells(74, currentCol).Address)
+        End If
+    Next p
+End Sub
+
+Private Sub FormatliVeriYaz(ctrlName As String, hucreDegeri As Variant, ws As Worksheet, hucreAdres As String)
+    Dim txt As MSForms.TextBox
+    On Error Resume Next
+    Set txt = Me.Controls(ctrlName)
+    If txt Is Nothing Then Exit Sub
+    If IsDate(hucreDegeri) Then
+        If InStr(ws.Range(hucreAdres).NumberFormat, "h") > 0 Or InStr(ws.Range(hucreAdres).NumberFormat, "m") > 0 Then
+            txt.Text = Format(hucreDegeri, "HH:mm")
+        Else
+            txt.Text = Format(hucreDegeri, "dd.mm.yyyy")
+        End If
+    Else
+        txt.Text = ws.Range(hucreAdres).Text
+    End If
+    On Error GoTo 0
+End Sub
+
+Public Sub PersonelGetir(ByVal pNo As Integer)
+    Dim wsListe As Worksheet, bul As Range: Dim sicilNo As String, i As Integer
+    On Error Resume Next: Set wsListe = ThisWorkbook.Sheets("HESAP"): On Error GoTo 0
+    If wsListe Is Nothing Then Exit Sub
+    sicilNo = txtSiciller(pNo).value
+    If sicilNo <> "" Then
+        Set bul = wsListe.Columns("A").Find(What:=sicilNo, LookIn:=xlValues, LookAt:=xlWhole)
+        If Not bul Is Nothing Then
+            Call SetControlValue("txt_P" & pNo & "_K1", bul.Offset(0, 8).value)
+            Call SetControlValue("txt_P" & pNo & "_K2", bul.Offset(0, 1).value & " " & bul.Offset(0, 2).value)
+            Call SetControlValue("txt_P" & pNo & "_K3", bul.Offset(0, 6).value)
+            Call SetControlValue("txt_P" & pNo & "_K4", bul.Offset(0, 5).value)
+            Call SetControlValue("txt_P" & pNo & "_K5", bul.Offset(0, 9).Text)
+            Call SetControlValue("txt_P" & pNo & "_K6", bul.Offset(0, 10).value)
+        Else
+            For i = 1 To 6: Call SetControlValue("txt_P" & pNo & "_K" & i, ""): Next i
+        End If
+    End If
+End Sub
+
+Private Sub SetControlValue(ctrlName As String, value As Variant)
+    On Error Resume Next: Me.Controls(ctrlName).Text = CStr(value): On Error GoTo 0
+End Sub

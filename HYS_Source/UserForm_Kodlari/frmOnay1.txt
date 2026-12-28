@@ -1,0 +1,148 @@
+﻿Attribute VB_Name = "frmOnay1"
+Attribute VB_Base = "0{7756E28F-3B38-4695-94D2-ED5E85FBB6EA}{CA23FFCC-F691-4224-BA73-3C83C30F6EDC}"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False
+Attribute VB_TemplateDerived = False
+Attribute VB_Customizable = False
+Option Explicit
+
+' Bu formun butonlarını tutan koleksiyon
+Dim btnSehirKoleksiyonu As New Collection
+Dim txt1 As MSForms.TextBox, txt2 As MSForms.TextBox, txt3 As MSForms.TextBox, txt4 As MSForms.TextBox
+Dim txtKopya As MSForms.TextBox
+
+Private Sub UserForm_Initialize()
+    TasarimiOlustur
+End Sub
+
+Sub TasarimiOlustur()
+    Dim objSınıf As clsSehirIciButon ' YENİ SINIF İSMİ BURADA
+    
+    With Me
+        .Caption = " ISLAK İMZALI ONAY FORMU"
+        .Width = 420
+        .Height = 360
+        .BackColor = RGB(240, 240, 240)
+    End With
+
+    ' --- BAŞLIK ---
+    Dim lblTitle As MSForms.Label
+    Set lblTitle = Me.Controls.Add("Forms.Label.1")
+    With lblTitle
+        .Caption = "ŞEHİR İÇİ ONAY BİLGİLERİ"
+        .BackColor = RGB(44, 62, 80): .ForeColor = RGB(255, 255, 255)
+        .Left = 0: .Top = 0: .Width = Me.InsideWidth: .Height = 30
+        .TextAlign = fmTextAlignCenter: .Font.Bold = True: .Font.Name = "Segoe UI"
+    End With
+
+    ' --- VERİ ALANLARI ---
+    CreateLabel "İlgi:", 30, 50
+    Set txt4 = CreateTextBox("TextBox4", 140, 50, 180)
+    
+    CreateLabel "Ad Soyad :", 30, 90
+    Set txt1 = CreateTextBox("TextBox1", 140, 90, 180)
+    
+    CreateLabel "Rütbe :", 30, 130
+    Set txt2 = CreateTextBox("TextBox2", 140, 130, 180)
+    
+    CreateLabel "Unvan :", 30, 170
+    Set txt3 = CreateTextBox("TextBox3", 140, 170, 180)
+    
+    CreateLabel "Kopya Sayısı:", 30, 210
+    Set txtKopya = CreateTextBox("txtKopya", 140, 210, 50)
+    txtKopya.value = "1"
+
+    ' --- BUTONLAR VE SINIF BAĞLANTILARI ---
+    
+    ' KAYDET BUTONU
+    Dim btnKaydet As MSForms.CommandButton
+    Set btnKaydet = Me.Controls.Add("Forms.CommandButton.1", "CommandButton2")
+    With btnKaydet
+        .Caption = "KAYDET": .Left = 100: .Top = 260: .Width = 100: .Height = 35
+        .BackColor = RGB(52, 152, 219): .ForeColor = RGB(255, 255, 255): .Font.Bold = True
+    End With
+    Set objSınıf = New clsSehirIciButon ' YENİ SINIF İSMİ
+    Set objSınıf.btn = btnKaydet: objSınıf.ActionType = "KAYDET": Set objSınıf.ParentForm = Me
+    btnSehirKoleksiyonu.Add objSınıf
+
+    ' YAZDIR BUTONU
+    Dim btnCikti As MSForms.CommandButton
+    Set btnCikti = Me.Controls.Add("Forms.CommandButton.1", "txtcıktı1")
+    With btnCikti
+        .Caption = "YAZDIR": .Left = 210: .Top = 260: .Width = 100: .Height = 35
+        .BackColor = RGB(46, 204, 113): .ForeColor = RGB(255, 255, 255): .Font.Bold = True
+    End With
+    Set objSınıf = New clsSehirIciButon ' YENİ SINIF İSMİ
+    Set objSınıf.btn = btnCikti: objSınıf.ActionType = "YAZDIR": Set objSınıf.ParentForm = Me
+    btnSehirKoleksiyonu.Add objSınıf
+End Sub
+
+' --- YARDIMCI FONKSİYONLAR ---
+Function CreateTextBox(Name As String, l As Integer, t As Integer, w As Integer) As MSForms.TextBox
+    Set CreateTextBox = Me.Controls.Add("Forms.TextBox.1", Name)
+    With CreateTextBox
+        .Left = l: .Top = t: .Width = w: .Height = 20
+    End With
+End Function
+
+Sub CreateLabel(Cap As String, l As Integer, t As Integer)
+    Dim lbl As MSForms.Label
+    Set lbl = Me.Controls.Add("Forms.Label.1")
+    With lbl
+        .Caption = Cap: .Left = l: .Top = t: .Width = 100: .Font.Name = "Segoe UI"
+    End With
+End Sub
+
+' ======================================================================================
+' ANA İŞLEMLER
+' ======================================================================================
+
+Public Sub CommandButton2_Click()
+    On Error GoTo HataYonetimi
+    Dim ws As Worksheet: Set ws = ThisWorkbook.Sheets("ŞEHİRİÇİONAY")
+    
+    ' Verileri aktar
+    ws.Range("D9").value = txt4.value
+    ws.Range("A41").value = txt1.value
+    ws.Range("A42").value = txt2.value
+    ws.Range("A43").value = txt3.value
+    
+    MsgBox "Veriler ŞEHİR İÇİ ONAY sayfasına başarıyla kaydedildi!", vbInformation, "Bilgi"
+    Exit Sub
+HataYonetimi:
+    MsgBox "Kaydetme hatası: " & Err.Description, vbCritical, "Hata"
+End Sub
+
+Public Sub txtcıktı1_Click()
+    Dim kopyaSayisi As Integer
+    
+    If txtKopya.value = "" Or Not IsNumeric(txtKopya.value) Then
+        MsgBox "Lütfen geçerli bir kopya sayısı giriniz!", vbCritical, "Hata"
+        txtKopya.SetFocus: Exit Sub
+    End If
+    
+    kopyaSayisi = CInt(txtKopya.value)
+    Application.ScreenUpdating = False
+    On Error GoTo YaziciHatasi
+    
+    ThisWorkbook.Sheets("ŞEHİRİÇİONAY").PrintOut Copies:=kopyaSayisi, Collate:=True
+    MsgBox kopyaSayisi & " adet çıktı yazıcıya gönderildi.", vbInformation, "Tamamlandı"
+    
+    Application.ScreenUpdating = True
+    Exit Sub
+YaziciHatasi:
+    Application.ScreenUpdating = True
+    MsgBox "Yazıcı hatası oluştu!", vbCritical, "Hata"
+End Sub
+
+Private Sub UserForm_QueryClose(Cancel As Integer, CloseMode As Integer)
+    If CloseMode = 0 Then
+        Cancel = 1
+        Me.Hide
+        On Error Resume Next
+        fmrGorev.Show
+        On Error GoTo 0
+    End If
+End Sub

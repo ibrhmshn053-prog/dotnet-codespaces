@@ -1,0 +1,9 @@
+﻿Attribute VB_Name = "modUyari"
+Public Sub SistemUyari(mesaj As String, Optional baslik As String = "DİKKAT")
+    ' Tüm uyarılar artık buradan geçer.
+    ' Yarın bir gün UserForm'u değiştirirseniz sadece burayı değiştirirsiniz.
+    If Not frmHarcırah.Visible Then frmHarcırah.Show vbModeless
+    
+    ' Mesajı formun içindeki bir label'a yazdırabilir veya MsgBox açabilirsiniz
+    MsgBox mesaj, vbCritical, baslik
+End Sub

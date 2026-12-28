@@ -1,0 +1,204 @@
+﻿Attribute VB_Name = "frmRayic"
+Attribute VB_Base = "0{D2F4D3BD-2A03-46D8-81AD-9F5762F6BA1F}{9A6C1707-6B05-42E6-848D-A173AB0A27DC}"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False
+Attribute VB_TemplateDerived = False
+Attribute VB_Customizable = False
+Option Explicit
+
+' --- MODERN RENK PALETİ ---
+Private Const COL_SIDEBAR As Long = 3145728      ' RGB(30, 41, 59)
+Private Const COL_ACCENT As Long = 13421888      ' RGB(131, 170, 255)
+Private Const COL_BG As Long = 16119285         ' RGB(236, 240, 241)
+Private Const COL_CARD As Long = 16777215       ' RGB(255, 255, 255)
+Private Const COL_WHITE As Long = 16777215
+Private Const COL_TEXT_MAIN As Long = 4210752    ' RGB(64, 64, 64)
+Private Const COL_TEXT_LIGHT As Long = 10066329  ' RGB(153, 153, 153)
+Private Const COL_DANGER As Long = 5287936       ' RGB(239, 68, 68)
+
+Dim yetkiliMi As Boolean
+Dim NesneYonetici As clsRayic
+
+Private Sub UserForm_Initialize()
+    Me.Caption = "RAYİÇ YÖNETİM PANELİ"
+    Me.Width = 480
+    Me.Height = 550
+    Me.BackColor = COL_BG
+    
+    TasarimiKur
+    
+    yetkiliMi = False
+    KilitleriYonet False
+    ListeyiYenile
+End Sub
+
+Sub TasarimiKur()
+    ' --- 1. ÜST PANEL ---
+    Dim lblHeader As MSForms.Label
+    Set lblHeader = Me.Controls.Add("Forms.Label.1", "lblHeader")
+    With lblHeader
+        .Caption = "  RAYİÇ YÖNETİM PANELİ"
+        .BackColor = COL_SIDEBAR
+        .ForeColor = COL_WHITE
+        .Left = 0: .Top = 0: .Width = Me.Width: .Height = 50
+        .Font.Name = "Segoe UI Semibold": .Font.Size = 14
+        .TextAlign = fmTextAlignLeft
+    End With
+
+    ' --- 2. ANA KART ---
+    Dim frameCard As MSForms.Frame
+    Set frameCard = Me.Controls.Add("Forms.Frame.1", "frameCard")
+    With frameCard
+        .Caption = "": .BackColor = COL_CARD
+        .Left = 20: .Top = 65: .Width = 430: .Height = 210
+        .BorderStyle = fmBorderStyleNone
+    End With
+
+    ' Listbox'ı doğrudan Frame içine ekliyoruz (Hata önleyici)
+    Dim lst As MSForms.ListBox
+    Set lst = frameCard.Controls.Add("Forms.ListBox.1", "lstRayicler")
+    With lst
+        .Left = 10: .Top = 10: .Width = 410: .Height = 180
+        .Font.Name = "Segoe UI": .Font.Size = 10
+        .BorderStyle = fmBorderStyleNone
+        .BackColor = COL_CARD
+    End With
+
+    ' --- 3. VERİ GİRİŞ ALANI ---
+    CreateLabel "l1", "Gidiş Fiyatı", 30, 290
+    Dim t1 As MSForms.TextBox
+    Set t1 = Me.Controls.Add("Forms.TextBox.1", "txtGidisFiyat")
+    With t1
+        .Left = 110: .Top = 287: .Width = 140: .Height = 25
+        .TextAlign = fmTextAlignRight: .Font.Name = "Segoe UI": .Font.Size = 11
+        .SpecialEffect = fmSpecialEffectFlat: .BorderStyle = fmBorderStyleSingle
+    End With
+
+    CreateLabel "l2", "Geliş Fiyatı", 260, 290
+    Dim t2 As MSForms.TextBox
+    Set t2 = Me.Controls.Add("Forms.TextBox.1", "txtGelisFiyat")
+    With t2
+        .Left = 340: .Top = 287: .Width = 110: .Height = 25
+        .TextAlign = fmTextAlignRight: .Font.Name = "Segoe UI": .Font.Size = 11
+        .SpecialEffect = fmSpecialEffectFlat: .BorderStyle = fmBorderStyleSingle
+    End With
+
+    ' --- 4. BUTONLAR ---
+    Dim bK As MSForms.CommandButton
+    Set bK = Me.Controls.Add("Forms.CommandButton.1", "btnKaydet2")
+    With bK
+        .Caption = "DEĞİŞİKLİKLERİ KAYDET"
+        .Left = 30: .Top = 330: .Width = 420: .Height = 45
+        .BackColor = COL_SIDEBAR: .ForeColor = COL_WHITE
+        .Font.Name = "Segoe UI Bold": .Font.Size = 10
+    End With
+
+    Dim bY As MSForms.CommandButton
+    Set bY = Me.Controls.Add("Forms.CommandButton.1", "btnYetki")
+    With bY
+        .Caption = "Yetki Doğrula"
+        .Left = 30: .Top = 385: .Width = 420: .Height = 30
+        .BackColor = COL_BG: .ForeColor = COL_TEXT_LIGHT
+        .Font.Name = "Segoe UI": .Font.Size = 9
+    End With
+
+    ' Class Bağlantısı
+    Set NesneYonetici = New clsRayic
+    Set NesneYonetici.lst = lst
+    Set NesneYonetici.btnKaydet = bK
+    Set NesneYonetici.btnYetki = bY
+End Sub
+
+Sub CreateLabel(Name As String, Cap As String, l As Integer, t As Integer)
+    Dim lb As MSForms.Label
+    Set lb = Me.Controls.Add("Forms.Label.1", Name)
+    With lb
+        .Caption = Cap: .Left = l: .Top = t
+        .Font.Name = "Segoe UI": .Font.Size = 10: .ForeColor = COL_TEXT_MAIN
+    End With
+End Sub
+
+Public Sub ListeSecimiYap()
+    On Error Resume Next
+    Dim lst As MSForms.ListBox: Set lst = Me.Controls("lstRayicler")
+    If lst.ListIndex = -1 Then Exit Sub
+    
+    Dim vGidis As Variant, vGelis As Variant
+    vGidis = lst.Column(1)
+    vGelis = lst.Column(2)
+
+    ' IsEmpty veya boş string kontrolü daha sağlıklıdır
+    Me.Controls("txtGidisFiyat").value = IIf(IsEmpty(vGidis) Or vGidis = "", "", vGidis)
+    Me.Controls("txtGelisFiyat").value = IIf(IsEmpty(vGelis) Or vGelis = "", "", vGelis)
+End Sub
+
+Public Sub YetkiSorgula()
+    Dim s As String: s = InputBox("Sistem Şifresini Giriniz:", "Yönetici Doğrulaması")
+    If s = "*****" Then
+        yetkiliMi = True: KilitleriYonet True
+        MsgBox "Erişim izni verildi.", vbInformation, "Başarılı"
+    Else
+        MsgBox "Hatalı şifre!", vbCritical, "Hata"
+    End If
+End Sub
+
+Public Sub KaydetIslemi()
+    On Error GoTo HataYonetimi
+    Dim ws As Worksheet: Set ws = ThisWorkbook.Sheets("Rayicler")
+    Dim lst As MSForms.ListBox: Set lst = Me.Controls("lstRayicler")
+    Dim t1 As MSForms.TextBox: Set t1 = Me.Controls("txtGidisFiyat")
+    Dim t2 As MSForms.TextBox: Set t2 = Me.Controls("txtGelisFiyat")
+
+    If lst.ListIndex = -1 Then
+        MsgBox "Lütfen listeden bir şehir seçiniz!", vbExclamation, "Uyarı"
+        Exit Sub
+    End If
+
+    Dim gidisVal As Double, gelisVal As Double
+    gidisVal = IIf(IsNumeric(t1.value), CDbl(t1.value), 0)
+    gelisVal = IIf(IsNumeric(t2.value), CDbl(t2.value), 0)
+
+    Dim bul As Range: Set bul = ws.Columns("A").Find(lst.Column(0), LookIn:=xlValues, LookAt:=xlWhole)
+    If Not bul Is Nothing Then
+        bul.Offset(0, 1).value = gidisVal
+        bul.Offset(0, 2).value = gelisVal
+        MsgBox "Kayıt başarıyla güncellendi.", vbInformation, "Sistem"
+        ListeyiYenile
+    Else
+        MsgBox "Şehir listede bulunamadı!", vbCritical, "Hata"
+    End If
+    Exit Sub
+HataYonetimi:
+    MsgBox "Bir hata oluştu: " & Err.Description, vbCritical, "Sistem Hatası"
+End Sub
+
+Sub KilitleriYonet(durum As Boolean)
+    On Error Resume Next ' Kontroller henüz oluşmadıysa hata vermemesi için
+    Dim t1 As MSForms.TextBox: Set t1 = Me.Controls("txtGidisFiyat")
+    Dim t2 As MSForms.TextBox: Set t2 = Me.Controls("txtGelisFiyat")
+    Dim bK As MSForms.CommandButton: Set bK = Me.Controls("btnKaydet2")
+    
+    t1.Locked = Not durum: t2.Locked = Not durum
+    t1.BackColor = IIf(durum, COL_CARD, RGB(240, 240, 240))
+    t2.BackColor = IIf(durum, COL_CARD, RGB(240, 240, 240))
+    bK.Enabled = durum
+    bK.BackColor = IIf(durum, COL_SIDEBAR, RGB(200, 200, 200))
+End Sub
+
+Sub ListeyiYenile()
+    On Error Resume Next
+    Dim ws As Worksheet: Set ws = ThisWorkbook.Sheets("Rayicler")
+    Dim lst As MSForms.ListBox: Set lst = Me.Controls("lstRayicler")
+    
+    Dim sonSatir As Long: sonSatir = ws.Cells(ws.Rows.Count, "A").End(xlUp).row
+    If sonSatir < 2 Then
+        lst.Clear
+        Exit Sub
+    End If
+    
+    lst.ColumnCount = 3
+    lst.ColumnWidths = "200;80;80"
+    lst.List = ws.Range("A2:C" & sonSatir).value
+End Sub

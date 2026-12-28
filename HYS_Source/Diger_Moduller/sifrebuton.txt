@@ -1,0 +1,53 @@
+﻿Attribute VB_Name = "sifrebuton"
+Attribute VB_Base = "0{FCFB3D2A-A0FA-1068-A738-08002B3371B5}"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = False
+Attribute VB_Exposed = False
+Attribute VB_TemplateDerived = False
+Attribute VB_Customizable = False
+Option Explicit
+
+Private Const SABIT_SIFRE As String = "1234"
+
+Public WithEvents DinamikButon As MSForms.CommandButton
+Attribute DinamikButon.VB_VarHelpID = -1
+
+Private Sub DinamikButon_Click()
+    Dim girilenSifre As String
+    Dim anaForm As Object
+    
+    Set anaForm = DinamikButon.Parent
+    
+    On Error Resume Next
+    girilenSifre = Trim(CStr(anaForm.Controls("txtSifre").Text))
+    On Error GoTo 0
+    
+    If girilenSifre = SABIT_SIFRE Then
+        ' --- HANGİ İŞLEM YAPILACAK? ---
+        If anaForm.IslemTipi = "PERSONEL" Then
+            Unload anaForm
+            frmKisiEkle1.Show vbModeless
+            
+        ElseIf anaForm.IslemTipi = "YONETICI" Then
+            
+            ' 1. Excel'i görünür yap
+            Application.Visible = True
+            
+            ' 2. AÇIK OLAN TÜM USERFORMLARI KAPAT
+            Dim i As Integer
+            For i = UserForms.Count - 1 To 0 Step -1
+                Unload UserForms(i)
+            Next i
+            
+        Else
+            ' Herhangi bir tip belirtilmemişse standart işlem
+            Unload anaForm
+        End If
+        
+    Else
+        MsgBox "Hatalı Şifre!", vbCritical, "ERİŞİM ENGELLENDİ"
+        anaForm.Controls("txtSifre").Text = ""
+        anaForm.Controls("txtSifre").SetFocus
+    End If
+End Sub

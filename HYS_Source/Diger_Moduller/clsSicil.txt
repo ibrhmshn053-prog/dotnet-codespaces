@@ -1,0 +1,21 @@
+﻿Attribute VB_Name = "clsSicil"
+Attribute VB_Base = "0{FCFB3D2A-A0FA-1068-A738-08002B3371B5}"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = False
+Attribute VB_Exposed = False
+Attribute VB_TemplateDerived = False
+Attribute VB_Customizable = False
+Option Explicit
+
+Public WithEvents txtSicil As MSForms.TextBox
+Attribute txtSicil.VB_VarHelpID = -1
+Public pNo As Integer
+Public ParentForm As Object
+
+Private Sub txtSicil_Change()
+    If Not ParentForm Is Nothing Then
+        ' Formdaki BilgileriGetir fonksiyonunu çağırır
+        Call ParentForm.BilgileriGetir(txtSicil.Text, pNo)
+    End If
+End Sub

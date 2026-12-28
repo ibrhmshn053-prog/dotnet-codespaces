@@ -1,0 +1,137 @@
+﻿Attribute VB_Name = "Sayfa4"
+Attribute VB_Base = "0{00020820-0000-0000-C000-000000000046}"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = True
+Attribute VB_TemplateDerived = False
+Attribute VB_Customizable = True
+
+Private Sub CommandButton1_Click()
+
+If Worksheets("BEYAN").Range("D14").value > 0 Then
+
+PrintOut
+
+End If
+
+Dim cevap As Integer
+
+If Worksheets("BEYAN").Range("D14").value = 0 And Worksheets("BEYAN").Range("H1").value > 0 Then
+
+cevap = MsgBox("PERSONEL-1 İÇİN YAZMIŞ OLDUĞUNUZ ''OTELDE KALINAN GÜN SAYISI'' GÖREV SÜRENİZDE KONAKLAYABİLECEĞİNİZ GÜN SAYISINDAN AZDIR" & vbCr & _
+            " " & vbCr & _
+            "OTEL HARİCİNDE KONAKLAMA YAPTIYSANIZ EN ALTTA BULUNAN AÇIKLAMA BÖLÜMÜNE KONU HAKKINDA AÇIKLAMA YAZINIZ" & vbCr & _
+            " " & vbCr & _
+            "AÇIKLAMA BÖLÜMÜNE KONU HAKKINDA AÇIKLAMA YAZDIYSANIZ BU UYARIYI DİKKATE ALMAYINIZ." & vbCr & _
+            " " & vbCr & _
+            "YAZDIRMA İŞLEMİNE DEVAM ETMEK İÇİN ''EVET'' " & vbCr & _
+            " " & vbCr & _
+            "YAZDIRMA İŞLEMİNİ İPTAL ETMEK İÇİN ''HAYIR'' SEÇİNİZ.", vbYesNo + vbQuestion, "ONAY")
+    If cevap = vbNo Then
+    
+        MsgBox "YAZDIRMA İŞLEMİNİZ İPTAL EDİLMİŞTİR."
+        
+    Exit Sub
+    
+    Else
+End If
+
+ActiveSheet.PrintOut
+
+End If
+
+If Worksheets("BEYAN").Range("D14").value = 0 And Worksheets("BEYAN").Range("H1").value = 0 Then
+
+ActiveSheet.PrintOut
+
+End If
+
+End Sub
+
+Private Sub CommandButton2_Click()
+
+If Worksheets("BEYAN").Range("D14").value > 0 Then
+
+PrintOut
+
+End If
+
+Dim cevap As Integer
+
+If Worksheets("BEYAN").Range("D14").value = 0 And Worksheets("BEYAN").Range("H1").value > 0 Then
+
+cevap = MsgBox("PERSONEL-1 İÇİN YAZMIŞ OLDUĞUNUZ ''OTELDE KALINAN GÜN SAYISI'' GÖREV SÜRENİZDE KONAKLAYABİLECEĞİNİZ GÜN SAYISINDAN AZDIR" & vbCr & _
+            " " & vbCr & _
+            "OTEL HARİCİNDE KONAKLAMA YAPTIYSANIZ EN ALTTA BULUNAN AÇIKLAMA BÖLÜMÜNE KONU HAKKINDA AÇIKLAMA YAZINIZ" & vbCr & _
+            " " & vbCr & _
+            "AÇIKLAMA BÖLÜMÜNE KONU HAKKINDA AÇIKLAMA YAZDIYSANIZ BU UYARIYI DİKKATE ALMAYINIZ." & vbCr & _
+            " " & vbCr & _
+            "YAZDIRMA İŞLEMİNE DEVAM ETMEK İÇİN ''EVET'' " & vbCr & _
+            " " & vbCr & _
+            "YAZDIRMA İŞLEMİNİ İPTAL ETMEK İÇİN ''HAYIR'' SEÇİNİZ.", vbYesNo + vbQuestion, "ONAY")
+    If cevap = vbNo Then
+    
+        MsgBox "YAZDIRMA İŞLEMİNİZ İPTAL EDİLMİŞTİR."
+        
+    Exit Sub
+    
+    Else
+End If
+
+ActiveSheet.PrintOut Copies:=2
+
+End If
+
+If Worksheets("BEYAN").Range("D14").value = 0 And Worksheets("BEYAN").Range("H1").value = 0 Then
+
+ActiveSheet.PrintOut Copies:=2
+
+End If
+
+End Sub
+
+Private Sub CommandButton3_Click()
+
+If Worksheets("BEYAN").Range("D14").value > 0 Then
+
+PrintOut
+
+End If
+
+Dim cevap As Integer
+
+If Worksheets("BEYAN").Range("D14").value = 0 And Worksheets("BEYAN").Range("H1").value > 0 Then
+
+cevap = MsgBox("PERSONEL-1 İÇİN YAZMIŞ OLDUĞUNUZ ''OTELDE KALINAN GÜN SAYISI'' GÖREV SÜRENİZDE KONAKLAYABİLECEĞİNİZ GÜN SAYISINDAN AZDIR" & vbCr & _
+            " " & vbCr & _
+            "OTEL HARİCİNDE KONAKLAMA YAPTIYSANIZ EN ALTTA BULUNAN AÇIKLAMA BÖLÜMÜNE KONU HAKKINDA AÇIKLAMA YAZINIZ" & vbCr & _
+            " " & vbCr & _
+            "AÇIKLAMA BÖLÜMÜNE KONU HAKKINDA AÇIKLAMA YAZDIYSANIZ BU UYARIYI DİKKATE ALMAYINIZ." & vbCr & _
+            " " & vbCr & _
+            "YAZDIRMA İŞLEMİNE DEVAM ETMEK İÇİN ''EVET'' " & vbCr & _
+            " " & vbCr & _
+            "YAZDIRMA İŞLEMİNİ İPTAL ETMEK İÇİN ''HAYIR'' SEÇİNİZ.", vbYesNo + vbQuestion, "ONAY")
+    If cevap = vbNo Then
+    
+        MsgBox "YAZDIRMA İŞLEMİNİZ İPTAL EDİLMİŞTİR."
+        
+    Exit Sub
+    
+    Else
+End If
+
+ActiveSheet.PrintOut Copies:=3
+
+End If
+
+If Worksheets("BEYAN").Range("D14").value = 0 And Worksheets("BEYAN").Range("H1").value = 0 Then
+
+ActiveSheet.PrintOut Copies:=3
+
+End If
+
+End Sub
+
+
+

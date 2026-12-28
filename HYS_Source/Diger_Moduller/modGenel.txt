@@ -1,0 +1,14 @@
+﻿Attribute VB_Name = "modGenel"
+Option Explicit
+
+' --- GLOBAL DEĞİŞKENLER ---
+' Public olarak tanımlanan değişkenlere tüm UserFormlardan erişilebilir.
+Public IsAdmin As Boolean
+
+' --- GENEL FONKSİYONLAR (Opsiyonel) ---
+' Buraya tüm formlarda ortak kullandığınız fonksiyonları ekleyebilirsiniz.
+' Örnek: Dosyayı kaydedip kapatan bir fonksiyon
+Public Sub SistemiKapat()
+    ThisWorkbook.Save
+    Application.Quit
+End Sub

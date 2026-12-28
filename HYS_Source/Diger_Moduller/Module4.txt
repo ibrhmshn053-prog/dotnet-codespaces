@@ -1,0 +1,63 @@
+﻿Attribute VB_Name = "Module4"
+Option Explicit
+
+' --- API TANIMLAMALARI (BU KISIM EKSİK OLURSA HATA ALIRSINIZ) ---
+#If VBA7 Then
+    Private Declare PtrSafe Function FindWindow Lib "user32" Alias "FindWindowA" (ByVal lpClassName As String, ByVal lpWindowName As String) As LongPtr
+    Private Declare PtrSafe Function SetWindowLongPtr Lib "user32" Alias "SetWindowLongPtrA" (ByVal hwnd As LongPtr, ByVal nIndex As Long, ByVal dwNewLong As LongPtr) As LongPtr
+    Private Declare PtrSafe Function CallWindowProc Lib "user32" Alias "CallWindowProcA" (ByVal lpPrevWndFunc As LongPtr, ByVal hwnd As LongPtr, ByVal Msg As Long, ByVal wParam As LongPtr, ByVal lParam As LongPtr) As LongPtr
+#Else
+    Private Declare Function FindWindow Lib "user32" Alias "FindWindowA" (ByVal lpClassName As String, ByVal lpWindowName As String) As Long
+    Private Declare Function SetWindowLong Lib "user32" Alias "SetWindowLongA" (ByVal hwnd As Long, ByVal nIndex As Long, ByVal dwNewLong As Long) As Long
+    Private Declare Function CallWindowProc Lib "user32" Alias "CallWindowProcA" (ByVal lpPrevWndFunc As Long, ByVal hwnd As Long, ByVal Msg As Long, ByVal wParam As Long, ByVal lParam As Long) As Long
+#End If
+
+' --- GLOBAL DEĞİŞKENLER (HATA ALDIĞINIZ YER BURASIYDI, BURADALAR) ---
+Private Const GWL_WNDPROC = -4
+Private Const WM_MOUSEWHEEL = &H20A
+
+#If VBA7 Then
+    Private hWndForm As LongPtr
+    Private lpPrevWndProc As LongPtr
+#Else
+    Private hWndForm As Long
+    Private lpPrevWndProc As Long
+#End If
+
+' --- KANCA KURMA ---
+Public Sub HookMouseWheel(ByVal FormCaption As String)
+    hWndForm = FindWindow("ThunderDFrame", FormCaption)
+    If hWndForm <> 0 Then
+        #If VBA7 Then
+            lpPrevWndProc = SetWindowLongPtr(hWndForm, GWL_WNDPROC, AddressOf WindowProc)
+        #Else
+            lpPrevWndProc = SetWindowLong(hWndForm, GWL_WNDPROC, AddressOf WindowProc)
+        #End If
+    End If
+End Sub
+
+' --- KANCA KALDIRMA (SİZİN HATA ALDIĞINIZ FONKSİYON) ---
+Public Sub UnhookMouseWheel()
+    If hWndForm <> 0 Then
+        #If VBA7 Then
+            SetWindowLongPtr hWndForm, GWL_WNDPROC, lpPrevWndProc
+        #Else
+            SetWindowLong hWndForm, GWL_WNDPROC, lpPrevWndProc
+        #End If
+        hWndForm = 0
+    End If
+End Sub
+
+' --- PENCERE PROSEDÜRÜ ---
+#If VBA7 Then
+Public Function WindowProc(ByVal hwnd As LongPtr, ByVal Msg As Long, ByVal wParam As LongPtr, ByVal lParam As LongPtr) As LongPtr
+#Else
+Public Function WindowProc(ByVal hwnd As Long, ByVal Msg As Long, ByVal wParam As Long, ByVal lParam As Long) As Long
+#End If
+    ' Kaydırma işlemi burada yakalanır
+    #If VBA7 Then
+        WindowProc = CallWindowProc(lpPrevWndProc, hwnd, Msg, wParam, lParam)
+    #Else
+        WindowProc = CallWindowProc(lpPrevWndProc, hwnd, Msg, wParam, lParam)
+    #End If
+End Function

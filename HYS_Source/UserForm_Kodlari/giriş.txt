@@ -1,0 +1,196 @@
+﻿Attribute VB_Name = "giriş"
+Attribute VB_Base = "0{E024E6B6-104F-4A9A-A230-4649B044CE7C}{C603A385-5431-4CF4-8622-8F50281E0317}"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False
+Attribute VB_TemplateDerived = False
+Attribute VB_Customizable = False
+Option Explicit
+
+' --- WINDOWS API TANIMLAMALARI (Ekran Çözünürlüğü İçin) ---
+#If VBA7 Then
+    Private Declare PtrSafe Function GetSystemMetrics Lib "user32" (ByVal nIndex As Long) As Long
+#Else
+    Private Declare Function GetSystemMetrics Lib "user32" (ByVal nIndex As Long) As Long
+#End If
+
+Const SM_CXSCREEN = 0
+Const SM_CYSCREEN = 1
+
+Dim ButonKoleksiyonu As New Collection
+
+Private Sub imgWelcome_BeforeDragOver(ByVal Cancel As MSForms.ReturnBoolean, ByVal Data As MSForms.DataObject, ByVal X As Single, ByVal Y As Single, ByVal DragState As MSForms.fmDragState, ByVal Effect As MSForms.ReturnEffect, ByVal Shift As Integer)
+
+End Sub
+
+Private Sub UserForm_Initialize()
+    TasarimiOlustur
+End Sub
+
+Private Sub UserForm_Activate()
+    On Error Resume Next
+    
+    ' Formu ekranın sol üst köşesine yasla
+    Me.StartUpPosition = 0
+    Me.Left = 0
+    Me.Top = 0
+    
+    ' Ekran çözünürlüğünü al ve UserForm birimine (point) çevir
+    ' Windows API pixel döner, VBA ise point kullanır (Genelde 1 px = 0.75 pt)
+    Me.Width = GetSystemMetrics(SM_CXSCREEN) * 0.75
+    Me.Height = GetSystemMetrics(SM_CYSCREEN) * 0.75
+    
+    ' Eğer API sorun çıkarırsa alternatif olarak alttakini açabilirsiniz:
+    ' Me.Width = Application.Width
+    ' Me.Height = Application.Height
+    
+    TasarimiGuncelle
+    On Error GoTo 0
+End Sub
+
+Sub TasarimiOlustur()
+    Dim btn As MSForms.Label, i As Integer
+    Dim Butonlar As Variant, fonksiyonlar As Variant
+    Dim yPos As Integer, btnSınıf As clsButonlar
+    
+    Me.Caption = "MUHASEBE MÜDÜRLÜĞÜ - YÖNETİM PANELİ"
+    Me.BackColor = RGB(236, 240, 241)
+    
+    Butonlar = Array("ŞEHİRDIŞI HARCİRAH", "ŞEHİRİÇİ HARCİRAH", "AVANS ONAYI", "MUTEMET DİLEKÇESİ", _
+                     "UÇAK ÖN ONAY", "RAYİÇ TABLOSU", "KOMUTAN EMRİ", "H-CETVELİ 2026", _
+                     "AVANS TAKİP", "HARCİRAH TAKİP", "YÖNETİCİ GİRİŞİ", "PERSONEL EKLE")
+                     
+    fonksiyonlar = Array("btnHarProg", "btnHarSProg", "btnAvansOnay", "btnMutemet", _
+                         "btnUcakOnay", "btnRayic", "btnKomutan", "btnHCetveli", _
+                         "btnAvansTakip", "btnTakip", "btnSifre", "btnPersonel")
+    
+    ' SIDEBAR (Sol Menü Arkaplanı)
+    Dim sidebar As MSForms.Label
+    Set sidebar = Me.Controls.Add("Forms.Label.1", "lblSidebar")
+    With sidebar
+        .BackColor = RGB(44, 62, 80)
+        .Left = 0
+        .Top = 0
+        .Width = 220
+        ' Yükseklik TasarimiGuncelle içinde dinamik ayarlanacak
+    End With
+    
+    ' BUTONLARIN OLUŞTURULMASI
+    yPos = 30
+    For i = LBound(Butonlar) To UBound(Butonlar)
+        Set btn = Me.Controls.Add("Forms.Label.1", fonksiyonlar(i))
+        With btn
+            .Caption = Butonlar(i)
+            .BackColor = RGB(52, 73, 94)
+            .ForeColor = RGB(255, 255, 255)
+            .Left = 10
+            .Top = yPos
+            .Width = 200
+            .Height = 30
+            .TextAlign = fmTextAlignCenter
+            .Font.Name = "Segoe UI"
+            .Font.Size = 10
+            .Font.Bold = True
+        End With
+        
+        ' Sınıf ataması
+        Set btnSınıf = New clsButonlar
+        Set btnSınıf.btn = btn
+        Set btnSınıf.ParentForm = Me
+        ButonKoleksiyonu.Add btnSınıf
+        yPos = yPos + 35
+    Next i
+End Sub
+
+Sub TasarimiGuncelle()
+    On Error Resume Next
+    
+    ' Sidebar yüksekliğini formun iç yüksekliğine tam eşitle
+    Me.Controls("lblSidebar").Height = Me.InsideHeight
+    
+    ' Resim Ayarları (Sabit değerler yerine oranlar kullanıldı)
+    With Me.imgWelcome
+        ' Genişlik: Ekran genişliğinden sidebar ve boşlukları çıkar
+        .Width = Me.InsideWidth - 300
+        
+        ' Yükseklik: Ekran yüksekliğinin %70'i (SABİT 750 DEĞERİ KALDIRILDI)
+        ' Bu sayede düşük çözünürlüklü ekranlarda resim aşağı taşmaz.
+        .Height = Me.InsideHeight * 0.7
+        
+        .Left = 240
+        
+        ' Dikey Ortalama: (Toplam Yükseklik / 2) - (Resmin Kendi Yüksekliği / 2)
+        .Top = (Me.InsideHeight / 2) - (.Height / 2)
+        
+        .BackColor = Me.BackColor
+        .BorderStyle = fmBorderStyleNone
+    End With
+End Sub
+' --- USERFORMLARI AÇAN FONKSİYON ---
+Public Sub FormuAc(btnIsmi As String)
+    Dim formIsmi As String
+    
+    ' 1. ADIM: Excel'in arka plandaki tetikleyicilerini (Event) kapatıyoruz.
+    ' Bu sayede form açıkken hücre değişse bile makrolar çalışıp MsgBox çıkaramaz.
+    Application.EnableEvents = False
+    Application.Calculation = xlCalculationManual ' Hesaplamayı manuel yap ki donmasın
+    
+    Select Case btnIsmi
+        Case "btnHarProg":     formIsmi = "frmHarcırah"
+        Case "btnHarSProg":    formIsmi = "fmrGorev"
+        Case "btnAvansOnay":   formIsmi = "UserForm_AvansOnay"
+        Case "btnMutemet":     formIsmi = "frmMutemet"
+        Case "btnUcakOnay":    formIsmi = "UserForm_Ucak"
+        Case "btnRayic":       formIsmi = "frmRayic"
+        Case "btnKomutan":     formIsmi = "UserForm_Komutan"
+        Case "btnHCetveli":    formIsmi = "UserForm_HCetveli"
+        Case "btnAvansTakip":  formIsmi = "UserForm_AvansTakip"
+        Case "btnTakip":       formIsmi = "frmTakip"
+        Case "btnSifre"
+            ' Şifre formu Modal (kilitli) kalmalı, bu yüzden burada EnableEvents'ı geri açıyoruz
+            Application.EnableEvents = True
+            Application.Calculation = xlCalculationAutomatic
+            frmSifre.IslemTipi = "YONETICI"
+            frmSifre.Show vbModal
+            ' Form kapandıktan sonra tekrar kapatıyoruz
+            Application.EnableEvents = False
+            Exit Sub
+        Case "btnPersonel"
+            Application.EnableEvents = True
+            Application.Calculation = xlCalculationAutomatic
+            frmSifre.IslemTipi = "PERSONEL"
+            frmSifre.Show vbModal
+            Application.EnableEvents = False
+            Exit Sub
+        Case Else:             formIsmi = ""
+    End Select
+
+    If formIsmi <> "" Then
+        On Error Resume Next
+        ' Formu Modeless açıyoruz
+        VBA.UserForms.Add(formIsmi).Show vbModeless
+        On Error GoTo 0
+    End If
+    
+    ' NOT: Burada Application.EnableEvents = True YAPMIYORUZ.
+    ' Çünkü yaparsak form açıkken arka plandaki makrolar tekrar çalışır ve donma yapar.
+    ' Tetikleyicileri formun "Terminate" (Kapanış) olayında geri açacağız.
+End Sub
+
+Private Sub UserForm_QueryClose(Cancel As Integer, CloseMode As Integer)
+    If CloseMode = 0 Then
+        ThisWorkbook.Save
+        If Workbooks.Count = 1 Then
+            Application.Quit
+        Else
+            ThisWorkbook.Close SaveChanges:=True
+        End If
+    End If
+End Sub
+
+Private Sub UserForm_Terminate()
+OlaylarKapali = False
+    Application.EnableEvents = True ' Tetikleyicileri geri aç
+    Application.Calculation = xlCalculationAutomatic ' Hesaplamayı geri aç
+End Sub

@@ -1,0 +1,28 @@
+﻿HYS / Harcırah VBA proje kaynak çıkarımı
+
+Kaynak dosya: BANKA VE BANKA LİSTESİ.xlsm.xlsx
+
+Tespit edilen UserForm sayısı: 13
+
+UserForm listesi:
+- frmDetaySayfasi
+- frmTakip
+- fmrGorev
+- frmBildirim
+- giriş
+- frmRayic
+- frmKisiEkle1
+- frmHarcırah
+- frmona
+- frmSifre
+- frmmutemet
+- frmOnay1
+- frmOtelTablosu
+
+Notlar:
+- UserForm kod modülleri metin olarak çıkarılmıştır.
+- Diğer VBA modülleri ve sınıf modülleri Diger_Moduller klasörüne alınmıştır.
+- Orijinal vbaProject.bin ayrıca korunmuştur.
+- Bu paket, Excel VBE içinden dışa aktarılmış tam import-edilebilir .frm/.frx paketi değildir; form tasarım/denetim yerleşimleri orijinal VBA proje ikili yapısında korunur.
+- Kodda eksik/yer tutucu bölümler olabilir; özellikle frmHarcırah içinde bazı prosedürler için “kodlarınız aynen kalabilir” şeklinde açıklama satırı bulunmaktadır.
+- Bu çıkarım kaynak dosyayı değiştirmez.

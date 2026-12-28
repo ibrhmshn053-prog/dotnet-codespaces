@@ -1,0 +1,4386 @@
+﻿Attribute VB_Name = "Sayfa1"
+Attribute VB_Base = "0{00020820-0000-0000-C000-000000000046}"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = True
+Attribute VB_TemplateDerived = False
+Attribute VB_Customizable = True
+Public MsgSustur As Boolean
+
+Public Sub CommandButton3_Click()
+' --- EKLEMENİZ GEREKEN SATIR BURASI ---
+    If Application.EnableEvents = False Then Exit Sub
+    ' -------------------------------------
+
+If Worksheets("BEYAN").Range("D14").value > 0 Then
+
+PrintOut
+
+    Range("A19").Select
+
+End If
+
+Dim cevap As Integer
+
+If Worksheets("BEYAN").Range("D14").value = 0 And Worksheets("BEYAN").Range("H1").value > 0 Then
+
+cevap = If MsgBoxSustur = False Then MsgBox("PERSONEL-1 İÇİN YAZMIŞ OLDUĞUNUZ ''OTELDE KALINAN GÜN SAYISI'' GÖREV SÜRENİZDE KONAKLAYABİLECEĞİNİZ GÜN SAYISINDAN AZDIR" & vbCr & _
+            " " & vbCr & _
+            "OTEL HARİCİNDE KONAKLAMA YAPTIYSANIZ EN ALTTA BULUNAN AÇIKLAMA BÖLÜMÜNE KONU HAKKINDA AÇIKLAMA YAZINIZ" & vbCr & _
+            " " & vbCr & _
+            "AÇIKLAMA BÖLÜMÜNE KONU HAKKINDA AÇIKLAMA YAZDIYSANIZ BU UYARIYI DİKKATE ALMAYINIZ." & vbCr & _
+            " " & vbCr & _
+            "YAZDIRMA İŞLEMİNE DEVAM ETMEK İÇİN ''EVET'' " & vbCr & _
+            " " & vbCr & _
+            "YAZDIRMA İŞLEMİNİ İPTAL ETMEK İÇİN ''HAYIR'' SEÇİNİZ.", vbYesNo + vbQuestion, "ONAY")
+    If cevap = vbNo Then
+    
+        If MsgBoxSustur = False Then MsgBox "YAZDIRMA İŞLEMİNİZ İPTAL EDİLMİŞTİR."
+    
+        Range("A19").Select
+    
+    Exit Sub
+    
+    Else
+
+End If
+End If
+
+If Worksheets("BEYAN").Range("D14").value = 0 And Worksheets("BEYAN").Range("H2").value > 0 Then
+
+cevap = If MsgBoxSustur = False Then MsgBox("PERSONEL-2 İÇİN YAZMIŞ OLDUĞUNUZ ''OTELDE KALINAN GÜN SAYISI'' GÖREV SÜRENİZDE KONAKLAYABİLECEĞİNİZ GÜN SAYISINDAN AZDIR" & vbCr & _
+            " " & vbCr & _
+            "OTEL HARİCİNDE KONAKLAMA YAPTIYSANIZ EN ALTTA BULUNAN AÇIKLAMA BÖLÜMÜNE KONU HAKKINDA AÇIKLAMA YAZINIZ" & vbCr & _
+            " " & vbCr & _
+            "AÇIKLAMA BÖLÜMÜNE KONU HAKKINDA AÇIKLAMA YAZDIYSANIZ BU UYARIYI DİKKATE ALMAYINIZ." & vbCr & _
+            " " & vbCr & _
+            "YAZDIRMA İŞLEMİNE DEVAM ETMEK İÇİN ''EVET'' " & vbCr & _
+            " " & vbCr & _
+            "YAZDIRMA İŞLEMİNİ İPTAL ETMEK İÇİN ''HAYIR'' SEÇİNİZ.", vbYesNo + vbQuestion, "ONAY")
+    If cevap = vbNo Then
+    
+        If MsgBoxSustur = False Then MsgBox "YAZDIRMA İŞLEMİNİZ İPTAL EDİLMİŞTİR."
+    
+        Range("A19").Select
+    
+    Exit Sub
+    
+    Else
+
+End If
+End If
+
+
+If Worksheets("BEYAN").Range("D14").value = 0 And Worksheets("BEYAN").Range("H3").value > 0 Then
+
+cevap = If MsgBoxSustur = False Then MsgBox("PERSONEL-3 İÇİN YAZMIŞ OLDUĞUNUZ ''OTELDE KALINAN GÜN SAYISI'' GÖREV SÜRENİZDE KONAKLAYABİLECEĞİNİZ GÜN SAYISINDAN AZDIR" & vbCr & _
+            " " & vbCr & _
+            "OTEL HARİCİNDE KONAKLAMA YAPTIYSANIZ EN ALTTA BULUNAN AÇIKLAMA BÖLÜMÜNE KONU HAKKINDA AÇIKLAMA YAZINIZ" & vbCr & _
+            " " & vbCr & _
+            "AÇIKLAMA BÖLÜMÜNE KONU HAKKINDA AÇIKLAMA YAZDIYSANIZ BU UYARIYI DİKKATE ALMAYINIZ." & vbCr & _
+            " " & vbCr & _
+            "YAZDIRMA İŞLEMİNE DEVAM ETMEK İÇİN ''EVET'' " & vbCr & _
+            " " & vbCr & _
+            "YAZDIRMA İŞLEMİNİ İPTAL ETMEK İÇİN ''HAYIR'' SEÇİNİZ.", vbYesNo + vbQuestion, "ONAY")
+    If cevap = vbNo Then
+    
+        If MsgBoxSustur = False Then MsgBox "YAZDIRMA İŞLEMİNİZ İPTAL EDİLMİŞTİR."
+    
+        Range("A19").Select
+    
+    Exit Sub
+    
+    Else
+
+End If
+End If
+
+
+If Worksheets("BEYAN").Range("D14").value = 0 And Worksheets("BEYAN").Range("H4").value > 0 Then
+
+cevap = If MsgBoxSustur = False Then MsgBox("PERSONEL-4 İÇİN YAZMIŞ OLDUĞUNUZ ''OTELDE KALINAN GÜN SAYISI'' GÖREV SÜRENİZDE KONAKLAYABİLECEĞİNİZ GÜN SAYISINDAN AZDIR" & vbCr & _
+            " " & vbCr & _
+            "OTEL HARİCİNDE KONAKLAMA YAPTIYSANIZ EN ALTTA BULUNAN AÇIKLAMA BÖLÜMÜNE KONU HAKKINDA AÇIKLAMA YAZINIZ" & vbCr & _
+            " " & vbCr & _
+            "AÇIKLAMA BÖLÜMÜNE KONU HAKKINDA AÇIKLAMA YAZDIYSANIZ BU UYARIYI DİKKATE ALMAYINIZ." & vbCr & _
+            " " & vbCr & _
+            "YAZDIRMA İŞLEMİNE DEVAM ETMEK İÇİN ''EVET'' " & vbCr & _
+            " " & vbCr & _
+            "YAZDIRMA İŞLEMİNİ İPTAL ETMEK İÇİN ''HAYIR'' SEÇİNİZ.", vbYesNo + vbQuestion, "ONAY")
+    If cevap = vbNo Then
+    
+        If MsgBoxSustur = False Then MsgBox "YAZDIRMA İŞLEMİNİZ İPTAL EDİLMİŞTİR."
+    
+        Range("A19").Select
+    
+    Exit Sub
+    
+    Else
+
+End If
+
+ActiveSheet.PrintOut Copies:=3
+
+End If
+
+If Worksheets("BEYAN").Range("D14").value = 0 _
+And Worksheets("BEYAN").Range("H1").value < 2 _
+And Worksheets("BEYAN").Range("H2").value < 2 _
+And Worksheets("BEYAN").Range("H3").value < 2 _
+And Worksheets("BEYAN").Range("H4").value < 2 Then
+
+ActiveSheet.PrintOut Copies:=3
+
+End If
+
+End Sub
+
+Public Sub CommandButton5_Click()
+' --- EKLEMENİZ GEREKEN SATIR BURASI ---
+    If Application.EnableEvents = False Then Exit Sub
+    ' -------------------------------------
+If CommandButton5.Caption = "G İ Z L E" Then
+
+ActiveSheet.Unprotect "*****"
+
+Range("1:18").EntireRow.Hidden = True
+    CommandButton5.Caption = "G Ö S T E R": CommandButton5.BackColor = &H8000&
+    
+Range("A19").Select
+    
+ActiveSheet.Protect "*****"
+    
+    ElseIf CommandButton5.Caption = "G Ö S T E R" Then
+    
+sifre = Application.InputBox("            BU BÖLÜM İÇİN ŞİFRE GİRİNİZ...")
+If sifre <> "*****" Then
+If MsgBoxSustur = False Then MsgBox "HATALI ŞİFRE GİRDİNİZ.", vbCritical, "UYARI"
+End If
+If sifre = "*****" Then
+
+    
+ActiveSheet.Unprotect "*****"
+
+Range("1:18").EntireRow.Hidden = False
+    CommandButton5.Caption = "G İ Z L E": CommandButton5.BackColor = &HFF&
+    
+Range("A19").Select
+
+ActiveSheet.Unprotect "*****"
+
+End If
+End If
+
+End Sub
+
+
+Public Sub SAYFA_KONTROL_BUTONU_Click()
+' --- EKLEMENİZ GEREKEN SATIR BURASI ---
+    If Application.EnableEvents = False Then Exit Sub
+    ' -------------------------------------
+
+     '************** BURADAN AŞAĞIDAKİ KODLAR BİLGİ NOTU İLE ALAKALIDIR ***************************
+
+If [D14] = 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "                 GİRMİŞ OLDUĞUNUZ BİLGİLERDE SORUN GÖRÜNMÜYOR" & vbCr & _
+            " " & vbCr & _
+            "   *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "                                   YAZDIRMA İŞLEMİ İÇİN İSTERSENİZ" & vbCr & _
+            "            SAYFA ÜSTÜNDE BULUNAN BUTONLARI KULLANABİLİRSİNİZ", vboconly, "DİKKAT"
+            
+    Range("A19").Select
+
+End If
+
+If Worksheets("BEYAN").Range("D14").value > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "         BEYAN SAYFASINDA UYGUN OLMAYAN BİLGİLER BULUNMAKTADIR." & vbCr & _
+            " " & vbCr & _
+            "     GİRDİĞİNİZ BİLGİLERİ UYARILAR DOĞRULTUSUNDA KONTROL EDİNİZ." & vbCr & _
+            " " & vbCr & _
+            "                       BEYAN SAYFASINDAKİ HATALAR DÜZELTİLMEDEN " & vbCr & _
+            "                                   YAZDIRMA İŞLEMİ KULLANILAMAZ.", vboconly, "DİKKAT"
+            
+Cancel = True
+
+    Range("A19").Select
+
+End If
+
+
+
+
+'01 - SİCİL NO YAZILDIĞI HALDE MÜDÜRLÜK YAZILMADI İLE İLGİLİ BİLGİLENDİRMELER ***************************
+'++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+If [B9] = 1 Then
+
+    If MsgBoxSustur = False Then MsgBox "               PERSONEL-1 SÜTUNUNDA SİCİL NO YAZILDIĞI HALDE" & vbCr & _
+            "                PERSONELİN ÇALIŞTIĞI BİRİM BİLGİSİ YAZILMAMIŞ" & vbCr & _
+            " " & vbCr & _
+            "      *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             LÜTFEN PERSONEL-1 ÇALIŞTIĞI BİRİM BİLGİSİNİ YAZINIZ", vboconly, "DİKKAT"
+End If
+
+If [B10] = 1 Then
+
+    If MsgBoxSustur = False Then MsgBox "               PERSONEL-2 SÜTUNUNDA SİCİL NO YAZILDIĞI HALDE" & vbCr & _
+            "                PERSONELİN ÇALIŞTIĞI BİRİM BİLGİSİ YAZILMAMIŞ" & vbCr & _
+            " " & vbCr & _
+            "      *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             LÜTFEN PERSONEL-2 ÇALIŞTIĞI BİRİM BİLGİSİNİ YAZINIZ", vboconly, "DİKKAT"
+End If
+
+If [B11] = 1 Then
+
+    If MsgBoxSustur = False Then MsgBox "               PERSONEL-3 SÜTUNUNDA SİCİL NO YAZILDIĞI HALDE" & vbCr & _
+            "                PERSONELİN ÇALIŞTIĞI BİRİM BİLGİSİ YAZILMAMIŞ" & vbCr & _
+            " " & vbCr & _
+            "      *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             LÜTFEN PERSONEL-3 ÇALIŞTIĞI BİRİM BİLGİSİNİ YAZINIZ", vboconly, "DİKKAT"
+End If
+
+If [B12] = 1 Then
+
+    If MsgBoxSustur = False Then MsgBox "               PERSONEL-4 SÜTUNUNDA SİCİL NO YAZILDIĞI HALDE" & vbCr & _
+            "                PERSONELİN ÇALIŞTIĞI BİRİM BİLGİSİ YAZILMAMIŞ" & vbCr & _
+            " " & vbCr & _
+            "      *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             LÜTFEN PERSONEL-4 ÇALIŞTIĞI BİRİM BİLGİSİNİ YAZINIZ", vboconly, "DİKKAT"
+End If
+
+
+
+'02 - SİCİL NO YAZILDIĞI HALDE GÖREVE GİDİLEN YER YAZILMADI İLE İLGİLİ BİLGİLENDİRMELER ***************************
+'++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+If [B9] = 2 Then
+
+    If MsgBoxSustur = False Then MsgBox "               PERSONEL-1 SÜTUNUNDA SİCİL NO YAZILDIĞI HALDE" & vbCr & _
+            "                       ''GÖREVE GİDİLEN YER'' BİLGİSİ YAZILMAMIŞ" & vbCr & _
+            " " & vbCr & _
+            "      *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "          LÜTFEN PERSONEL-1 ''GÖREVE GİDİLEN YER'' BİLGİSİNİ YAZINIZ", vboconly, "DİKKAT"
+End If
+
+If [B10] = 2 Then
+
+    If MsgBoxSustur = False Then MsgBox "               PERSONEL-2 SÜTUNUNDA SİCİL NO YAZILDIĞI HALDE" & vbCr & _
+            "                       ''GÖREVE GİDİLEN YER'' BİLGİSİ YAZILMAMIŞ" & vbCr & _
+            " " & vbCr & _
+            "      *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "          LÜTFEN PERSONEL-2 ''GÖREVE GİDİLEN YER'' BİLGİSİNİ YAZINIZ", vboconly, "DİKKAT"
+End If
+
+If [B11] = 2 Then
+
+    If MsgBoxSustur = False Then MsgBox "               PERSONEL-3 SÜTUNUNDA SİCİL NO YAZILDIĞI HALDE" & vbCr & _
+            "                       ''GÖREVE GİDİLEN YER'' BİLGİSİ YAZILMAMIŞ" & vbCr & _
+            " " & vbCr & _
+            "      *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "          LÜTFEN PERSONEL-3 ''GÖREVE GİDİLEN YER'' BİLGİSİNİ YAZINIZ", vboconly, "DİKKAT"
+End If
+
+If [B12] = 2 Then
+
+    If MsgBoxSustur = False Then MsgBox "               PERSONEL-4 SÜTUNUNDA SİCİL NO YAZILDIĞI HALDE" & vbCr & _
+            "                       ''GÖREVE GİDİLEN YER'' BİLGİSİ YAZILMAMIŞ" & vbCr & _
+            " " & vbCr & _
+            "      *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "          LÜTFEN PERSONEL-4 ''GÖREVE GİDİLEN YER'' BİLGİSİNİ YAZINIZ", vboconly, "DİKKAT"
+End If
+
+
+
+'03 - SİCİL NO YAZILDIĞI HALDE GÖREV MAKSADI YAZILMADI İLE İLGİLİ BİLGİLENDİRMELER ***************************
+'++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+If [B9] = 3 Then
+
+    If MsgBoxSustur = False Then MsgBox "                  PERSONEL-1 SÜTUNUNDA SİCİL NO YAZILDIĞI HALDE" & vbCr & _
+            "                          ''GÖREV MAKSADI'' BİLGİSİ YAZILMAMIŞ" & vbCr & _
+            " " & vbCr & _
+            "      *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "              LÜTFEN PERSONEL-1 ''GÖREV MAKSADI'' BİLGİSİNİ YAZINIZ", vboconly, "DİKKAT"
+End If
+
+If [B10] = 3 Then
+
+    If MsgBoxSustur = False Then MsgBox "                  PERSONEL-2 SÜTUNUNDA SİCİL NO YAZILDIĞI HALDE" & vbCr & _
+            "                          ''GÖREV MAKSADI'' BİLGİSİ YAZILMAMIŞ" & vbCr & _
+            " " & vbCr & _
+            "      *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "              LÜTFEN PERSONEL-2 ''GÖREV MAKSADI'' BİLGİSİNİ YAZINIZ", vboconly, "DİKKAT"
+End If
+
+If [B11] = 3 Then
+
+    If MsgBoxSustur = False Then MsgBox "                  PERSONEL-3 SÜTUNUNDA SİCİL NO YAZILDIĞI HALDE" & vbCr & _
+            "                          ''GÖREV MAKSADI'' BİLGİSİ YAZILMAMIŞ" & vbCr & _
+            " " & vbCr & _
+            "      *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "              LÜTFEN PERSONEL-3 ''GÖREV MAKSADI'' BİLGİSİNİ YAZINIZ", vboconly, "DİKKAT"
+End If
+
+If [B12] = 3 Then
+
+    If MsgBoxSustur = False Then MsgBox "                  PERSONEL-4 SÜTUNUNDA SİCİL NO YAZILDIĞI HALDE" & vbCr & _
+            "                          ''GÖREV MAKSADI'' BİLGİSİ YAZILMAMIŞ" & vbCr & _
+            " " & vbCr & _
+            "      *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "              LÜTFEN PERSONEL-4 ''GÖREV MAKSADI'' BİLGİSİNİ YAZINIZ", vboconly, "DİKKAT"
+End If
+
+
+'04 - GÖREV ARAÇ BİLGİSİ İLE ALAKALI BİLGİLENDİRMELER ***************************
+'++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+If [C1] = 1 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-1 GÖREVE GİDİLEN ARAÇ BİLGİSİ TANIMINDA HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCRELERİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "NOT-1: GÖREVDE RESMİ ARAÇ KULLANILMIŞSA ARAÇ ÜCRETİ YAZILAMAZ" & vbCr & _
+            "NOT-2: ARAÇ ÜCRETİ YAZILDI İSE ARAÇ BİLGİSİ BOŞ BIRAKILAMAZ", vboconly, "DİKKAT"
+End If
+
+If [C1] = 2 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-1 GÖREVE GİDİLEN ARAÇ BİLGİSİ TANIMINDA HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCRELERİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "NOT-1: GÖREV ARAÇ BİLGİSİ BÖLÜMÜ BOŞ BIRAKILAMAZ" & vbCr & _
+            "NOT-2: ARAÇ BİLGİSİ (SİVİL) YADA (RESMİ) HARİCİ TANIM YAZILAMAZ", vboconly, "DİKKAT"
+End If
+
+If [C2] = 1 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-1 GÖREVDEN DÖNÜLEN ARAÇ BİLGİSİ TANIMINDA HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCRELERİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "NOT-1: GÖREVDE RESMİ ARAÇ KULLANILMIŞSA ARAÇ ÜCRETİ YAZILAMAZ" & vbCr & _
+            "NOT-2: ARAÇ ÜCRETİ YAZILDI İSE ARAÇ BİLGİSİ BOŞ BIRAKILAMAZ", vboconly, "DİKKAT"
+End If
+
+If [C2] = 2 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-1 GÖREVDEN DÖNÜLEN ARAÇ BİLGİSİ TANIMINDA HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCRELERİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "NOT-1: GÖREV ARAÇ BİLGİSİ BÖLÜMÜ BOŞ BIRAKILAMAZ" & vbCr & _
+            "NOT-2: ARAÇ BİLGİSİ (SİVİL) YADA (RESMİ) HARİCİ TANIM YAZILAMAZ", vboconly, "DİKKAT"
+End If
+
+If [C3] = 1 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-2 GÖREVE GİDİLEN ARAÇ BİLGİSİ TANIMINDA HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCRELERİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "NOT-1: GÖREVDE RESMİ ARAÇ KULLANILMIŞSA ARAÇ ÜCRETİ YAZILAMAZ" & vbCr & _
+            "NOT-2: ARAÇ ÜCRETİ YAZILDI İSE ARAÇ BİLGİSİ BOŞ BIRAKILAMAZ", vboconly, "DİKKAT"
+End If
+
+If [C3] = 2 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-2 GÖREVE GİDİLEN ARAÇ BİLGİSİ TANIMINDA HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCRELERİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "NOT-1: GÖREV ARAÇ BİLGİSİ BÖLÜMÜ BOŞ BIRAKILAMAZ" & vbCr & _
+            "NOT-2: ARAÇ BİLGİSİ (SİVİL) YADA (RESMİ) HARİCİ TANIM YAZILAMAZ", vboconly, "DİKKAT"
+End If
+
+If [C4] = 1 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-2 GÖREVDEN DÖNÜLEN ARAÇ BİLGİSİ TANIMINDA HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCRELERİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "NOT-1: GÖREVDE RESMİ ARAÇ KULLANILMIŞSA ARAÇ ÜCRETİ YAZILAMAZ" & vbCr & _
+            "NOT-2: ARAÇ ÜCRETİ YAZILDI İSE ARAÇ BİLGİSİ BOŞ BIRAKILAMAZ", vboconly, "DİKKAT"
+End If
+
+If [C4] = 2 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-2 GÖREVDEN DÖNÜLEN ARAÇ BİLGİSİ TANIMINDA HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCRELERİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "NOT-1: GÖREV ARAÇ BİLGİSİ BÖLÜMÜ BOŞ BIRAKILAMAZ" & vbCr & _
+            "NOT-2: ARAÇ BİLGİSİ (SİVİL) YADA (RESMİ) HARİCİ TANIM YAZILAMAZ", vboconly, "DİKKAT"
+End If
+
+If [C5] = 1 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-3 GÖREVE GİDİLEN ARAÇ BİLGİSİ TANIMINDA HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCRELERİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "NOT-1: GÖREVDE RESMİ ARAÇ KULLANILMIŞSA ARAÇ ÜCRETİ YAZILAMAZ" & vbCr & _
+            "NOT-2: ARAÇ ÜCRETİ YAZILDI İSE ARAÇ BİLGİSİ BOŞ BIRAKILAMAZ", vboconly, "DİKKAT"
+End If
+
+If [C5] = 2 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-3 GÖREVE GİDİLEN ARAÇ BİLGİSİ TANIMINDA HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCRELERİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "NOT-1: GÖREV ARAÇ BİLGİSİ BÖLÜMÜ BOŞ BIRAKILAMAZ" & vbCr & _
+            "NOT-2: ARAÇ BİLGİSİ (SİVİL) YADA (RESMİ) HARİCİ TANIM YAZILAMAZ", vboconly, "DİKKAT"
+End If
+
+If [C6] = 1 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-3 GÖREVDEN DÖNÜLEN ARAÇ BİLGİSİ TANIMINDA HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCRELERİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "NOT-1: GÖREVDE RESMİ ARAÇ KULLANILMIŞSA ARAÇ ÜCRETİ YAZILAMAZ" & vbCr & _
+            "NOT-2: ARAÇ ÜCRETİ YAZILDI İSE ARAÇ BİLGİSİ BOŞ BIRAKILAMAZ", vboconly, "DİKKAT"
+End If
+
+If [C6] = 2 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-3 GÖREVDEN DÖNÜLEN ARAÇ BİLGİSİ TANIMINDA HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCRELERİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "NOT-1: GÖREV ARAÇ BİLGİSİ BÖLÜMÜ BOŞ BIRAKILAMAZ" & vbCr & _
+            "NOT-2: ARAÇ BİLGİSİ (SİVİL) YADA (RESMİ) HARİCİ TANIM YAZILAMAZ", vboconly, "DİKKAT"
+End If
+
+If [C7] = 1 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-4 GÖREVE GİDİLEN ARAÇ BİLGİSİ TANIMINDA HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCRELERİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "NOT-1: GÖREVDE RESMİ ARAÇ KULLANILMIŞSA ARAÇ ÜCRETİ YAZILAMAZ" & vbCr & _
+            "NOT-2: ARAÇ ÜCRETİ YAZILDI İSE ARAÇ BİLGİSİ BOŞ BIRAKILAMAZ", vboconly, "DİKKAT"
+End If
+
+If [C7] = 2 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-4 GÖREVE GİDİLEN ARAÇ BİLGİSİ TANIMINDA HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCRELERİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "NOT-1: GÖREV ARAÇ BİLGİSİ BÖLÜMÜ BOŞ BIRAKILAMAZ" & vbCr & _
+            "NOT-2: ARAÇ BİLGİSİ (SİVİL) YADA (RESMİ) HARİCİ TANIM YAZILAMAZ", vboconly, "DİKKAT"
+End If
+
+If [C8] = 1 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-4 GÖREVDEN DÖNÜLEN ARAÇ BİLGİSİ TANIMINDA HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCRELERİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "NOT-1: GÖREVDE RESMİ ARAÇ KULLANILMIŞSA ARAÇ ÜCRETİ YAZILAMAZ" & vbCr & _
+            "NOT-2: ARAÇ ÜCRETİ YAZILDI İSE ARAÇ BİLGİSİ BOŞ BIRAKILAMAZ", vboconly, "DİKKAT"
+End If
+
+If [C8] = 2 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-4 GÖREVDEN DÖNÜLEN ARAÇ BİLGİSİ TANIMINDA HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCRELERİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "NOT-1: GÖREV ARAÇ BİLGİSİ BÖLÜMÜ BOŞ BIRAKILAMAZ" & vbCr & _
+            "NOT-2: ARAÇ BİLGİSİ (SİVİL) YADA (RESMİ) HARİCİ TANIM YAZILAMAZ", vboconly, "DİKKAT"
+End If
+
+
+
+'06 - GİDİLEN GÖREV GÜNLÜKMÜ SORUSU İLE İLGİLİ BİLGİLENDİRME +++++++++++++++++++++++++++
+'++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          
+If [B13] = 1 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-1 ''GİDİLEN GÖREV GÜNLÜKMÜ ?'' SORUSUNA ''EVET'' YAZDINIZ" & vbCr & _
+            " " & vbCr & _
+            "GÜNLÜK GÖREVLERDE KONAKLAMA ÜCRETİ ÖDENMEZ" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KONU İLE İLGİLİ GİRDİĞİNİZ BİLGİLERİ KONTROL EDİNİZ", vboconly, "DİKKAT"
+            
+    Range("L49").Interior.Color = RGB(255, 0, 0) '<-- BU SATIRI EKLEYİN
+    Range("L49").Select
+
+End If
+
+If [B14] = 1 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-2 ''GİDİLEN GÖREV GÜNLÜKMÜ ?'' SORUSUNA ''EVET'' YAZDINIZ" & vbCr & _
+            " " & vbCr & _
+            "GÜNLÜK GÖREVLERDE KONAKLAMA ÜCRETİ ÖDENMEZ" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KONU İLE İLGİLİ GİRDİĞİNİZ BİLGİLERİ KONTROL EDİNİZ", vboconly, "DİKKAT"
+            
+    Range("M49").Select
+
+End If
+
+If [B15] = 1 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-3 ''GİDİLEN GÖREV GÜNLÜKMÜ ?'' SORUSUNA ''EVET'' YAZDINIZ" & vbCr & _
+            " " & vbCr & _
+            "GÜNLÜK GÖREVLERDE KONAKLAMA ÜCRETİ ÖDENMEZ" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KONU İLE İLGİLİ GİRDİĞİNİZ BİLGİLERİ KONTROL EDİNİZ", vboconly, "DİKKAT"
+            
+    Range("N49").Select
+
+End If
+
+If [B16] = 1 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-4 ''GİDİLEN GÖREV GÜNLÜKMÜ ?'' SORUSUNA ''EVET'' YAZDINIZ" & vbCr & _
+            " " & vbCr & _
+            "GÜNLÜK GÖREVLERDE KONAKLAMA ÜCRETİ ÖDENMEZ" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KONU İLE İLGİLİ GİRDİĞİNİZ BİLGİLERİ KONTROL EDİNİZ", vboconly, "DİKKAT"
+            
+    Range("O49").Select
+
+End If
+    
+'07 - GİDİLEN GÖREV GÜNLÜKMÜ SORUSU İLE İLGİLİ BİLGİLENDİRME +++++++++++++++++++++++++++
+'++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+            
+If [A1] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-1 ''GİDİLEN GÖREV GÜNLÜKMÜ ?'' TANIMINDA HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU (L31) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "GİDİLEN GÖREV GÜNLÜK İSE (L31) HÜCRESİNE SADECE  ''EVET'' YAZINIZ" & vbCr & _
+            " " & vbCr & _
+            "GİDİLEN GÖREV GÜNLÜK DEĞİL İSE (L31) HÜCRESİNİ BOŞ BIRAKINIZ", vboconly, "DİKKAT"
+            
+    Range("L31").Select
+
+End If
+
+If [A2] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-2 ''GİDİLEN GÖREV GÜNLÜKMÜ ?'' TANIMINDA HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU (M31) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "GİDİLEN GÖREV GÜNLÜK İSE (M31) HÜCRESİNE SADECE  ''EVET'' YAZINIZ" & vbCr & _
+            " " & vbCr & _
+            "GİDİLEN GÖREV GÜNLÜK DEĞİL İSE (M31) HÜCRESİNİ BOŞ BIRAKINIZ", vboconly, "DİKKAT"
+            
+    Range("M31").Select
+
+End If
+
+If [A3] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-3 ''GİDİLEN GÖREV GÜNLÜKMÜ ?'' TANIMINDA HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU (N31) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "GİDİLEN GÖREV GÜNLÜK İSE (N31) HÜCRESİNE SADECE  ''EVET'' YAZINIZ" & vbCr & _
+            " " & vbCr & _
+            "GİDİLEN GÖREV GÜNLÜK DEĞİL İSE (N31) HÜCRESİNİ BOŞ BIRAKINIZ", vboconly, "DİKKAT"
+            
+    Range("N31").Select
+
+End If
+
+If [A4] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-4 G''GİDİLEN GÖREV GÜNLÜKMÜ ?'' TANIMINDA HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU (O31) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "GİDİLEN GÖREV GÜNLÜK İSE (O31) HÜCRESİNE SADECE  ''EVET'' YAZINIZ" & vbCr & _
+            " " & vbCr & _
+            "GİDİLEN GÖREV GÜNLÜK DEĞİL İSE (O31) HÜCRESİNİ BOŞ BIRAKINIZ", vboconly, "DİKKAT"
+            
+    Range("O31").Select
+
+End If
+
+
+
+'08 - GÖREV YERİNE VARIŞ TARİH SAAT BİLGİSİ İLE İLGİLİ BİLGİLENDİRMELER ***************************
+'++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+'09 - PERSONEL-1 GÖREV YERİNE VARIŞ TARİH SAAT BİLGİSİ İLE İLGİLİ BİLGİLENDİRMELER ***************************
+
+If [A9] = 1 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-1 GÖREV YERİNE VARIŞ TARİH BİLGİSİNDE HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCREYİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "GÖREV YERİNE VARİŞ TARİHİ BİLGİSİ" & vbCr & _
+            "İSTANBULDAN YOLA ÇIKIŞ TARİHİNDEN ÖNCE OLAMAZ", vboconly, "DİKKAT"
+    
+    Range("L37").Select
+
+End If
+
+If [A9] = 2 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-1 GÖREV YERİNE VARIŞ SAAT BİLGİSİNDE HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCREYİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "GÖREV YERİNE VARİŞ SAATİ BİLGİSİ" & vbCr & _
+            "İSTANBULDAN YOLA ÇIKIŞ SAATİNDEN ÖNCE OLAMAZ", vboconly, "DİKKAT"
+    
+    Range("L38").Select
+
+End If
+
+If [A9] = 3 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-1 GÖREVDEN DÖNÜŞ TARİHİ (YOLA ÇIKIŞ) BİLGİSİNDE HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCRELERİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "GÖREVDEN DÖNÜŞ TARİHİ (YOLA ÇIKIŞ) BİLGİSİ" & vbCr & _
+            "GÖREV YERİNE VARİŞ TARİHİNDEN ÖNCE OLAMAZ", vboconly, "DİKKAT"
+    
+    Range("L39").Select
+
+End If
+
+If [A9] = 4 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-1 GÖREVDEN DÖNÜŞ SAAT (YOLA ÇIKIŞ) BİLGİSİNDE HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCRELERİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "GÖREVDEN DÖNÜŞ SAATİ (YOLA ÇIKIŞ) BİLGİSİ" & vbCr & _
+            "GÖREV YERİNE VARİŞ SAATİNDEN ÖNCE OLAMAZ", vboconly, "DİKKAT"
+    
+    Range("L40").Select
+
+End If
+
+If [A9] = 5 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-1 İSTANBULA VARIŞ TARİHİ BİLGİSİNDE HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCRELERİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "İSTANBULA VARIŞ TARİHİ BİLGİSİ" & vbCr & _
+            "GÖREVDEN DÖNÜŞ TARİHİ (YOLA ÇIKIŞ)TAN ÖNCE OLAMAZ", vboconly, "DİKKAT"
+    
+    Range("L41").Select
+
+End If
+
+If [A9] = 6 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-1 İSTANBULA VARIŞ SAATİ BİLGİSİNDE HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCRELERİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "İSTANBULA VARİŞ SAATİ BİLGİSİ" & vbCr & _
+            "GÖREVDEN DÖNÜŞ SAATİ (YOLA ÇIKIŞ)TAN ÖNCE OLAMAZ", vboconly, "DİKKAT"
+    
+    Range("L42").Select
+
+End If
+
+
+'10 - PERSONEL-2 GÖREV YERİNE VARIŞ TARİH SAAT BİLGİSİ İLE İLGİLİ BİLGİLENDİRMELER ***************************
+
+If [A10] = 1 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-2 GÖREV YERİNE VARIŞ TARİH BİLGİSİNDE HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCREYİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "GÖREV YERİNE VARİŞ TARİHİ BİLGİSİ" & vbCr & _
+            "İSTANBULDAN YOLA ÇIKIŞ TARİHİNDEN ÖNCE OLAMAZ", vboconly, "DİKKAT"
+    
+    Range("M37").Select
+
+End If
+
+If [A10] = 2 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-2 GÖREV YERİNE VARIŞ SAAT BİLGİSİNDE HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCREYİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "GÖREV YERİNE VARİŞ SAATİ BİLGİSİ" & vbCr & _
+            "İSTANBULDAN YOLA ÇIKIŞ SAATİNDEN ÖNCE OLAMAZ", vboconly, "DİKKAT"
+    
+    Range("M38").Select
+
+End If
+
+If [A10] = 3 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-2 GÖREVDEN DÖNÜŞ TARİHİ (YOLA ÇIKIŞ) BİLGİSİNDE HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCRELERİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "GÖREVDEN DÖNÜŞ TARİHİ (YOLA ÇIKIŞ) BİLGİSİ" & vbCr & _
+            "GÖREV YERİNE VARİŞ TARİHİNDEN ÖNCE OLAMAZ", vboconly, "DİKKAT"
+    
+    Range("M39").Select
+
+End If
+
+If [A10] = 4 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-2 GÖREVDEN DÖNÜŞ SAAT (YOLA ÇIKIŞ) BİLGİSİNDE HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCRELERİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "GÖREVDEN DÖNÜŞ SAATİ (YOLA ÇIKIŞ) BİLGİSİ" & vbCr & _
+            "GÖREV YERİNE VARİŞ SAATİNDEN ÖNCE OLAMAZ", vboconly, "DİKKAT"
+    
+    Range("M40").Select
+
+End If
+
+If [A10] = 5 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-2 İSTANBULA VARIŞ TARİHİ BİLGİSİNDE HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCRELERİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "İSTANBULA VARIŞ TARİHİ BİLGİSİ" & vbCr & _
+            "GÖREVDEN DÖNÜŞ TARİHİ (YOLA ÇIKIŞ)TAN ÖNCE OLAMAZ", vboconly, "DİKKAT"
+    
+    Range("M41").Select
+
+End If
+
+If [A10] = 6 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-2 İSTANBULA VARIŞ SAATİ BİLGİSİNDE HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCRELERİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "İSTANBULA VARİŞ SAATİ BİLGİSİ" & vbCr & _
+            "GÖREVDEN DÖNÜŞ SAATİ (YOLA ÇIKIŞ)TAN ÖNCE OLAMAZ", vboconly, "DİKKAT"
+    
+    Range("M42").Select
+
+End If
+
+
+'11 - PERSONEL-3 GÖREV YERİNE VARIŞ TARİH SAAT BİLGİSİ İLE İLGİLİ BİLGİLENDİRMELER ***************************
+
+If [A11] = 1 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-3 GÖREV YERİNE VARIŞ TARİH BİLGİSİNDE HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCREYİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "GÖREV YERİNE VARİŞ TARİHİ BİLGİSİ" & vbCr & _
+            "İSTANBULDAN YOLA ÇIKIŞ TARİHİNDEN ÖNCE OLAMAZ", vboconly, "DİKKAT"
+    
+    Range("N37").Select
+
+End If
+
+If [A11] = 2 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-3 GÖREV YERİNE VARIŞ SAAT BİLGİSİNDE HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCREYİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "GÖREV YERİNE VARİŞ SAATİ BİLGİSİ" & vbCr & _
+            "İSTANBULDAN YOLA ÇIKIŞ SAATİNDEN ÖNCE OLAMAZ", vboconly, "DİKKAT"
+    
+    Range("N38").Select
+
+End If
+
+If [A11] = 3 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-3 GÖREVDEN DÖNÜŞ TARİHİ (YOLA ÇIKIŞ) BİLGİSİNDE HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCRELERİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "GÖREVDEN DÖNÜŞ TARİHİ (YOLA ÇIKIŞ) BİLGİSİ" & vbCr & _
+            "GÖREV YERİNE VARİŞ TARİHİNDEN ÖNCE OLAMAZ", vboconly, "DİKKAT"
+    
+    Range("N39").Select
+
+End If
+
+If [A11] = 4 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-3 GÖREVDEN DÖNÜŞ SAAT (YOLA ÇIKIŞ) BİLGİSİNDE HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCRELERİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "GÖREVDEN DÖNÜŞ SAATİ (YOLA ÇIKIŞ) BİLGİSİ" & vbCr & _
+            "GÖREV YERİNE VARİŞ SAATİNDEN ÖNCE OLAMAZ", vboconly, "DİKKAT"
+    
+    Range("N40").Select
+
+End If
+
+If [A11] = 5 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-3 İSTANBULA VARIŞ TARİHİ BİLGİSİNDE HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCRELERİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "İSTANBULA VARIŞ TARİHİ BİLGİSİ" & vbCr & _
+            "GÖREVDEN DÖNÜŞ TARİHİ (YOLA ÇIKIŞ)TAN ÖNCE OLAMAZ", vboconly, "DİKKAT"
+    
+    Range("N41").Select
+
+End If
+
+If [A11] = 6 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-3 İSTANBULA VARIŞ SAATİ BİLGİSİNDE HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCRELERİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "İSTANBULA VARİŞ SAATİ BİLGİSİ" & vbCr & _
+            "GÖREVDEN DÖNÜŞ SAATİ (YOLA ÇIKIŞ)TAN ÖNCE OLAMAZ", vboconly, "DİKKAT"
+    
+    Range("N42").Select
+
+End If
+
+
+'12 - PERSONEL-4 GÖREV YERİNE VARIŞ TARİH SAAT BİLGİSİ İLE İLGİLİ BİLGİLENDİRMELER ***************************
+
+If [A12] = 1 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-4 GÖREV YERİNE VARIŞ TARİH BİLGİSİNDE HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCREYİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "GÖREV YERİNE VARİŞ TARİHİ BİLGİSİ" & vbCr & _
+            "İSTANBULDAN YOLA ÇIKIŞ TARİHİNDEN ÖNCE OLAMAZ", vboconly, "DİKKAT"
+    
+    Range("O37").Select
+
+End If
+
+If [A12] = 2 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-4 GÖREV YERİNE VARIŞ SAAT BİLGİSİNDE HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCREYİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "GÖREV YERİNE VARİŞ SAATİ BİLGİSİ" & vbCr & _
+            "İSTANBULDAN YOLA ÇIKIŞ SAATİNDEN ÖNCE OLAMAZ", vboconly, "DİKKAT"
+    
+    Range("O38").Select
+
+End If
+
+If [A12] = 3 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-4 GÖREVDEN DÖNÜŞ TARİHİ (YOLA ÇIKIŞ) BİLGİSİNDE HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCRELERİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "GÖREVDEN DÖNÜŞ TARİHİ (YOLA ÇIKIŞ) BİLGİSİ" & vbCr & _
+            "GÖREV YERİNE VARİŞ TARİHİNDEN ÖNCE OLAMAZ", vboconly, "DİKKAT"
+    
+    Range("O39").Select
+
+End If
+
+If [A12] = 4 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-4 GÖREVDEN DÖNÜŞ SAAT (YOLA ÇIKIŞ) BİLGİSİNDE HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCRELERİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "GÖREVDEN DÖNÜŞ SAATİ (YOLA ÇIKIŞ) BİLGİSİ" & vbCr & _
+            "GÖREV YERİNE VARİŞ SAATİNDEN ÖNCE OLAMAZ", vboconly, "DİKKAT"
+    
+    Range("O40").Select
+
+End If
+
+If [A12] = 5 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-4 İSTANBULA VARIŞ TARİHİ BİLGİSİNDE HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCRELERİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "İSTANBULA VARIŞ TARİHİ BİLGİSİ" & vbCr & _
+            "GÖREVDEN DÖNÜŞ TARİHİ (YOLA ÇIKIŞ)TAN ÖNCE OLAMAZ", vboconly, "DİKKAT"
+    
+    Range("O41").Select
+
+End If
+
+If [A12] = 6 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-4 İSTANBULA VARIŞ SAATİ BİLGİSİNDE HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCRELERİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "İSTANBULA VARİŞ SAATİ BİLGİSİ" & vbCr & _
+            "GÖREVDEN DÖNÜŞ SAATİ (YOLA ÇIKIŞ)TAN ÖNCE OLAMAZ", vboconly, "DİKKAT"
+    
+    Range("O42").Select
+
+End If
+
+
+'13 - ÜCRETLENDİRMELERDE NOKTA KULLANILIRSA İLE İLGİLİ BİLGİLENDİRME +++++++++++++++++++++++++++
+'++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+'14 - PERSONEL-1 ÜCRETLENDİRMELERDE NOKTA KULLANILIRSA İLE İLGİLİ BİLGİLENDİRME ++++++++++++++++++++++++++++++++
+'++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+If [D1] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-1 KIRMIZI DOLGULU (L45) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("L45").Select
+
+End If
+
+If [D2] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-1 KIRMIZI DOLGULU (L46) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("L46").Select
+
+End If
+
+If [D3] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-1 KIRMIZI DOLGULU (L50) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("L50").Select
+
+End If
+
+If [D4] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-1 KIRMIZI DOLGULU (L53) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("L53").Select
+
+End If
+
+If [D5] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-1 KIRMIZI DOLGULU (L55) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("L55").Select
+
+End If
+
+If [D6] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-1 KIRMIZI DOLGULU (L57) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("L57").Select
+
+End If
+
+If [D7] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox " LÜTFEN PERSONEL-1 KIRMIZI DOLGULU (L59) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("L59").Select
+
+End If
+
+If [D8] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-1 KIRMIZI DOLGULU (L61) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("L61").Select
+
+End If
+
+If [D9] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-1 KIRMIZI DOLGULU (L63) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("L63").Select
+
+End If
+
+If [D10] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-1 KIRMIZI DOLGULU (L65) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("L65").Select
+
+End If
+
+If [D11] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-1 KIRMIZI DOLGULU (L67) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("L67").Select
+
+End If
+
+If [D12] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-1 KIRMIZI DOLGULU (L69) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("L69").Select
+
+End If
+
+If [D13] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-1 KIRMIZI DOLGULU (L71) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("L71").Select
+
+End If
+
+
+'15 - PERSONEL-2 ÜCRETLENDİRMELERDE NOKTA KULLANILIRSA İLE İLGİLİ BİLGİLENDİRME ++++++++++++++++++++++++++++++++
+'++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+If [E1] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-2 KIRMIZI DOLGULU (M45) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("M45").Select
+
+End If
+
+If [E2] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-2 KIRMIZI DOLGULU (M46) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("M46").Select
+
+End If
+
+If [E3] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-2 KIRMIZI DOLGULU (M50) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("M50").Select
+
+End If
+
+If [E4] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-2 KIRMIZI DOLGULU (M53) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("M53").Select
+
+End If
+
+If [E5] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-2 KIRMIZI DOLGULU (M55) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("M55").Select
+
+End If
+
+If [E6] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-2 KIRMIZI DOLGULU (M57) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("M57").Select
+
+End If
+
+If [E7] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox " LÜTFEN PERSONEL-2 KIRMIZI DOLGULU (M59) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("M59").Select
+
+End If
+
+If [E8] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-2 KIRMIZI DOLGULU (M61) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("M61").Select
+            
+End If
+
+If [E9] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-2 KIRMIZI DOLGULU (M63) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("M63").Select
+            
+End If
+
+If [E10] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-2 KIRMIZI DOLGULU (M65) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("M65").Select
+            
+End If
+
+If [E11] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-2 KIRMIZI DOLGULU (M67) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("M67").Select
+            
+End If
+
+If [E12] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-2 KIRMIZI DOLGULU (M69) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("M69").Select
+            
+End If
+
+If [E13] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-2 KIRMIZI DOLGULU (M71) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("M71").Select
+            
+End If
+
+
+'16 - PERSONEL-3 ÜCRETLENDİRMELERDE NOKTA KULLANILIRSA İLE İLGİLİ BİLGİLENDİRME ++++++++++++++++++++++++++++++++
+'++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+
+If [F1] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-3 KIRMIZI DOLGULU (N45) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("N45").Select
+            
+End If
+
+If [F2] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-3 KIRMIZI DOLGULU (N46) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("N46").Select
+            
+End If
+
+If [F3] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-3 KIRMIZI DOLGULU (N50) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("N50").Select
+            
+End If
+
+If [F4] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-3 KIRMIZI DOLGULU (N53) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("N53").Select
+            
+End If
+
+If [F5] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-3 KIRMIZI DOLGULU (N55) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("N55").Select
+            
+End If
+
+If [F6] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-3 KIRMIZI DOLGULU (N57) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("N57").Select
+            
+End If
+
+If [F7] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox " LÜTFEN PERSONEL-3 KIRMIZI DOLGULU (N59) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("N59").Select
+            
+End If
+
+If [F8] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-3 KIRMIZI DOLGULU (N61) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("N61").Select
+            
+End If
+
+If [F9] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-3 KIRMIZI DOLGULU (N63) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("N63").Select
+            
+End If
+
+If [F10] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-3 KIRMIZI DOLGULU (N65) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("N65").Select
+            
+End If
+
+If [F11] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-3 KIRMIZI DOLGULU (N67) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("N67").Select
+            
+End If
+
+If [F12] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-3 KIRMIZI DOLGULU (N69) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("N69").Select
+            
+End If
+
+If [F13] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-3 KIRMIZI DOLGULU (N71) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("N71").Select
+                        
+End If
+
+
+'17 - PERSONEL-4 ÜCRETLENDİRMELERDE NOKTA KULLANILIRSA İLE İLGİLİ BİLGİLENDİRME ++++++++++++++++++++++++++++++++
+'++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+If [G1] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-4 KIRMIZI DOLGULU (O45) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("O45").Select
+            
+End If
+
+If [G2] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-4 KIRMIZI DOLGULU (O46) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("O46").Select
+            
+End If
+
+If [G3] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-4 KIRMIZI DOLGULU (O50) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("O50").Select
+            
+End If
+
+If [G4] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-4 KIRMIZI DOLGULU (O53) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("O53").Select
+            
+End If
+
+If [G5] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-4 KIRMIZI DOLGULU (O55) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("O55").Select
+            
+End If
+
+If [G6] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-4 KIRMIZI DOLGULU (O57) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("O57").Select
+            
+End If
+
+If [G7] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox " LÜTFEN PERSONEL-4 KIRMIZI DOLGULU (O59) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("O59").Select
+            
+End If
+
+If [G8] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-4 KIRMIZI DOLGULU (O61) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("O61").Select
+            
+End If
+
+If [G9] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-4 KIRMIZI DOLGULU (O63) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("O63").Select
+            
+End If
+
+If [G10] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-4 KIRMIZI DOLGULU (O65) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("O65").Select
+            
+End If
+
+If [G11] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-4 KIRMIZI DOLGULU (O67) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("O67").Select
+            
+End If
+
+If [G12] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-4 KIRMIZI DOLGULU (O69) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("O69").Select
+            
+End If
+
+If [G13] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-4 KIRMIZI DOLGULU (O71) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("O71").Select
+
+End If
+
+'18 - OTEL FATURASI VE GECE KONAKLAMASI İLE İLGİLİ BİLGİLENDİRME +++++++++++++++++++++++++++
+'++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+If [A13] = 1 Then
+
+    If MsgBoxSustur = False Then MsgBox "        GÖREV SÜRESİNİN 1 (BİR) GÜNDEN FAZLA OLDUĞU DURUMLARDA" & vbCr & _
+    "       GECE KONAKLAMASI HAKKINDA BİLGİYE İHTİYAÇ DUYULMAKTADIR" & vbCr & _
+    " " & vbCr & _
+    "      *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+    " " & vbCr & _
+    "                                  PERSONEL-1 GÖREV SÜRESİ İÇİN" & vbCr & _
+    "OTELDE KALINAN GÜN SAYISI VE OTEL ÜCRETİ YAZMAYI UNUTMAYINIZ" & vbCr & _
+    " " & vbCr & _
+    "      *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+    " " & vbCr & _
+    "                               ÜCRETLİ KONAKLAMA YAPILMADI İSE" & vbCr & _
+    "                           LÜTFEN SAYFANIN EN ALTINDA BULUNAN" & vbCr & _
+    "               GÖREV GİDİŞ DÖNÜŞ BİLGİSİ HAKKINDA AÇIKLAMALAR" & vbCr & _
+    "BÖLÜMÜNE KONAKLAMASININ NEREDE OLDUĞU HAKKINDA BİLGİ YAZINIZ", vboconly, "DİKKAT"
+End If
+
+If [A14] = 1 Then
+
+    If MsgBoxSustur = False Then MsgBox "        GÖREV SÜRESİNİN 1 (BİR) GÜNDEN FAZLA OLDUĞU DURUMLARDA" & vbCr & _
+    "       GECE KONAKLAMASI HAKKINDA BİLGİYE İHTİYAÇ DUYULMAKTADIR" & vbCr & _
+    " " & vbCr & _
+    "      *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+    " " & vbCr & _
+    "                                  PERSONEL-2 GÖREV SÜRESİ İÇİN" & vbCr & _
+    "OTELDE KALINAN GÜN SAYISI VE OTEL ÜCRETİ YAZMAYI UNUTMAYINIZ" & vbCr & _
+    " " & vbCr & _
+    "      *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+    " " & vbCr & _
+    "                               ÜCRETLİ KONAKLAMA YAPILMADI İSE" & vbCr & _
+    "                           LÜTFEN SAYFANIN EN ALTINDA BULUNAN" & vbCr & _
+    "               GÖREV GİDİŞ DÖNÜŞ BİLGİSİ HAKKINDA AÇIKLAMALAR" & vbCr & _
+    "BÖLÜMÜNE KONAKLAMASININ NEREDE OLDUĞU HAKKINDA BİLGİ YAZINIZ", vboconly, "DİKKAT"
+End If
+
+If [A15] = 1 Then
+
+    If MsgBoxSustur = False Then MsgBox "        GÖREV SÜRESİNİN 1 (BİR) GÜNDEN FAZLA OLDUĞU DURUMLARDA" & vbCr & _
+    "       GECE KONAKLAMASI HAKKINDA BİLGİYE İHTİYAÇ DUYULMAKTADIR" & vbCr & _
+    " " & vbCr & _
+    "      *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+    " " & vbCr & _
+    "                                  PERSONEL-3 GÖREV SÜRESİ İÇİN" & vbCr & _
+    "OTELDE KALINAN GÜN SAYISI VE OTEL ÜCRETİ YAZMAYI UNUTMAYINIZ" & vbCr & _
+    " " & vbCr & _
+    "      *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+    " " & vbCr & _
+    "                               ÜCRETLİ KONAKLAMA YAPILMADI İSE" & vbCr & _
+    "                           LÜTFEN SAYFANIN EN ALTINDA BULUNAN" & vbCr & _
+    "               GÖREV GİDİŞ DÖNÜŞ BİLGİSİ HAKKINDA AÇIKLAMALAR" & vbCr & _
+    "BÖLÜMÜNE KONAKLAMASININ NEREDE OLDUĞU HAKKINDA BİLGİ YAZINIZ", vboconly, "DİKKAT"
+End If
+
+If [A16] = 1 Then
+
+    If MsgBoxSustur = False Then MsgBox "        GÖREV SÜRESİNİN 1 (BİR) GÜNDEN FAZLA OLDUĞU DURUMLARDA" & vbCr & _
+    "       GECE KONAKLAMASI HAKKINDA BİLGİYE İHTİYAÇ DUYULMAKTADIR" & vbCr & _
+    " " & vbCr & _
+    "      *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+    " " & vbCr & _
+    "                                  PERSONEL-4 GÖREV SÜRESİ İÇİN" & vbCr & _
+    "OTELDE KALINAN GÜN SAYISI VE OTEL ÜCRETİ YAZMAYI UNUTMAYINIZ" & vbCr & _
+    " " & vbCr & _
+    "      *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+    " " & vbCr & _
+    "                               ÜCRETLİ KONAKLAMA YAPILMADI İSE" & vbCr & _
+    "                           LÜTFEN SAYFANIN EN ALTINDA BULUNAN" & vbCr & _
+    "               GÖREV GİDİŞ DÖNÜŞ BİLGİSİ HAKKINDA AÇIKLAMALAR" & vbCr & _
+    "BÖLÜMÜNE KONAKLAMASININ NEREDE OLDUĞU HAKKINDA BİLGİ YAZINIZ", vboconly, "DİKKAT"
+End If
+
+
+
+
+'20 - OTEL FATURASI VE GECE KONAKLAMASI İLE İLGİLİ BİLGİLENDİRME +++++++++++++++++++++++++++
+'++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+If [B1] = 1 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-1 İÇİN OTEL ÜCRETİ YAZDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "OTEL ÜCRETİ YAZILDIĞINDA OTELDE KALINAN GÜN SAYISI BOŞ BIRAKILAMAZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCREYE OTELDE KALINAN GÜN SAYISINI GİRİNİZ", vboconly, "DİKKAT"
+            
+    Range("L49").Select
+
+End If
+
+If [B3] = 1 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-2 İÇİN OTEL ÜCRETİ YAZDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "OTEL ÜCRETİ YAZILDIĞINDA OTELDE KALINAN GÜN SAYISI BOŞ BIRAKILAMAZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCREYE OTELDE KALINAN GÜN SAYISINI GİRİNİZ", vboconly, "DİKKAT"
+            
+    Range("M49").Select
+
+End If
+
+If [B5] = 1 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-3 İÇİN OTEL ÜCRETİ YAZDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "OTEL ÜCRETİ YAZILDIĞINDA OTELDE KALINAN GÜN SAYISI BOŞ BIRAKILAMAZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCREYE OTELDE KALINAN GÜN SAYISINI GİRİNİZ", vboconly, "DİKKAT"
+            
+    Range("N49").Select
+
+End If
+
+If [B7] = 1 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-4 İÇİN OTEL ÜCRETİ YAZDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "OTEL ÜCRETİ YAZILDIĞINDA OTELDE KALINAN GÜN SAYISI BOŞ BIRAKILAMAZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCREYE OTELDE KALINAN GÜN SAYISINI GİRİNİZ", vboconly, "DİKKAT"
+            
+    Range("O49").Select
+
+End If
+
+
+'22 - OTELDE KALINAN GÜN SAYISI GÖREV SÜRESİNDEN FAZLAYSA İLE İLGİLİ BİLGİLENDİRME +++++++++++++++++++++++++++
+'++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+            
+
+
+If [C9] = 1 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-1 İÇİN YAZMIŞ OLDUĞUNUZ ''OTELDE KALINAN GÜN SAYISI''" & vbCr & _
+            " " & vbCr & _
+            "GÖREV SÜRENİZDE KONAKLAYABİLECEĞİNİZ GÜN SAYISINDAN FAZLADIR" & vbCr & _
+            " " & vbCr & _
+            "OTELDE KONAKLAYABİLECEĞİNİZ MAKSİMUM SÜRE ''" & [H5].value & "'' GÜNDÜR" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KONAKLAMA GÜN SAYISINI KONTROL EDİNİZ", vboconly, "DİKKAT"
+            
+    Range("L49").Select
+
+End If
+
+If [C10] = 1 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-2 İÇİN YAZMIŞ OLDUĞUNUZ ''OTELDE KALINAN GÜN SAYISI''" & vbCr & _
+            " " & vbCr & _
+            "GÖREV SÜRENİZDE KONAKLAYABİLECEĞİNİZ GÜN SAYISINDAN FAZLADIR" & vbCr & _
+            " " & vbCr & _
+            "OTELDE KONAKLAYABİLECEĞİNİZ MAKSİMUM SÜRE ''" & [H6].value & "'' GÜNDÜR" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KONAKLAMA GÜN SAYISINI KONTROL EDİNİZ", vboconly, "DİKKAT"
+            
+    Range("M49").Select
+
+End If
+
+If [C11] = 1 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-3 İÇİN YAZMIŞ OLDUĞUNUZ ''OTELDE KALINAN GÜN SAYISI''" & vbCr & _
+            " " & vbCr & _
+            "GÖREV SÜRENİZDE KONAKLAYABİLECEĞİNİZ GÜN SAYISINDAN FAZLADIR" & vbCr & _
+            " " & vbCr & _
+            "OTELDE KONAKLAYABİLECEĞİNİZ MAKSİMUM SÜRE ''" & [H7].value & "'' GÜNDÜR" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KONAKLAMA GÜN SAYISINI KONTROL EDİNİZ", vboconly, "DİKKAT"
+            
+    Range("N49").Select
+
+End If
+
+If [C12] = 1 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-4 İÇİN YAZMIŞ OLDUĞUNUZ ''OTELDE KALINAN GÜN SAYISI''" & vbCr & _
+            " " & vbCr & _
+            "GÖREV SÜRENİZDE KONAKLAYABİLECEĞİNİZ GÜN SAYISINDAN FAZLADIR" & vbCr & _
+            " " & vbCr & _
+            "OTELDE KONAKLAYABİLECEĞİNİZ MAKSİMUM SÜRE ''" & [H8].value & "'' GÜNDÜR" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KONAKLAMA GÜN SAYISINI KONTROL EDİNİZ", vboconly, "DİKKAT"
+            
+    Range("O49").Select
+
+End If
+
+
+
+'23 - OTELDE KALINAN GÜN SAYISI GÖREV SÜRESİNDEN AZ İSE İLE İLGİLİ BİLGİLENDİRME +++++++++++++++++++++++++++
+'++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+If [J1] = 1 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-1 İÇİN YAZMIŞ OLDUĞUNUZ ''OTELDE KALINAN GÜN SAYISI''" & vbCr & _
+            " " & vbCr & _
+            "GÖREV SÜRENİZDE KONAKLAYABİLECEĞİNİZ GÜN SAYISINDAN AZDIR" & vbCr & _
+            " " & vbCr & _
+            "OTELDE KONAKLAMANIZ GEREKEN SÜRE ''" & [H5].value & "'' GÜNDÜR" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KONAKLAMA GÜN SAYISINI KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "EĞER OTEL HARİCİNDE KONAKLAMA YAPTIYSANIZ EN ALTTA BULUNAN AÇIKLAMA BÖLÜMÜNE KONU HAKKINDA AÇIKLAMA YAZINIZ", vboconly, "DİKKAT"
+            
+    Range("L75").Select
+
+End If
+
+If [J2] = 1 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-2 İÇİN YAZMIŞ OLDUĞUNUZ ''OTELDE KALINAN GÜN SAYISI''" & vbCr & _
+            " " & vbCr & _
+            "GÖREV SÜRENİZDE KONAKLAYABİLECEĞİNİZ GÜN SAYISINDAN AZDIR" & vbCr & _
+            " " & vbCr & _
+            "OTELDE KONAKLAMANIZ GEREKEN SÜRE ''" & [H6].value & "'' GÜNDÜR" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KONAKLAMA GÜN SAYISINI KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "EĞER OTEL HARİCİNDE KONAKLAMA YAPTIYSANIZ EN ALTTA BULUNAN AÇIKLAMA BÖLÜMÜNE KONU HAKKINDA AÇIKLAMA YAZINIZ", vboconly, "DİKKAT"
+            
+    Range("M75").Select
+
+End If
+
+If [J3] = 1 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-3 İÇİN YAZMIŞ OLDUĞUNUZ ''OTELDE KALINAN GÜN SAYISI''" & vbCr & _
+            " " & vbCr & _
+            "GÖREV SÜRENİZDE KONAKLAYABİLECEĞİNİZ GÜN SAYISINDAN AZDIR" & vbCr & _
+            " " & vbCr & _
+            "OTELDE KONAKLAMANIZ GEREKEN SÜRE ''" & [H7].value & "'' GÜNDÜR" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KONAKLAMA GÜN SAYISINI KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "EĞER OTEL HARİCİNDE KONAKLAMA YAPTIYSANIZ EN ALTTA BULUNAN AÇIKLAMA BÖLÜMÜNE KONU HAKKINDA AÇIKLAMA YAZINIZ", vboconly, "DİKKAT"
+            
+    Range("N75").Select
+
+End If
+
+If [J4] = 1 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-4 İÇİN YAZMIŞ OLDUĞUNUZ ''OTELDE KALINAN GÜN SAYISI''" & vbCr & _
+            " " & vbCr & _
+            "GÖREV SÜRENİZDE KONAKLAYABİLECEĞİNİZ GÜN SAYISINDAN AZDIR" & vbCr & _
+            " " & vbCr & _
+            "OTELDE KONAKLAMANIZ GEREKEN SÜRE ''" & [H8].value & "'' GÜNDÜR" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KONAKLAMA GÜN SAYISINI KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "EĞER OTEL HARİCİNDE KONAKLAMA YAPTIYSANIZ EN ALTTA BULUNAN AÇIKLAMA BÖLÜMÜNE KONU HAKKINDA AÇIKLAMA YAZINIZ", vboconly, "DİKKAT"
+            
+    Range("O75").Select
+
+End If
+
+
+'24 - OTELDE KALINAN GÜN SAYISI 10 GÜNDEN FAZLA 91 GÜNDEN AZ İSE İLE İLGİLİ BİLGİLENDİRME +++++++++++++++++++++++++++
+'++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+            
+If [C13] = 2 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-1 İÇİN YAZMIŞ OLDUĞUNUZ ''OTELDE KALINAN GÜN SAYISI''" & vbCr & _
+            " " & vbCr & _
+            "                     10 GÜNDEN FAZLA 91 GÜNDEN AZ OLDUĞU İÇİN" & vbCr & _
+            " " & vbCr & _
+            "              İLK 10 GÜN İÇİN GÜNLÜĞÜ MAKSİMUM " & [Q47].value & " TL'DEN" & vbCr & _
+            " " & vbCr & _
+            "                       İLK 10 GÜNDEN SONRAKİ 80 GÜN İÇİN İSE " & vbCr & _
+            " " & vbCr & _
+            "                  GÜNLÜĞÜ MAKSİMUM " & [Q45].value & " TL'DEN HESAPLANIR" & vbCr & _
+            " " & vbCr & _
+            "       " & [L49].value & " GÜN İÇİN TOPLAMDA YAZACAĞINIZ KONAKLAMA ÜCRETİ" & vbCr & _
+            " " & vbCr & _
+            "                                 " & [Q49].value & " TL'DEN FAZLA OLAMAZ", vboconly, "DİKKAT"
+            
+    Range("L49").Select
+
+End If
+
+If [C14] = 2 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-2 İÇİN YAZMIŞ OLDUĞUNUZ ''OTELDE KALINAN GÜN SAYISI''" & vbCr & _
+            " " & vbCr & _
+            "                     10 GÜNDEN FAZLA 91 GÜNDEN AZ OLDUĞU İÇİN" & vbCr & _
+            " " & vbCr & _
+            "              İLK 10 GÜN İÇİN GÜNLÜĞÜ MAKSİMUM " & [R47].value & " TL'DEN" & vbCr & _
+            " " & vbCr & _
+            "                       İLK 10 GÜNDEN SONRAKİ 80 GÜN İÇİN İSE " & vbCr & _
+            " " & vbCr & _
+            "                  GÜNLÜĞÜ MAKSİMUM " & [R45].value & " TL'DEN HESAPLANIR" & vbCr & _
+            " " & vbCr & _
+            "       " & [M49].value & " GÜN İÇİN TOPLAMDA YAZACAĞINIZ KONAKLAMA ÜCRETİ" & vbCr & _
+            " " & vbCr & _
+            "                                 " & [R49].value & " TL'DEN FAZLA OLAMAZ", vboconly, "DİKKAT"
+            
+    Range("M49").Select
+
+End If
+
+If [C15] = 2 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-3 İÇİN YAZMIŞ OLDUĞUNUZ ''OTELDE KALINAN GÜN SAYISI''" & vbCr & _
+            " " & vbCr & _
+            "                     10 GÜNDEN FAZLA 91 GÜNDEN AZ OLDUĞU İÇİN" & vbCr & _
+            " " & vbCr & _
+            "              İLK 10 GÜN İÇİN GÜNLÜĞÜ MAKSİMUM " & [S47].value & " TL'DEN" & vbCr & _
+            " " & vbCr & _
+            "                       İLK 10 GÜNDEN SONRAKİ 80 GÜN İÇİN İSE " & vbCr & _
+            " " & vbCr & _
+            "                  GÜNLÜĞÜ MAKSİMUM " & [S45].value & " TL'DEN HESAPLANIR" & vbCr & _
+            " " & vbCr & _
+            "       " & [N49].value & " GÜN İÇİN TOPLAMDA YAZACAĞINIZ KONAKLAMA ÜCRETİ" & vbCr & _
+            " " & vbCr & _
+            "                                 " & [S49].value & " TL'DEN FAZLA OLAMAZ", vboconly, "DİKKAT"
+            
+    Range("N49").Select
+
+End If
+
+If [C16] = 2 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-4 İÇİN YAZMIŞ OLDUĞUNUZ ''OTELDE KALINAN GÜN SAYISI''" & vbCr & _
+            " " & vbCr & _
+            "                     10 GÜNDEN FAZLA 91 GÜNDEN AZ OLDUĞU İÇİN" & vbCr & _
+            " " & vbCr & _
+            "              İLK 10 GÜN İÇİN GÜNLÜĞÜ MAKSİMUM " & [T47].value & " TL'DEN" & vbCr & _
+            " " & vbCr & _
+            "                       İLK 10 GÜNDEN SONRAKİ 80 GÜN İÇİN İSE " & vbCr & _
+            " " & vbCr & _
+            "                  GÜNLÜĞÜ MAKSİMUM " & [T45].value & " TL'DEN HESAPLANIR" & vbCr & _
+            " " & vbCr & _
+            "       " & [O49].value & " GÜN İÇİN TOPLAMDA YAZACAĞINIZ KONAKLAMA ÜCRETİ" & vbCr & _
+            " " & vbCr & _
+            "                                 " & [T49].value & " TL'DEN FAZLA OLAMAZ", vboconly, "DİKKAT"
+            
+    Range("O49").Select
+
+
+'25 - OTELDE KALINAN GÜN SAYISI 10 GÜNDEN FAZLA 91 GÜNDEN AZ İSE İLE İLGİLİ BİLGİLENDİRME +++++++++++++++++++++++++++
+'++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+End If
+
+If [C13] = 3 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-1 İÇİN YAZMIŞ OLDUĞUNUZ ''OTELDE KALINAN GÜN SAYISI''" & vbCr & _
+            " " & vbCr & _
+            "                     90 GÜNDEN FAZLA 181 GÜNDEN AZ OLDUĞU İÇİN" & vbCr & _
+            " " & vbCr & _
+            "              İLK 10 GÜN İÇİN GÜNLÜĞÜ MAKSİMUM " & [Q47].value & " TL'DEN" & vbCr & _
+            " " & vbCr & _
+            "                       İLK 10 GÜNDEN SONRAKİ 80 GÜN İÇİN İSE " & vbCr & _
+            "                  GÜNLÜĞÜ MAKSİMUM " & [Q45].value & " TL'DEN HESAPLANIR" & vbCr & _
+            " " & vbCr & _
+            "                       İLK 90 GÜNDEN SONRAKİ 90 GÜN İÇİN İSE " & vbCr & _
+            "                  GÜNLÜĞÜ MAKSİMUM " & [Q43].value & " TL'DEN HESAPLANIR" & vbCr & _
+            " " & vbCr & _
+            "       " & [L49].value & " GÜN İÇİN TOPLAMDA YAZACAĞINIZ KONAKLAMA ÜCRETİ" & vbCr & _
+            " " & vbCr & _
+            "                                 " & [Q49].value & " TL'DEN FAZLA OLAMAZ", vboconly, "DİKKAT"
+            
+    Range("L49").Select
+
+End If
+
+If [C14] = 3 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-2 İÇİN YAZMIŞ OLDUĞUNUZ ''OTELDE KALINAN GÜN SAYISI''" & vbCr & _
+            " " & vbCr & _
+            "                     90 GÜNDEN FAZLA 181 GÜNDEN AZ OLDUĞU İÇİN" & vbCr & _
+            " " & vbCr & _
+            "              İLK 10 GÜN İÇİN GÜNLÜĞÜ MAKSİMUM " & [R47].value & " TL'DEN" & vbCr & _
+            " " & vbCr & _
+            "                       İLK 10 GÜNDEN SONRAKİ 80 GÜN İÇİN İSE " & vbCr & _
+            "                  GÜNLÜĞÜ MAKSİMUM " & [R45].value & " TL'DEN HESAPLANIR" & vbCr & _
+            " " & vbCr & _
+            "                       İLK 90 GÜNDEN SONRAKİ 90 GÜN İÇİN İSE " & vbCr & _
+            "                  GÜNLÜĞÜ MAKSİMUM " & [R43].value & " TL'DEN HESAPLANIR" & vbCr & _
+            " " & vbCr & _
+            "       " & [M49].value & " GÜN İÇİN TOPLAMDA YAZACAĞINIZ KONAKLAMA ÜCRETİ" & vbCr & _
+            " " & vbCr & _
+            "                                 " & [R49].value & " TL'DEN FAZLA OLAMAZ", vboconly, "DİKKAT"
+            
+    Range("M49").Select
+
+End If
+
+If [C15] = 3 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-3 İÇİN YAZMIŞ OLDUĞUNUZ ''OTELDE KALINAN GÜN SAYISI''" & vbCr & _
+            " " & vbCr & _
+            "                     90 GÜNDEN FAZLA 181 GÜNDEN AZ OLDUĞU İÇİN" & vbCr & _
+            " " & vbCr & _
+            "              İLK 10 GÜN İÇİN GÜNLÜĞÜ MAKSİMUM " & [S47].value & " TL'DEN" & vbCr & _
+            " " & vbCr & _
+            "                       İLK 10 GÜNDEN SONRAKİ 80 GÜN İÇİN İSE " & vbCr & _
+            "                  GÜNLÜĞÜ MAKSİMUM " & [S45].value & " TL'DEN HESAPLANIR" & vbCr & _
+            " " & vbCr & _
+            "                       İLK 90 GÜNDEN SONRAKİ 90 GÜN İÇİN İSE " & vbCr & _
+            "                  GÜNLÜĞÜ MAKSİMUM " & [S43].value & " TL'DEN HESAPLANIR" & vbCr & _
+            " " & vbCr & _
+            "       " & [N49].value & " GÜN İÇİN TOPLAMDA YAZACAĞINIZ KONAKLAMA ÜCRETİ" & vbCr & _
+            " " & vbCr & _
+            "                                 " & [S49].value & " TL'DEN FAZLA OLAMAZ", vboconly, "DİKKAT"
+            
+    Range("N49").Select
+
+End If
+
+If [C16] = 3 Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-2 İÇİN YAZMIŞ OLDUĞUNUZ ''OTELDE KALINAN GÜN SAYISI''" & vbCr & _
+            " " & vbCr & _
+            "                     90 GÜNDEN FAZLA 181 GÜNDEN AZ OLDUĞU İÇİN" & vbCr & _
+            " " & vbCr & _
+            "              İLK 10 GÜN İÇİN GÜNLÜĞÜ MAKSİMUM " & [T47].value & " TL'DEN" & vbCr & _
+            " " & vbCr & _
+            "                       İLK 10 GÜNDEN SONRAKİ 80 GÜN İÇİN İSE " & vbCr & _
+            "                  GÜNLÜĞÜ MAKSİMUM " & [T45].value & " TL'DEN HESAPLANIR" & vbCr & _
+            " " & vbCr & _
+            "                       İLK 90 GÜNDEN SONRAKİ 90 GÜN İÇİN İSE " & vbCr & _
+            "                  GÜNLÜĞÜ MAKSİMUM " & [T43].value & " TL'DEN HESAPLANIR" & vbCr & _
+            " " & vbCr & _
+            "       " & [O49].value & " GÜN İÇİN TOPLAMDA YAZACAĞINIZ KONAKLAMA ÜCRETİ" & vbCr & _
+            " " & vbCr & _
+            "                                 " & [T49].value & " TL'DEN FAZLA OLAMAZ", vboconly, "DİKKAT"
+            
+    Range("O49").Select
+
+End If
+
+'26 - OTEL ÜCRETİ VARSAYILANDAN YÜKSEK YAZILIRSA İLE İLGİLİ BİLGİLENDİRME +++++++++++++++++++++++++++
+'++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+If [L21] > 0 And [L49] > 0 And [L50] > [Q49] Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-1 OTEL ÜCRET BİLGİSİ YADA OTEL GÜN SAYISINDA HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCRELERE YAZMIŞ OLDUĞUNUZ" & vbCr & _
+            "OTEL ÜCRET GÜN SAYISI YADA OTEL ÜCRET TUTARINI KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "OTEL FATURA TUTARI SAĞ TARAFTAKİ OTEL ÜCRETİ TABLOSUNDA BELİRTİLDİĞİ ÜZERE KALINAN GÜN KARŞILIĞI ÖDENECEK OLAN " & vbCr & _
+            [Q49].value & " TL'DEN YÜKSEK OLSA DAHİ " & [Q49].value & " TL'DEN FAZLASI YAZILAMAZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "PERSONEL-1 OTEL ÜCRET TUTARINI KALINAN GÜN KARŞILIĞI ÖDENECEK MAKSİMUM TUTAR OLAN " & [Q49].value & " TL AŞMAYACAK ŞEKİLDE DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("L50").Select
+    
+End If
+
+If [M21] > 0 And [M50] > [R49] Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-2 OTEL ÜCRET BİLGİSİ YADA OTEL GÜN SAYISINDA HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCRELERE YAZMIŞ OLDUĞUNUZ" & vbCr & _
+            "OTEL ÜCRET GÜN SAYISI YADA OTEL ÜCRET TUTARINI KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "OTEL FATURA TUTARI SAĞ TARAFTAKİ OTEL ÜCRETİ TABLOSUNDA BELİRTİLDİĞİ ÜZERE KALINAN GÜN KARŞILIĞI ÖDENECEK OLAN " & vbCr & _
+            [R49].value & " TL'DEN YÜKSEK OLSA DAHİ " & [R49].value & " TL'DEN FAZLASI YAZILAMAZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "PERSONEL-2 OTEL ÜCRET TUTARINI KALINAN GÜN KARŞILIĞI ÖDENECEK MAKSİMUM TUTAR OLAN " & [R49].value & " TL AŞMAYACAK ŞEKİLDE DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("M50").Select
+    
+End If
+
+If [N21] > 0 And [N50] > [S49] Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-3 OTEL ÜCRET BİLGİSİ YADA OTEL GÜN SAYISINDA HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCRELERE YAZMIŞ OLDUĞUNUZ" & vbCr & _
+            "OTEL ÜCRET GÜN SAYISI YADA OTEL ÜCRET TUTARINI KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "OTEL FATURA TUTARI SAĞ TARAFTAKİ OTEL ÜCRETİ TABLOSUNDA BELİRTİLDİĞİ ÜZERE KALINAN GÜN KARŞILIĞI ÖDENECEK OLAN " & vbCr & _
+            [S49].value & " TL'DEN YÜKSEK OLSA DAHİ " & [S49].value & " TL'DEN FAZLASI YAZILAMAZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "PERSONEL-3 OTEL ÜCRET TUTARINI KALINAN GÜN KARŞILIĞI ÖDENECEK MAKSİMUM TUTAR OLAN " & [S49].value & " TL AŞMAYACAK ŞEKİLDE DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("N50").Select
+    
+End If
+
+If [O21] > 0 And [O50] > [T49] Then
+
+    If MsgBoxSustur = False Then MsgBox "PERSONEL-4 OTEL ÜCRET BİLGİSİ YADA OTEL GÜN SAYISINDA HATA VAR" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KIRMIZI DOLGULU HÜCRELERE YAZMIŞ OLDUĞUNUZ" & vbCr & _
+            "OTEL ÜCRET GÜN SAYISI YADA OTEL ÜCRET TUTARINI KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "OTEL FATURA TUTARI SAĞ TARAFTAKİ OTEL ÜCRETİ TABLOSUNDA BELİRTİLDİĞİ ÜZERE KALINAN GÜN KARŞILIĞI ÖDENECEK OLAN " & vbCr & _
+            [T49].value & " TL'DEN YÜKSEK OLSA DAHİ " & [T49].value & " TL'DEN FAZLASI YAZILAMAZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "PERSONEL-4 OTEL ÜCRET TUTARINI KALINAN GÜN KARŞILIĞI ÖDENECEK MAKSİMUM TUTAR OLAN " & [T49].value & " TL AŞMAYACAK ŞEKİLDE DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("O50").Select
+        
+End If
+
+
+End Sub
+
+
+Public Sub Worksheet_Change(ByVal Target As Range)
+' --- EKLEMENİZ GEREKEN SATIR BURASI ---
+    If Application.EnableEvents = False Then Exit Sub
+    ' -------------------------------------
+Worksheets("BEYAN").Unprotect "*****"
+
+
+
+
+
+'13 - ÜCRETLENDİRMELERDE NOKTA KULLANILIRSA İLE İLGİLİ BİLGİLENDİRME +++++++++++++++++++++++++++
+'++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+'14 - PERSONEL-1 ÜCRETLENDİRMELERDE NOKTA KULLANILIRSA İLE İLGİLİ BİLGİLENDİRME ++++++++++++++++++++++++++++++++
+'++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+If [D1] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-1 KIRMIZI DOLGULU (L45) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("L45").Select
+
+End If
+
+If [D2] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-1 KIRMIZI DOLGULU (L46) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("L46").Select
+
+End If
+
+If [D3] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-1 KIRMIZI DOLGULU (L50) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("L50").Select
+
+End If
+
+If [D4] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-1 KIRMIZI DOLGULU (L53) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("L53").Select
+
+End If
+
+If [D5] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-1 KIRMIZI DOLGULU (L55) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("L55").Select
+
+End If
+
+If [D6] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-1 KIRMIZI DOLGULU (L57) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("L57").Select
+
+End If
+
+If [D7] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox " LÜTFEN PERSONEL-1 KIRMIZI DOLGULU (L59) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("L59").Select
+
+End If
+
+If [D8] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-1 KIRMIZI DOLGULU (L61) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("L61").Select
+
+End If
+
+If [D9] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-1 KIRMIZI DOLGULU (L63) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("L63").Select
+
+End If
+
+If [D10] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-1 KIRMIZI DOLGULU (L65) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("L65").Select
+
+End If
+
+If [D11] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-1 KIRMIZI DOLGULU (L67) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("L67").Select
+
+End If
+
+If [D12] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-1 KIRMIZI DOLGULU (L69) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("L69").Select
+
+End If
+
+If [D13] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-1 KIRMIZI DOLGULU (L71) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("L71").Select
+
+End If
+
+
+'15 - PERSONEL-2 ÜCRETLENDİRMELERDE NOKTA KULLANILIRSA İLE İLGİLİ BİLGİLENDİRME ++++++++++++++++++++++++++++++++
+'++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+If [E1] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-2 KIRMIZI DOLGULU (M45) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("M45").Select
+
+End If
+
+If [E2] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-2 KIRMIZI DOLGULU (M46) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("M46").Select
+
+End If
+
+If [E3] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-2 KIRMIZI DOLGULU (M50) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("M50").Select
+
+End If
+
+If [E4] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-2 KIRMIZI DOLGULU (M53) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("M53").Select
+
+End If
+
+If [E5] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-2 KIRMIZI DOLGULU (M55) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("M55").Select
+
+End If
+
+If [E6] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-2 KIRMIZI DOLGULU (M57) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("M57").Select
+
+End If
+
+If [E7] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox " LÜTFEN PERSONEL-2 KIRMIZI DOLGULU (M59) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("M59").Select
+
+End If
+
+If [E8] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-2 KIRMIZI DOLGULU (M61) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("M61").Select
+            
+End If
+
+If [E9] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-2 KIRMIZI DOLGULU (M63) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("M63").Select
+            
+End If
+
+If [E10] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-2 KIRMIZI DOLGULU (M65) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("M65").Select
+            
+End If
+
+If [E11] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-2 KIRMIZI DOLGULU (M67) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("M67").Select
+            
+End If
+
+If [E12] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-2 KIRMIZI DOLGULU (M69) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("M69").Select
+            
+End If
+
+If [E13] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-2 KIRMIZI DOLGULU (M71) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("M71").Select
+            
+End If
+
+
+'16 - PERSONEL-3 ÜCRETLENDİRMELERDE NOKTA KULLANILIRSA İLE İLGİLİ BİLGİLENDİRME ++++++++++++++++++++++++++++++++
+'++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+
+If [F1] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-3 KIRMIZI DOLGULU (N45) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("N45").Select
+            
+End If
+
+If [F2] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-3 KIRMIZI DOLGULU (N46) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("N46").Select
+            
+End If
+
+If [F3] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-3 KIRMIZI DOLGULU (N50) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("N50").Select
+            
+End If
+
+If [F4] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-3 KIRMIZI DOLGULU (N53) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("N53").Select
+            
+End If
+
+If [F5] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-3 KIRMIZI DOLGULU (N55) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("N55").Select
+            
+End If
+
+If [F6] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-3 KIRMIZI DOLGULU (N57) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("N57").Select
+            
+End If
+
+If [F7] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox " LÜTFEN PERSONEL-3 KIRMIZI DOLGULU (N59) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("N59").Select
+            
+End If
+
+If [F8] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-3 KIRMIZI DOLGULU (N61) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("N61").Select
+            
+End If
+
+If [F9] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-3 KIRMIZI DOLGULU (N63) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("N63").Select
+            
+End If
+
+If [F10] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-3 KIRMIZI DOLGULU (N65) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("N65").Select
+            
+End If
+
+If [F11] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-3 KIRMIZI DOLGULU (N67) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("N67").Select
+            
+End If
+
+If [F12] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-3 KIRMIZI DOLGULU (N69) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("N69").Select
+            
+End If
+
+If [F13] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-3 KIRMIZI DOLGULU (N71) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("N71").Select
+                        
+End If
+
+
+'17 - PERSONEL-4 ÜCRETLENDİRMELERDE NOKTA KULLANILIRSA İLE İLGİLİ BİLGİLENDİRME ++++++++++++++++++++++++++++++++
+'++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+If [G1] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-4 KIRMIZI DOLGULU (O45) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("O45").Select
+            
+End If
+
+If [G2] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-4 KIRMIZI DOLGULU (O46) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("O46").Select
+            
+End If
+
+If [G3] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-4 KIRMIZI DOLGULU (O50) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("O50").Select
+            
+End If
+
+If [G4] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-4 KIRMIZI DOLGULU (O53) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("O53").Select
+            
+End If
+
+If [G5] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-4 KIRMIZI DOLGULU (O55) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("O55").Select
+            
+End If
+
+If [G6] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-4 KIRMIZI DOLGULU (O57) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("O57").Select
+            
+End If
+
+If [G7] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox " LÜTFEN PERSONEL-4 KIRMIZI DOLGULU (O59) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("O59").Select
+            
+End If
+
+If [G8] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-4 KIRMIZI DOLGULU (O61) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("O61").Select
+            
+End If
+
+If [G9] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-4 KIRMIZI DOLGULU (O63) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("O63").Select
+            
+End If
+
+If [G10] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-4 KIRMIZI DOLGULU (O65) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("O65").Select
+            
+End If
+
+If [G11] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-4 KIRMIZI DOLGULU (O67) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("O67").Select
+            
+End If
+
+If [G12] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-4 KIRMIZI DOLGULU (O69) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("O69").Select
+            
+End If
+
+If [G13] > 0 Then
+
+    If MsgBoxSustur = False Then MsgBox "LÜTFEN PERSONEL-4 KIRMIZI DOLGULU (O71) HÜCRESİNİ KONTROL EDİNİZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "             ÜCRET TUTARI YAZARKEN NOKTA İŞARETİ KULLANDINIZ" & vbCr & _
+            " " & vbCr & _
+            "*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*" & vbCr & _
+            " " & vbCr & _
+            "LÜTFEN KULLANDIĞINIZ NOKTA İŞARETİNİ VİRGÜL OLARAK DÜZELTİNİZ", vboconly, "DİKKAT"
+            
+    Range("O71").Select
+
+End If
+
+'************** BURADAN AŞAĞIDAKİ KODLAR HÜCRE RENGİ İLE ALAKALIDIR ***************************
+
+'GİDİLEN GÖREV GÜNLÜKMÜ SORUSUNUN CEVABI İLE İLGİLİ RENK KODLARI+++++++++++++++++++++++++++
+'++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+    If [A1] > 0 Then
+With Range("L31")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$A$1>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [A2] > 0 Then
+With Range("M31")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$A$2>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [A3] > 0 Then
+With Range("N31")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$A$3>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [A4] > 0 Then
+With Range("O31")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$A$4>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+'GÖREVE GİDİŞ/DÖNÜŞ TARİH/SAAT BİLGİSİ İLE İLGİLİ RENK KODLARI+++++++++++++++++++++++++++
+'++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+'PERSONEL-1 GÖREVE GİDİŞ/DÖNÜŞ TARİH/SAAT BİLGİSİ İLE İLGİLİ RENK KODLARI++++++++++++++++++++++++++++++++++
+'++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+    If [A9] = 1 Then
+With Range("L37")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$A$9=1"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [A9] = 2 Then
+With Range("L38")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$A$9=2"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [A9] = 3 Then
+With Range("L39")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$A$9=3"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [A9] = 4 Then
+With Range("L40")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$A$9=4"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [A9] = 5 Then
+With Range("L41")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$A$9=5"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [A9] = 6 Then
+With Range("L42")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$A$9=6"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+'PERSONEL-2 GÖREVE GİDİŞ/DÖNÜŞ TARİH/SAAT BİLGİSİ İLE İLGİLİ RENK KODLARI++++++++++++++++++++++++++++++++++
+'++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+    If [A10] = 1 Then
+With Range("M37")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$A$10=1"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [A10] = 2 Then
+With Range("M38")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$A$10=2"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [A10] = 3 Then
+With Range("M39")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$A$10=3"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [A10] = 4 Then
+With Range("M40")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$A$10=4"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [A10] = 5 Then
+With Range("M41")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$A$10=5"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [A10] = 6 Then
+With Range("M42")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$A$10=6"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+'PERSONEL-3 GÖREVE GİDİŞ/DÖNÜŞ TARİH/SAAT BİLGİSİ İLE İLGİLİ RENK KODLARI++++++++++++++++++++++++++++++++++
+'++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+    If [A11] = 1 Then
+With Range("N37")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$A$11=1"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [A11] = 2 Then
+With Range("N38")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$A$11=2"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [A11] = 3 Then
+With Range("N39")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$A$11=3"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [A11] = 4 Then
+With Range("N40")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$A$11=4"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [A11] = 5 Then
+With Range("N41")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$A$11=5"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [A11] = 6 Then
+With Range("N42")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$A$11=6"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+'PERSONEL-4 GÖREVE GİDİŞ/DÖNÜŞ TARİH/SAAT BİLGİSİ İLE İLGİLİ RENK KODLARI++++++++++++++++++++++++++++++++++
+'++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+    If [A12] = 1 Then
+With Range("O37")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$A$12=1"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [A12] = 2 Then
+With Range("O38")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$A$12=2"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [A12] = 3 Then
+With Range("O39")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$A$12=3"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [A12] = 4 Then
+With Range("O40")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$A$12=4"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [A12] = 5 Then
+With Range("O41")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$A$12=5"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [A12] = 6 Then
+With Range("O42")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$A$12=6"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+    
+'OTELDE KALINAN GÜN SAYISI İLE İLGİLİ RENK KODLARI ++++++++++++++++++++++
+'++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+    If [C9] > 0 Then
+With Range("L49")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$C$9>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [C10] > 0 Then
+With Range("M49")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$C$10>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [C11] > 0 Then
+With Range("N49")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$C$11>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [C12] > 0 Then
+With Range("O49")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$C$12>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+'GÖREVE GİDİLEN ARAÇ BİLGİSİ BÖLÜMÜ İLE İLGİLİ RENK KODLARI ++++++++++++++++++++++
+'++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+    If [C1] > 0 Then
+With Range("L43")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$C$1>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [C2] > 0 Then
+With Range("L44")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$C$2>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [C3] > 0 Then
+With Range("M43")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$C$3>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [C4] > 0 Then
+With Range("M44")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$C$4>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [C5] > 0 Then
+With Range("N43")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$C$5>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [C6] > 0 Then
+With Range("N44")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$C$6>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [C7] > 0 Then
+With Range("O43")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$C$7>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [C8] > 0 Then
+With Range("O44")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$C$8>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+'GÖREVE GİDİLEN ARAÇ YOL ÜCRETİ BİLGİSİ BÖLÜMÜ İLE İLGİLİ RENK KODLARI ++++++++++++++++++++
+'++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+    If [C1] = 1 Then
+With Range("L45")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$C$1=1"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [C2] = 1 Then
+With Range("L46")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$C$2=1"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [C3] = 1 Then
+With Range("M45")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$C$3=1"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [C4] = 1 Then
+With Range("M46")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$C$4=1"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [C5] = 1 Then
+With Range("N45")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$C$5=1"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [C6] = 1 Then
+With Range("N46")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$C$6=1"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [C7] = 1 Then
+With Range("O45")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$C$7=1"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [C8] = 1 Then
+With Range("O46")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$C$8=1"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+'OTEL BÖLÜMÜ ÜCRETLENDİRMESİ İLE İLGİLİ RENK KODLARI ++++++++++++++++++++++
+'++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+    If [B1] > 0 Then
+With Range("L49")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$B$1>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [B2] > 0 Then
+With Range("L50")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$B$2>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [B3] > 0 Then
+With Range("M49")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$B$3>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [B4] > 0 Then
+With Range("M50")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$B$4>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [B5] > 0 Then
+With Range("N49")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$B$5>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [B6] > 0 Then
+With Range("N50")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$B$6>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [B7] > 0 Then
+With Range("O49")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$B$7>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [B8] > 0 Then
+With Range("O50")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$B$8>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+'ÜCRET GİRİŞİNDE NOKTA İŞARETİ KULLANILAN HÜCRE UYARISI ++++++++++++++++++++++
+'++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+'PERSONEL-1 ÜCRET GİRİŞİNDE NOKTA İŞARETİ KULLANILAN HÜCRE UYARISI ++++++++++++++++++++++++++++++++++++++++
+'++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+    If [D1] > 0 Then
+With Range("L45")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$D$1>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [D2] > 0 Then
+With Range("L46")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$D$2>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [D3] > 0 Then
+With Range("L50")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$D$3>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [D4] > 0 Then
+With Range("L53")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$D$4>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [D5] > 0 Then
+With Range("L55")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$D$5>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [D6] > 0 Then
+With Range("L57")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$D$6>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [D7] > 0 Then
+With Range("L59")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$D$7>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [D8] > 0 Then
+With Range("L61")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$D$8>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [D9] > 0 Then
+With Range("L63")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$D$9>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [D10] > 0 Then
+With Range("L65")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$D$10>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [D11] > 0 Then
+With Range("L67")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$D$11>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [D12] > 0 Then
+With Range("L69")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$D$12>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [D13] > 0 Then
+With Range("L71")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$D$13>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+'PERSONEL-2 ÜCRET GİRİŞİNDE NOKTA İŞARETİ KULLANILAN HÜCRE UYARISI ++++++++++++++++++++++++++++++++++++++++
+'++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+    If [E1] > 0 Then
+With Range("M45")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$E$1>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [E2] > 0 Then
+With Range("M46")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$E$2>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [E3] > 0 Then
+With Range("M50")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$E$3>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [E4] > 0 Then
+With Range("M53")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$E$4>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [E5] > 0 Then
+With Range("M55")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$E$5>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [E6] > 0 Then
+With Range("M57")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$E$6>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [E7] > 0 Then
+With Range("M59")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$E$7>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [E8] > 0 Then
+With Range("M61")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$E$8>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [E9] > 0 Then
+With Range("M63")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$E$9>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [E10] > 0 Then
+With Range("M65")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$E$10>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [E11] > 0 Then
+With Range("M67")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$E$11>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [E12] > 0 Then
+With Range("M69")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$E$12>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [E13] > 0 Then
+With Range("M71")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$E$13>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+'PERSONEL-3 ÜCRET GİRİŞİNDE NOKTA İŞARETİ KULLANILAN HÜCRE UYARISI ++++++++++++++++++++++++++++++++++++++++
+'++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+    If [F1] > 0 Then
+With Range("N45")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$F$1>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [F2] > 0 Then
+With Range("N46")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$F$2>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [F3] > 0 Then
+With Range("N50")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$F$3>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [F4] > 0 Then
+With Range("N53")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$F$4>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [F5] > 0 Then
+With Range("N55")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$F$5>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [F6] > 0 Then
+With Range("N57")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$F$6>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [F7] > 0 Then
+With Range("N59")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$F$7>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [F8] > 0 Then
+With Range("N61")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$F$8>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [F9] > 0 Then
+With Range("N63")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$F$9>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [F10] > 0 Then
+With Range("N65")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$F$10>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [F11] > 0 Then
+With Range("N67")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$F$11>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [F12] > 0 Then
+With Range("N69")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$F$12>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [F13] > 0 Then
+With Range("N71")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$F$13>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+'PERSONEL-4 ÜCRET GİRİŞİNDE NOKTA İŞARETİ KULLANILAN HÜCRE UYARISI ++++++++++++++++++++++++++++++++++++++++
+'++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+    If [G1] > 0 Then
+With Range("O45")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$G$1>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [G2] > 0 Then
+With Range("O46")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$G$2>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [G3] > 0 Then
+With Range("O50")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$G$3>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [G4] > 0 Then
+With Range("O53")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$G$4>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [G5] > 0 Then
+With Range("O55")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$G$5>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [G6] > 0 Then
+With Range("O57")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$G$6>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [G7] > 0 Then
+With Range("O59")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$G$7>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [G8] > 0 Then
+With Range("O61")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$G$8>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [G9] > 0 Then
+With Range("O63")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$G$9>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [G10] > 0 Then
+With Range("O65")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$G$10>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [G11] > 0 Then
+With Range("O67")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$G$11>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [G12] > 0 Then
+With Range("O69")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$G$12>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [G13] > 0 Then
+With Range("O71")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$G$13>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+End If
+
+'GÖREV GİDİŞ DÖNÜŞ BİLGİSİ HAKKINDA AÇIKLAMALAR İLE İLGİLİ RENK KODLARI +++++++++++++++++++++++++++
+
+    If [A13] > 0 Then
+With Range("L75")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$A$13>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+    
+    If [A14] > 0 Then
+With Range("M75")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$A$14>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+    
+    If [A15] > 0 Then
+With Range("N75")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$A$15>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+    
+    If [A16] > 0 Then
+With Range("O75")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$A$16>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+    
+    If [J1] > 0 Then
+With Range("L75")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$J$1>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [J2] > 0 Then
+With Range("M75")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$J$2>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [J3] > 0 Then
+With Range("N75")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$J$3>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+
+    If [J4] > 0 Then
+With Range("O75")
+    .FormatConditions.Delete
+    .FormatConditions.Add Type:=xlExpression, Formula1:="=$J$4>0"
+    .FormatConditions(1).Interior.ColorIndex = 3
+End With
+    End If
+    ' ===========================================================
+    ' OTOMATİK BOYAMA BLOĞU (Burayı kopyalayıp Protect satırının üstüne yapıştırın)
+    ' ===========================================================
+    ' Sizin mevcut kontrol şartlarınız neyse buraya ekleyin
+    ' Örnek: Eğer B13 hücresi 1 ise L49'u boya
+    If [B13] = 1 Then Range("L49").Interior.Color = RGB(255, 0, 0)
+    
+    ' Diğer hatalarınızı da buraya tek satır şeklinde ekleyin:
+    ' If [B14] = 1 Then Range("L50").Interior.Color = RGB(255, 0, 0)
+    ' If [B15] = 1 Then Range("L51").Interior.Color = RGB(255, 0, 0)
+    ' ===========================================================
+    
+Worksheets("BEYAN").Protect "*****"
+    
+End Sub
+
+

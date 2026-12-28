@@ -1,0 +1,21 @@
+﻿Attribute VB_Name = "clsSehirIciButon"
+Attribute VB_Base = "0{FCFB3D2A-A0FA-1068-A738-08002B3371B5}"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = False
+Attribute VB_Exposed = False
+Attribute VB_TemplateDerived = False
+Attribute VB_Customizable = False
+Option Explicit
+
+Public WithEvents btn As MSForms.CommandButton
+Attribute btn.VB_VarHelpID = -1
+Public ActionType As String
+Public ParentForm As Object
+
+Private Sub btn_Click()
+    Select Case ActionType
+        Case "KAYDET": Call ParentForm.CommandButton2_Click
+        Case "YAZDIR": Call ParentForm.txtcıktı1_Click
+    End Select
+End Sub

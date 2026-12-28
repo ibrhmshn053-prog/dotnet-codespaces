@@ -1,0 +1,25 @@
+﻿Attribute VB_Name = "Module3"
+Sub SistemiKilitle()
+    Dim cevap As VbMsgBoxResult
+    
+    ' Kullanıcıya onay soralım (Yanlışlıkla basarsa veri kaybolmasın)
+    cevap = MsgBox("Sistemi kilitleyip giriş ekranına dönmek istediğinize emin misiniz?" & vbCrLf & _
+                   "Açık olan tüm formlar kapatılacaktır.", vbYesNo + vbQuestion, "Sistem Kilitleme")
+    
+    If cevap = vbYes Then
+        ' 1. Tüm açık olan UserFormları kapat
+        Dim frm As Object
+        For Each frm In UserForms
+            Unload frm
+        Next frm
+        
+        ' 2. Excel'i tekrar gizle
+        Application.Visible = False
+        
+        ' 3. Giriş ekranını tekrar getir
+        giriş.Show
+        
+        MsgBox "Sistem başarıyla kilitlendi!", vbInformation, "Bilgi"
+    End If
+End Sub
+

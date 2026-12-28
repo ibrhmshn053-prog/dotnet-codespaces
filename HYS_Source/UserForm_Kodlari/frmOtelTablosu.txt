@@ -1,0 +1,82 @@
+﻿Attribute VB_Name = "frmOtelTablosu"
+Attribute VB_Base = "0{C4A3A9CF-6100-49F4-BBB8-1F90305013CC}{C51CDE29-628E-4919-9A8D-92C1520C49D6}"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False
+Attribute VB_TemplateDerived = False
+Attribute VB_Customizable = False
+Option Explicit
+
+Private Sub UserForm_Initialize()
+    Me.Caption = "BEYAN SAYFASI - OTEL ÜCRET TABLOLARI"
+    Me.BackColor = RGB(236, 240, 241)
+    Me.Width = 650
+    Me.Height = 350 ' Satır sayısı arttığı için yüksekliği biraz artırdık
+End Sub
+
+Private Sub UserForm_Activate()
+    Dim wsB As Worksheet: Set wsB = ThisWorkbook.Sheets("BEYAN")
+    Dim i As Integer, p As Integer
+    Dim framePers As MSForms.Frame
+    Dim lblAciklama As MSForms.Label, lblDeger As MSForms.Label
+    Dim sutunlar As Variant, sutunHarfi As String
+    
+    ' Formu temizle
+    Dim ctrl As Control
+    For Each ctrl In Me.Controls: Me.Controls.Remove ctrl.Name: Next ctrl
+
+    ' --- VERİ YAPILANDIRMASI ---
+    ' Sütunlar kesin olarak bunlar
+    sutunlar = Array("Q", "R", "S", "T")
+    
+    ' 4 Satır: Q43, Q45, Q47, Q49 (Atlamalı yapı)
+    Dim aciklamalar As Variant: aciklamalar = Array("90 GÜN SONRASI", "10-80 GÜN ARASI", "İLK 10 GÜN", "TOPLAM ÜCRET")
+    Dim satirlar As Variant: satirlar = Array(43, 45, 47, 49)
+    
+    ' --- 4 PERSONEL İÇİN DÖNGÜ ---
+    For p = 0 To 3
+        sutunHarfi = sutunlar(p)
+        
+        Set framePers = Me.Controls.Add("Forms.Frame.1", "frame" & (p + 1))
+        With framePers
+            .Caption = "PERSONEL " & (p + 1)
+            .Left = 20 + (p * 150)
+            .Top = 30
+            .Width = 140
+            .Height = 220 ' 4 satıra uygun yükseklik
+            .BackColor = RGB(255, 255, 255)
+            .Font.Bold = True
+        End With
+        
+        ' 4 Satırlık veri döngüsü
+        For i = 0 To 3
+            ' Açıklama Etiketi
+            Set lblAciklama = framePers.Controls.Add("Forms.Label.1")
+            With lblAciklama
+                .Caption = aciklamalar(i)
+                .Left = 5: .Top = 20 + (i * 40): .Width = 65: .Font.Size = 7: .Font.Bold = False
+            End With
+            
+            ' Değer Etiketi
+            Set lblDeger = framePers.Controls.Add("Forms.Label.1")
+            With lblDeger
+                Dim hucreDegeri As Variant
+                ' BEYAN sayfasından ilgili Sütun ve Satırı alır (Örn: Q43, Q45...)
+                hucreDegeri = wsB.Range(sutunHarfi & satirlar(i)).value
+                
+                ' Sayı formatı düzenleme
+                If IsNumeric(hucreDegeri) And hucreDegeri <> "" Then
+                    .Caption = Format(hucreDegeri, "#,##0.00")
+                Else
+                    .Caption = IIf(hucreDegeri = "", "0,00", hucreDegeri)
+                End If
+                
+               .Left = 70: .Top = 20 + (i * 40): .Width = 60: .Font.Bold = True
+                .ForeColor = RGB(0, 102, 204): .BorderStyle = 1
+            End With
+        Next i
+    Next p
+
+End Sub
+

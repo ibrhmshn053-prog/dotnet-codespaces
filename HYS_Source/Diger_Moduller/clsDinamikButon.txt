@@ -1,0 +1,48 @@
+﻿Attribute VB_Name = "clsDinamikButon"
+Attribute VB_Base = "0{FCFB3D2A-A0FA-1068-A738-08002B3371B5}"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = False
+Attribute VB_Exposed = False
+Attribute VB_TemplateDerived = False
+Attribute VB_Customizable = False
+Option Explicit
+
+Public WithEvents DinamikButon As MSForms.CommandButton
+Attribute DinamikButon.VB_VarHelpID = -1
+Public ParentForm As Object
+
+Private Sub DinamikButon_Click()
+    Dim btnName As String
+    btnName = DinamikButon.Name
+    
+    ' Hangi butona basıldığını kontrol et ve ilgili makroyu çalıştır
+    Select Case btnName
+        Case "btn_MailGonderimi"
+            Call ParentForm.btn_MailGonderimi_Click
+            
+        Case "btn_YazdirmaIslemi"
+            Call ParentForm.btn_YazdirmaIslemi_Click
+            
+        Case "btn_IslakImzaOnay"
+            ' Yeni eklenen Islak İmza Onay butonu için tetikleyici
+            Call ParentForm.btn_IslakImzaOnay_Click
+            
+        Case Else
+            ' --- BİLDİRİM BUTONLARI İÇİN BÖLÜM ---
+            ' Eğer buton ismi "btn_Bildirim" ile başlıyorsa (Örn: btn_Bildirim1, btn_Bildirim2)
+            If InStr(btnName, "btn_Bildirim") > 0 Then
+                Dim pNum As String
+                ' Buton isminden rakamı ayıkla (btn_Bildirim1 -> 1)
+                pNum = Replace(btnName, "btn_Bildirim", "")
+                
+                ' Bildirim formunu yükle ve veriyi gönder
+                Load frmBildirim
+                frmBildirim.txtSira10.Text = pNum
+                frmBildirim.Show
+            Else
+                ' Tanımlanmamış başka bir butona basıldıysa
+                MsgBox btnName & " butonuna basıldı ancak bir işlem atanmadı!", vbInformation
+            End If
+    End Select
+End Sub

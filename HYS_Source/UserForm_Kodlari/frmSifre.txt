@@ -1,0 +1,80 @@
+﻿Attribute VB_Name = "frmSifre"
+Attribute VB_Base = "0{866A817F-8300-42AE-9ED8-665B0FB510E8}{4F8A94E6-86CB-48AE-8692-5B5D3C1914D1}"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False
+Attribute VB_TemplateDerived = False
+Attribute VB_Customizable = False
+Option Explicit
+Dim btnHandler As New sifrebuton
+
+' --- YENİ EKLEME: Hangi işlem yapılacağını tutan değişken ---
+Public IslemTipi As String
+
+Private Sub UserForm_Initialize()
+    ' Form Ayarları
+    With Me
+        .Caption = "YÖNETİCİ DOĞRULAMA"
+        .BackColor = RGB(236, 240, 241)
+        .Width = 320: .Height = 220
+    End With
+    
+    Me.Left = (Application.Width - Me.Width) / 2
+    Me.Top = (Application.Height - Me.Height) / 2
+
+    ' Üst Panel
+    Dim topBar As MSForms.Label
+    Set topBar = Me.Controls.Add("Forms.Label.1", "topBar")
+    With topBar
+        .BackColor = RGB(44, 62, 80)
+        .Left = 0: .Top = 0: .Width = Me.InsideWidth: .Height = 40
+    End With
+
+    ' Başlık
+    Dim lblTitle As MSForms.Label
+    Set lblTitle = Me.Controls.Add("Forms.Label.1", "lblTitle")
+    With lblTitle
+        .Caption = "YÖNETİCİ GİRİŞİ"
+        .ForeColor = RGB(255, 255, 255): .BackColor = RGB(44, 62, 80)
+        .Left = 0: .Top = 10: .Width = Me.InsideWidth: .Height = 20
+        .TextAlign = fmTextAlignCenter: .Font.Name = "Segoe UI": .Font.Size = 11: .Font.Bold = True
+    End With
+
+    ' Bilgi Yazısı
+    Dim lblInfo As MSForms.Label
+    Set lblInfo = Me.Controls.Add("Forms.Label.1", "lblInfo")
+    With lblInfo
+        .Caption = "Devam etmek için lütfen şifrenizi giriniz"
+        .ForeColor = RGB(44, 62, 80): .Left = 20: .Top = 60: .Width = 280: .Height = 20
+        .TextAlign = fmTextAlignCenter: .Font.Name = "Segoe UI": .Font.Size = 9
+    End With
+
+    ' Şifre Kutusu - İSİM ÇOK ÖNEMLİ: "txtSifre"
+    Dim txt As MSForms.TextBox
+    Set txt = Me.Controls.Add("Forms.TextBox.1", "txtSifre")
+    With txt
+        .Left = 70: .Top = 90: .Width = 180: .Height = 25
+        .PasswordChar = "*": .TextAlign = fmTextAlignCenter: .Font.Name = "Segoe UI": .Font.Size = 12
+    End With
+
+    ' Onay Butonu - İSİM ÇOK ÖNEMLİ: "btnOnay"
+    Dim btn As MSForms.CommandButton
+    Set btn = Me.Controls.Add("Forms.CommandButton.1", "btnOnay")
+    With btn
+        .Caption = "SİSTEME GİRİŞ YAP"
+        .BackColor = RGB(52, 73, 94): .ForeColor = RGB(255, 255, 255)
+        .Left = 70: .Top = 130: .Width = 180: .Height = 35
+        .Font.Name = "Segoe UI": .Font.Size = 10: .Font.Bold = True
+    End With
+
+    ' Sınıf Modülüne Bağla
+    Set btnHandler.DinamikButon = btn
+End Sub
+
+Private Sub UserForm_QueryClose(Cancel As Integer, CloseMode As Integer)
+    If CloseMode = 0 Then
+        ThisWorkbook.Save
+        Application.Quit
+    End If
+End Sub

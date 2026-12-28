@@ -1,0 +1,74 @@
+﻿Attribute VB_Name = "Module2"
+Option Explicit
+
+Public Sub PersonelBazliHassasKopyala()
+    Dim ws As Worksheet
+    Dim i As Integer
+    Dim solSutun As Integer, sagSutun As Integer
+    Dim pSayisi As Integer
+    Dim rngResim As Range
+    Dim tempPic As Shape
+    
+    Set ws = ThisWorkbook.Sheets("ONAY")
+    
+    ' --- 1. DOLU PERSONELLERİ VE ALANI BELİRLE ---
+    pSayisi = 0
+    solSutun = 0
+    sagSutun = 0
+    
+    For i = 8 To 11
+        If Trim(ws.Cells(21, i).value) <> "" Then
+            pSayisi = pSayisi + 1
+            If solSutun = 0 Then solSutun = i
+            sagSutun = i
+        End If
+    Next i
+    
+    If pSayisi = 0 Then
+        MsgBox "Hata: Kopyalanacak personel bulunamadı!", vbExclamation
+        Exit Sub
+    End If
+    
+    ' --- 2. RESİM ALANINI TANIMLA ---
+    Set rngResim = ws.Range(ws.Cells(18, 2), ws.Cells(38, sagSutun))
+    
+    ' --- 3. GEÇİCİ RESİM METODU (BOYUT KONTROLÜ İÇİN) ---
+    On Error GoTo HataYonetimi
+    ws.Activate
+    
+    ' Alanı resim olarak kopyala ve sayfaya yapıştır
+    rngResim.CopyPicture Appearance:=xlScreen, Format:=xlBitmap
+    ws.Paste
+    
+    ' Yapıştırılan son nesneyi (resmi) yakala
+    Set tempPic = ws.Shapes(ws.Shapes.Count)
+    
+    ' --- BOYUT AYARI ---
+    ' Burada resmi %70 oranında küçültüyoruz.
+    ' Eğer EBYS'de hala büyükse 0.70 değerini 0.50 veya 0.40 yapın.
+    tempPic.LockAspectRatio = msoTrue ' Oranı koru
+    tempPic.Width = tempPic.Width * 0.4
+    
+    ' Küçültülmüş resmi kopyala
+    tempPic.Copy
+    
+    ' Geçici resmi sayfadan hemen sil
+    tempPic.Delete
+    
+    ' Panonun oturması için kısa bir bekleme
+    DoEvents
+    Application.Wait (Now + TimeValue("0:00:01"))
+    DoEvents
+    
+    MsgBox pSayisi & " personel uygun boyutta kopyalandı." & vbCrLf & _
+           "Şimdi EBYS ekranına geçip CTRL+V yapıştırınız.", vbInformation, "İşlem Başarılı"
+    Exit Sub
+
+HataYonetimi:
+    ' Hata olursa varsa geçici resmi sil
+    On Error Resume Next
+    ws.Shapes(ws.Shapes.Count).Delete
+    MsgBox "Kopyalama hatası: " & Err.Description, vbCritical
+End Sub
+
+

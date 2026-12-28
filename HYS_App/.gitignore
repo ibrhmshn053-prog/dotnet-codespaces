@@ -1,0 +1,5 @@
+bin/
+obj/
+hys.db
+hys.db-shm
+hys.db-wal
